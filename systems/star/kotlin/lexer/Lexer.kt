@@ -89,6 +89,20 @@ fun tokenize(output: JsAny, source: String): itemArray {
                 )
                 tokens.add(token)
             }
+            currentChar == "<" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "LESS",
+                    "value" to "<"
+                )
+                tokens.add(token)
+            }
+            currentChar == ">" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "MORE",
+                    "value" to ">"
+                )
+                tokens.add(token)
+            }
             else -> {
                 val token = mutableMapOf<String, Any?>(
                     "type" to "UNKNOWN",
