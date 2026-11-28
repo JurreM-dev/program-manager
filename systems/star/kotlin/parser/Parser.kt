@@ -70,7 +70,6 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                         AST.add(node)
                     }
                 }}
-
             curType == "IDENTIFIER" && curVal == "int" -> {
                 eat("IDENTIFIER")
                 val nameToken = eat("IDENTIFIER")
@@ -86,9 +85,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     "name" to name,
                     "value" to integer
                 )
-                AST.add(node)
-            }
-
+                AST.add(node)}
             curType == "IDENTIFIER" && curVal == "char" -> {
                 eat("IDENTIFIER")
                 val nameToken = eat("IDENTIFIER")
@@ -105,13 +102,34 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     "name" to name,
                     "value" to valueUsed
                 )
-                AST.add(node)
+                AST.add(node)}
+
+            curType == "IDENTIFIER" && curVal == "list" -> {
+                eat("IDENTIFIER")
+                eat("LESS")
+                val typeToken = eat("IDENTIFIER")
+                eat("MORE")
+                val nameToken = eat("IDENTIFIER")
+                eat ("EQUALS")
+                val typing = typeToken.get("value")
+                val name = nameToken.get("value") as? String ?: throw ParseFailure()
+                when(typing) {
+                    "char" -> {
+                        val valueToken = eat("STRING")
+                        val value = valueToken.get("value") as? String ?: throw ParseFailure()
+                        val node = mutableMapOf<String, Any?>(
+                            "type" to "charArrayDecleration",
+                            "name" to name,
+                            "value" to value
+                        )
+                        AST.add(node)
+                    }
+                }
             }
             
             else -> {
                 i++
-            }
-            }
+            }}
         }
         AST
     } catch (_: ParseFailure) {
