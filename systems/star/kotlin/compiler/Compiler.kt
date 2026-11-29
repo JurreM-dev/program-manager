@@ -59,7 +59,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                         compiledParticle.add(getStr)
                         compiledParticle.add(outStr)
                     } else if(pointerType == "character") {
-                        val specific = node.get("specifics")
+                        val specific = pointerData["specifics"]
                         println(specific)
                         if(specific == "charArrayHead") {
                             println("head found")
@@ -73,12 +73,12 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                             compiledParticle.add(outStr)
                             var l: Int = 1
                             while(l < memorySize) {
-                                val keyExistsSec = variablePointers.any { it["name"] == "varName$l" }
+                                val keyExistsSec = variablePointers.any { it["name"] == "$varName$l" }
                                 if(!keyExists) {
                                     call(output, "cannot reveal a variable that does not exist")
                                     continue
                                 }
-                                val pointerData = variablePointers.find { it["name"] == "varName$l" }
+                                val pointerData = variablePointers.find { it["name"] == "$varName$l" }
                                 if (pointerData == null) {
                                     call(output, "cannot reveal a variable that does not exist")
                                     continue
