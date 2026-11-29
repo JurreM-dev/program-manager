@@ -8,6 +8,9 @@ this guide is mainly for writing the bytecode by hand instead of using particle.
 ## how many registers can you manipulate?
 there are 8 registers. A up to H. The hexadecimal number for A is 0x00 and for H 0x07. 
 
+## how much RAM can you access?
+stellaVM has a total amount of memory of 64 KiB in which you can write using STORE and STOREB
+
 ## what are flags?
 the current flags are Z and S. Z means two compared registers are 0, S that the second one is bigger than the other so the result is negative
 
@@ -27,3 +30,8 @@ we will go over all current instructions here.
 - JMP `0x0A <index of instruction>` jump to the direct instruction at the given index in your instruction index
 - JEQ `0x0B <index of instruction>` does the same as jump but only when the Z flag is true
 - JNE `0x0C <index of instruction>` does the same as jump but only when flag Z is **not** true
+- OUTC `0x0F <register>` prints the register content number as an ascii character
+- STORE `0x10 <value register> <pointer register>` writes the value of the value register in 2 bytes at the given memory adress
+- LOAD `0x11 <writing register> <pointer register>` loads the 2 bytes from the given pointer into the writing register
+- STOREB `0x12 <value register> <pointer register>` writes the value of the value register in 1 byte at the given memory adress
+- LOADB `0x13 <writing register> <pointer register>` loads the 1 byte from the given pointer into the writing register

@@ -60,6 +60,7 @@ my own version of git. This is still far from done and is also part of the eclip
 * [bronze language docs](projects/bronze/bronzeLang.md)
 * [bronzeOS docs](OS/bronzeOS/bronzeOS.md)
 * [stellaVM docs](systems/stellaVM/stellaVM.md)
+* [star docs](systems/star/star.md)
 
 ## current focus
 

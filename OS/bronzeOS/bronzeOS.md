@@ -49,6 +49,12 @@ STELLAVM COMMANDS
 - `stellaVM-start`
 -  `stellaVM-run <binary file name>`
 
+STAR COMMANDS
+
+- `star compile <star file name>` this compiles star source code into a .particle particle file that can be assembled into energy
+- `star build <star file name>` this compiles the star file into particle, assembles particle into an energy binary, and deletes the particle file after
+- `star run <star file name>` this compiles the star file into particle, assembles it into energy, runs it, and deletes the energy binary and particle file
+
 TERMINAL COMMANDS
 
 - `clear`
