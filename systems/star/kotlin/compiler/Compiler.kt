@@ -74,16 +74,22 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                             var l: Int = 1
                             while(l < memorySize) {
                                 val keyExistsSec = variablePointers.any { it["name"] == "$varName$l" }
-                                if(!keyExists) {
+                                if(!keyExistsSec) {
                                     call(output, "cannot reveal a variable that does not exist")
                                     continue
                                 }
-                                val pointerData = variablePointers.find { it["name"] == "$varName$l" }
-                                if (pointerData == null) {
+                                val pointerDataSec = variablePointers.find { it["name"] == "$varName$l" }
+                                if (pointerDataSec == null) {
                                     call(output, "cannot reveal a variable that does not exist")
                                     continue
                                 }
-                                println(pointerData)
+                                val pointer = pointerDataSec["memoryPointer"]
+                                setStr = "SET A $pointer"
+                                getStr = "LOADB B A"
+                                outStr = "OUTC B"
+                                compiledParticle.add(setStr)
+                                compiledParticle.add(getStr)
+                                compiledParticle.add(outStr)
                                 l++
                             }
                         } else {
