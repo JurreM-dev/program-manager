@@ -152,6 +152,23 @@ class BronzeKernel {
         terminal.newLine();
       });
     },
+    // star commands
+    star: (args, terminal) => {
+      const words = args.split(" ");
+      const Keyword = words[0];
+      if (
+        !this.#innerCommands.star[Keyword] ||
+        typeof this.#innerCommands.star[Keyword] !== "function"
+      ) {
+        terminal.println("ERROR, invalid app command");
+        return;
+      }
+      const rest = words.splice(1).join(" ").trim();
+      this.fetchApps().then(() => {
+        this.#innerCommands.star[Keyword](rest, terminal);
+        terminal.newLine();
+      });
+    },
     // terminal commands
     clear: (args, terminal) => {
       terminal.clear();
@@ -323,6 +340,25 @@ class BronzeKernel {
         GUI.closeWindow();
       },
     },
+    star: {
+      compile: (args, terminal) => {
+        terminal.println("reached")
+        const fileName = args.split(" ")[0];
+        if(!fileName) {
+          terminal.println("ERROR, no file provided");
+          return;
+        }
+        const fileContent = readFile(fileName, terminal.println);
+        if(!fileContent) {
+          terminal.println("ERROR, file couldn't be read");
+          return;
+        }
+        terminal.println("also reached")
+          const compiledCode = star(terminal.println, fileContent)
+          writeFile(`${fileName.split(".")[0]}.particle`, compiledCode, terminal.println);
+          terminal.println("succesfully compiled star into particle!")
+      }
+    }
   };
 
   // ===============================================

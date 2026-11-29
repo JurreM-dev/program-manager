@@ -12,9 +12,12 @@
       import { ParticleAccelerator } from './../../systems/particle-accelerator/JS/particle-accelerator.js'
       import { StellaVM } from "../../systems/stellaVM/JS/stellaVM.js";
 
+      import { star } from "../../systems/star/kotlin/build/starCompiler.mjs";
+
       window.Bronze = Bronze;
       window.ParticleAccelerator = ParticleAccelerator;
       window.StellaVM = StellaVM;
+      window.star = star;
 
       const kernelScript = document.createElement("script");
       kernelScript.src = "kernel.js";
