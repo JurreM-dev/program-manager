@@ -28,9 +28,11 @@ export class StellaVM {
 
     this.module.HEAPU8.set(instructionBytes, ptr);
 
-    const outputPtr = this.module.addFunction(this.output, "vi");
+    const output = (value) => this.output(value);
+    const charAdd = (char) => this.charAdd(char);
+    const outputPtr = this.module.addFunction(output, "vi");
 
-    const outputCharPtr = this.module.addFunction(this.charAdd, "vi");
+    const outputCharPtr = this.module.addFunction(charAdd, "vi");
 
     try {
       const result = this.module._stellaVM(

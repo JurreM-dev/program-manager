@@ -50,7 +50,7 @@ class BronzeKernel {
       this.#commands[command] &&
       typeof this.#commands[command] === "function"
     ) {
-      this.#commands[command](args, terminal, GUI);
+      return this.#commands[command](args, terminal, GUI);
     } else if (
       this.#CLIcommands[command] &&
       typeof this.#CLIcommands[command] === "function"
@@ -160,7 +160,7 @@ class BronzeKernel {
         !this.#innerCommands.star[Keyword] ||
         typeof this.#innerCommands.star[Keyword] !== "function"
       ) {
-        terminal.println("ERROR, invalid app command");
+        terminal.println("ERROR, invalid star command");
         return;
       }
       const rest = words.splice(1).join(" ").trim();
@@ -218,7 +218,7 @@ class BronzeKernel {
           );
         },
       };
-      createParticleModule(particleModuleConfig);
+      return createParticleModule(particleModuleConfig);
     },
     "particle-accelerate": (args, terminal) => {
       if (this.particleVars.ready) {
@@ -262,7 +262,7 @@ class BronzeKernel {
           );
         }
       }
-      createStellaModule(stellaVMModuleConfig);
+      return createStellaModule(stellaVMModuleConfig);
     },
     "stellaVM-run": (args, terminal) => {
       if(!this.stellaVMVars.ready) {
@@ -342,7 +342,6 @@ class BronzeKernel {
     },
     star: {
       compile: (args, terminal) => {
-        terminal.println("reached")
         const fileName = args.split(" ")[0];
         if(!fileName) {
           terminal.println("ERROR, no file provided");
@@ -353,10 +352,49 @@ class BronzeKernel {
           terminal.println("ERROR, file couldn't be read");
           return;
         }
-        terminal.println("also reached")
           const compiledCode = star(terminal.println, fileContent)
           writeFile(`${fileName.split(".")[0]}.particle`, compiledCode, terminal.println);
           terminal.println("succesfully compiled star into particle!")
+      },
+      run: (args, terminal) => {
+        const fileName = args.split(" ")[0];
+        if(!fileName) {
+          terminal.println("ERROR, no file provided");
+          return;
+        }
+        const fileContent = readFile(fileName, terminal.println);
+        if(!fileContent) {
+          terminal.println("ERROR, file couldn't be read");
+          return;
+        }
+        const compiledCode = star(terminal.println, fileContent);
+        const newName = `${fileName.split(".")[0]}.particle`
+        writeFile(newName, compiledCode, terminal.println);
+        const runOnVM = () => {
+          const particleName = `${newName.split(".")[0]}.energy`
+          terminal.println("============ RUNNING ============")
+          this.exec("stellaVM-run", `${particleName}`, terminal, null)
+          terminal.println("=================================")
+          terminal.println("deleting particle and energy files...")
+          rm(newName, terminal.println)
+          rm(particleName, terminal.println)
+          terminal.newLine()
+        }
+        const accelerate = () => {
+          this.exec("particle-accelerate", `${newName}`, terminal, null)
+          if(!this.stellaVMVars.ready) {
+            this.exec("stellaVM-start", "", terminal, null).then(runOnVM)
+            terminal.println("started stellaVM...")
+          } else {
+            runOnVM()
+          }
+        }
+        if(!this.particleVars.ready) {
+          this.exec("particle-load", "", terminal, null).then(accelerate)
+          terminal.println("started particle accelerator...")
+        } else {
+          accelerate()
+        }
       }
     }
   };
