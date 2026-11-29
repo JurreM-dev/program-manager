@@ -356,6 +356,34 @@ class BronzeKernel {
           writeFile(`${fileName.split(".")[0]}.particle`, compiledCode, terminal.println);
           terminal.println("succesfully compiled star into particle!")
       },
+      build: (args, terminal) => {
+        const fileName = args.split(" ")[0];
+        if(!fileName) {
+          terminal.println("ERROR, no file provided");
+          return;
+        }
+        const fileContent = readFile(fileName, terminal.println);
+        if(!fileContent) {
+          terminal.println("ERROR, file couldn't be read");
+          return;
+        }
+        const compiledCode = star(terminal.println, fileContent);
+        const newName = `${fileName.split(".")[0]}.particle`
+        writeFile(newName, compiledCode, terminal.println);
+        
+        const build = () => {
+          terminal.println("building energy file...");
+          this.exec("particle-accelerate", `${newName}`, terminal, null);
+          terminal.println("deleting particle file...");
+          rm(newName, terminal.println);
+        }
+        if(!this.particleVars.ready) {
+          terminal.println("starting particle accelerator...");
+          exec("particle-load", "", terminal, null).then(build);
+        } else {
+          build()
+        }
+      },
       run: (args, terminal) => {
         const fileName = args.split(" ")[0];
         if(!fileName) {
