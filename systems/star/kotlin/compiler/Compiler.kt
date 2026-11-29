@@ -59,13 +59,42 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                         compiledParticle.add(getStr)
                         compiledParticle.add(outStr)
                     } else if(pointerType == "character") {
-                        val pointer = pointerData["memoryPointer"]
-                        val setStr = "SET A $pointer"
-                        compiledParticle.add(setStr)
-                        val getStr = "LOADB B A"
-                        val outStr = "OUTC B"
-                        compiledParticle.add(getStr)
-                        compiledParticle.add(outStr)
+                        val specific = node.get("specifics")
+                        println(specific)
+                        if(specific == "charArrayHead") {
+                            println("head found")
+                            val startPointer = pointerData["memoryPointer"]
+                            val memorySize = pointerData["arrayLength"] as Int
+                            var setStr = "SET A $startPointer"
+                            compiledParticle.add(setStr)
+                            var getStr = "LOADB B A"
+                            var outStr = "OUTC B"
+                            compiledParticle.add(getStr)
+                            compiledParticle.add(outStr)
+                            var l: Int = 1
+                            while(l < memorySize) {
+                                val keyExistsSec = variablePointers.any { it["name"] == "varName$l" }
+                                if(!keyExists) {
+                                    call(output, "cannot reveal a variable that does not exist")
+                                    continue
+                                }
+                                val pointerData = variablePointers.find { it["name"] == "varName$l" }
+                                if (pointerData == null) {
+                                    call(output, "cannot reveal a variable that does not exist")
+                                    continue
+                                }
+                                println(pointerData)
+                                l++
+                            }
+                        } else {
+                            val pointer = pointerData["memoryPointer"]
+                            val setStr = "SET A $pointer"
+                            compiledParticle.add(setStr)
+                            val getStr = "LOADB B A"
+                            val outStr = "OUTC B"
+                            compiledParticle.add(getStr)
+                            compiledParticle.add(outStr)
+                        }
                     }
                 } else if(type == "noRefInt") {
                     val printedValue = node.get("value")
@@ -95,7 +124,6 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                     "size" to 2,
                     "type" to "integer"
                 )
-                println(pointerData)
                 pointerCounter += 2
                 variablePointers.add(pointerData)
             }
@@ -118,7 +146,6 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                     "size" to 1,
                     "type" to "character"
                 )
-                println(pointerData)
                 pointerCounter += 1
                 variablePointers.add(pointerData)
             }
@@ -145,14 +172,14 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                     compiledParticle.add(storeStr)
                     val pointerData = mutableMapOf<String, Any>(
                         "name" to nameUsed,
+                        "type" to "character",
                         "memoryPointer" to pointer,
                         "size" to 1,
-                        "spcifics" to specifics
+                        "specifics" to specifics
                     )
                     if(l == 0) {
                         pointerData["arrayLength"] = foundVal.length
                     }
-                    println(pointerData)
                     pointerCounter++
                     variablePointers.add(pointerData)
                     l++
