@@ -122,6 +122,42 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                 pointerCounter += 1
                 variablePointers.add(pointerData)
             }
+            "charArrayDecleration" -> {
+                val name = node.get("name") as String
+                val foundVal = node.get("value") as String
+                var l = 0
+                for(ch in foundVal) {
+                    val valueUsed = ch.code
+                    var nameUsed = "$name$l"
+                    if(l == 0) {
+                        nameUsed = "$name"
+                    }
+                    var specifics = "charArrayMember"
+                    if(l == 0) {
+                        specifics = "charArrayHead"
+                    }
+                    val createStr = "SET B $valueUsed"
+                    compiledParticle.add(createStr)
+                    val pointer = pointerCounter
+                    val pointerStr = "SET A $pointer"
+                    compiledParticle.add(pointerStr)
+                    val storeStr = "STOREB B A"
+                    compiledParticle.add(storeStr)
+                    val pointerData = mutableMapOf<String, Any>(
+                        "name" to nameUsed,
+                        "memoryPointer" to pointer,
+                        "size" to 1,
+                        "spcifics" to specifics
+                    )
+                    if(l == 0) {
+                        pointerData["arrayLength"] = foundVal.length
+                    }
+                    println(pointerData)
+                    pointerCounter++
+                    variablePointers.add(pointerData)
+                    l++
+                }
+            }
             else -> {
                 call(output, "unknown ast node")
             }

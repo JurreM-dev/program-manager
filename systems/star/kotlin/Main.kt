@@ -14,7 +14,6 @@ typealias item = MutableMap<String, Any?>
 fun star(output: JsAny, source: String): String {
     val contents = tokenize(output, source)
     val ast = parse(contents, output)
-    println(ast)
     if(ast.isNullOrEmpty()) {
         call(output, "ERROR, error in parser")
         return ""
