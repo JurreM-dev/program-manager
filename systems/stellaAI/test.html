@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <script type="module">
+            import { StellaAI } from './ai.js'
+
+            const stella = new StellaAI("stellaV0-0-1", console.log);
+
+            stella.train(console.log)
+
+            setTimeout(() => {
+                stella.run({attack: 0.9, defense: 0.01, speed: 0.01}, console.log);
+            }, 2000)
+        </script>
+    </body>
+</html>
