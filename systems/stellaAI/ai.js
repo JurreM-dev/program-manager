@@ -7,6 +7,9 @@ export class StellaAI {
       "stellaV0-0-1": {
         link: "models/v-0-1/stellaV0-0-1.js",
       },
+      "stellaV0-0-2": {
+        link: "models/v-0-1/stellaV0-0-2.js",
+      }
     };
 
     this.currModelName = model_name;
