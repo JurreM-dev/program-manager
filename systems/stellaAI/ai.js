@@ -6,9 +6,15 @@ export class StellaAI {
     const models = {
       "stellaV0-0-1": {
         link: "models/v-0-1/stellaV0-0-1.js",
+        output: "scoreObj",
+        input: {attack: null, defense: null, speed: null}
       },
       "stellaV0-0-2": {
         link: "models/v-0-1/stellaV0-0-2.js",
+        output: "image",
+        width: 5,
+        height: 7,
+        input: {A: null, B: null, variation: null}
       }
     };
 
