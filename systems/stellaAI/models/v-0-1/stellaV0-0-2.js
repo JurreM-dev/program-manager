@@ -17,7 +17,7 @@ self.onmessage = function(event) {
 
 function trainStella() {
     net.train([
-        {input: {A: 1}, output: [
+        {input: {A: 1, variation: 0}, output: [
             0, 1, 1, 1, 0,
             1, 0, 0, 0, 1,
             1, 0, 0, 0, 1,
@@ -26,7 +26,25 @@ function trainStella() {
             1, 0, 0, 0, 1,
             1, 0, 0, 0, 1,
         ]},
-        {input: {B: 1}, output: [
+        {input: {A: 1, variation: 0.5}, output: [  
+            0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0,
+            0, 0, 1, 0, 0,
+            0, 1, 0, 1, 0,
+            0, 1, 1, 1, 0,
+            0, 1, 0, 1, 0,
+            0, 1, 0, 1, 0
+        ]},
+        {input: {A: 1, variation: 1}, output: [
+            0, 0, 0, 0, 0,
+            0, 1, 1, 1, 0,
+            1, 0, 0, 0, 1,
+            1, 0, 0, 0, 1,
+            1, 1, 1, 1, 1,
+            1, 0, 0, 0, 1,
+            1, 0, 0, 0, 1
+        ]},
+        {input: {B: 1, variation: 0}, output: [
             1, 1, 1, 1, 0, 
             1, 0, 0, 0, 1, 
             1, 0, 0, 0, 1, 
@@ -34,10 +52,28 @@ function trainStella() {
             1, 0, 0, 0, 1, 
             1, 0, 0, 0, 1, 
             1, 1, 1, 1, 0, 
+        ]},
+        {input: {B: 1, variation: 0.5}, output: [
+            1, 1, 1, 1, 1,
+            1, 0, 0, 0, 1,
+            1, 0, 0, 0, 1,
+            1, 1, 1, 1, 0,
+            1, 0, 0, 0, 1,
+            1, 0, 0, 0, 1,
+            1, 1, 1, 1, 1
+        ]},
+        {input: {B: 1, variation: 1}, output: [
+            1, 1, 1, 0, 0,
+            1, 0, 0, 1, 0,
+            1, 0, 0, 1, 0,
+            1, 1, 1, 0, 0,
+            1, 0, 0, 1, 0,
+            1, 0, 0, 1, 0,
+            1, 1, 1, 0, 0
         ]}
     ],
     {
-        iterations: 600,
+        iterations: 700,
         log: true,
         errorTresh: 0.002,
         logPeriod: 50

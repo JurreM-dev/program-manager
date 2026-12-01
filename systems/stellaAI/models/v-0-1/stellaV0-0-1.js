@@ -25,7 +25,7 @@ function trainStella() {
         {input: {attack: 0.74, defense: 0.01, speed: 0.11}, output: [0]}
     ],
     {
-        iterations: 500,
+        iterations: 800,
         log: true,
         errorTresh: 0.005,
         logPeriod: 50
