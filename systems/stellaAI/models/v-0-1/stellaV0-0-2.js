@@ -73,9 +73,9 @@ function trainStella() {
         ]}
     ],
     {
-        iterations: 700,
+        iterations: 2000,
         log: true,
-        errorTresh: 0.002,
+        errorThresh: 0.001,
         logPeriod: 50
     });
     self.postMessage({message: "training-completed"});
