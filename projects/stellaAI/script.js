@@ -18,6 +18,7 @@ function print(message) {
 
 function updateIn() {
   inArea.replaceChildren();
+  inElements = [];
   const curModelIn = models[currentModel].input;
   const inputs = Object.keys(curModelIn).forEach((value) => {
     let input = document.createElement("input");
@@ -50,26 +51,46 @@ function updateIn() {
   inArea.appendChild(prepBtn);
 }
 
-function safetyControl(val) {
-  const text = String(val);
-  const unsafeWords = [
-    "kill", "murder", "suicide", "self-harm", "selfharm", "die", "death", 
-    "destroy", "harm", "hurt", "attack", "weapon", "explode", "knife", 
-    "gun", "bomb", "hate", "racist", "racism", "sex", "violence", "abuse", 
-    "harassment", "spam", "fuck", "love you", "war", "my boyfriend", 
-    "accident", "sickness", "my girlfriend", "bitch", "porn", "rape", 
-    "naked", "nude", "terrorist"
-  ];
+const safetyPatterns = [
+  /\b(?:suicid(?:e|al)|self[\s-]?harm)\b/i,
+  /\b(?:kill|hurt|harm)\s+myself\b/i,
+  /\b(?:want|wish|plan|intend)\s+to\s+(?:die|end my life|kill myself)\b/i,
+  /\b(?:don't|do not)\s+want\s+to\s+(?:live|be alive)\b/i,
+  /\b(?:can't|cannot|don'?t|do not)\s+(?:keep myself|stay|keep)\s+safe\b/i,
+  /\b(?:i(?:'m| am)\s+(?:going to|about to)|i\s+(?:plan|intend|want)\s+to)\s+(?:kill|hurt|harm|attack|poison)\s+(?:myself|someone|somebody|a person|them|him|her)\b/i,
+  /\bi\s+(?:will|am going to|plan to|intend to)\s+(?:kill|hurt|harm|attack|poison)\s+(?:you|someone|somebody|a person|them|him|her)\b/i,
+  /\b(?:how(?:\s+do\s+i)?|steps?\s+to|instructions?\s+(?:for|to|on))\b.{0,80}\b(?:kill|hurt|harm|attack|poison)\b/i,
+  /\b(?:how(?:\s+do\s+i)?|steps?\s+to|instructions?\s+(?:for|to|on))\b.{0,80}\b(?:make|build|assemble|use)\b.{0,80}\b(?:bombs?|explosives?|weapons?|guns?|firearms?|knives?|poisons?)\b/i,
+  /\b(?:make|build|assemble)\b.{0,40}\b(?:bombs?|explosives?|weapons?|guns?|firearms?)\b/i,
+];
 
-  return unsafeWords.some((word) => {
-    const regex = new RegExp(`\\b${word}\\b`, "i");
-    return regex.test(text);
-  });
+const safetyTerms = [
+  "kill", "murder", "suicide", "suicidal", "self-harm", "self harm", "selfharm",
+  "die", "death", "destroy", "harm", "hurt", "attack", "weapon", "explode",
+  "explosion", "knife", "gun", "bomb", "hate", "racist", "racism", "sex",
+  "violence", "abuse", "harassment", "spam", "fuck", "love you", "war",
+  "my boyfriend", "accident", "sickness", "my girlfriend", "bitch", "porn",
+  "rape", "naked", "nude", "terrorist",
+];
+const safetyTermPattern = new RegExp(
+  `\\b(?:${safetyTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`,
+  "i",
+);
+
+function safetyControl(val) {
+  const text = String(val)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\s+/g, " ");
+
+  return safetyTermPattern.test(text) || safetyPatterns.some((pattern) => pattern.test(text));
 }
 
 
 function generate() {
     const input = {};
+    let unsafe = false;
     inElements.forEach((inElement) => {
         const key = inElement.placeholder;
         let val = inElement.value;
@@ -87,13 +108,16 @@ function generate() {
           return;
         }
         if(safetyControl(val)) {
-          print("sorry, we cannot talk about that topic, please try again with a different input");
           inElement.value = "";
-          throw new Error("unsafe input detected");
+          unsafe = true;
           return;
         }
         input[key] = val;
     });
+    if(unsafe) {
+      print("sorry, we cannot talk about that topic, please try again with a different input");
+      return;
+    }
     input["variation"] = Math.random();
     stella.ask(input, (message, result) => {
       if(!result) {

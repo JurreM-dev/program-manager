@@ -41,7 +41,7 @@ function trainStella() {
     net.train(trainingData, {
         iterations: 250,
         log: true,
-        logPeriod: 10
+        logPeriod: 50
     });
     self.postMessage({message: "training-completed"});
 }
