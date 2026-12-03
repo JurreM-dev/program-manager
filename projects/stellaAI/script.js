@@ -21,7 +21,6 @@ function updateIn() {
   const curModelIn = models[currentModel].input;
   const inputs = Object.keys(curModelIn).forEach((value) => {
     if (curModelIn[value] === null && value !== "variation") {
-    console.log(value);
       let input = document.createElement("input");
       input.type = "number";
       input.placeholder = value;
@@ -33,6 +32,7 @@ function updateIn() {
   prepBtn.innerText = "prepare model";
   prepBtn.onclick = () => {
     prepBtn.innerText = "preparing model...";
+    stella?.dispose();
     stella = new StellaAI(currentModel, print);
     stella.train((message) => {
         print(message);
@@ -56,8 +56,31 @@ function generate() {
         if(inElement.type === "number" && val !== 0 && !val) {
             val = 0;
         }
+
+        if(inElement.type === "number" && val <= 100) {
+          val /= 100;
+        } else if(inElement < -1 || inElement > 100) {
+          print("that's a too high value for current models to handle");
+          return;
+        }
         console.log(val);
+        input[key] = val;
     });
+    input["variation"] = Math.random();
+    stella.ask(input, (message, result) => {
+      if(!result) {
+        print(message);
+        return;
+      }
+
+      if(models[currentModel].output === "scoreObj") {
+        print("given score: " + result.score);
+      } else if(models[currentModel].output === "image") {
+        console.log(result);
+      } else {
+        print("unsupported model output");
+      }
+    })
 }
 
 currentModel = selector.value;
