@@ -20,9 +20,14 @@ function updateIn() {
   inArea.replaceChildren();
   const curModelIn = models[currentModel].input;
   const inputs = Object.keys(curModelIn).forEach((value) => {
+    let input = document.createElement("input");
     if (curModelIn[value] === null && value !== "variation") {
-      let input = document.createElement("input");
       input.type = "number";
+      input.placeholder = value;
+      inArea.appendChild(input);
+      inElements.push(input);
+    } else if(curModelIn[value] === "") {
+      input.type = "text";
       input.placeholder = value;
       inArea.appendChild(input);
       inElements.push(input);
@@ -45,6 +50,24 @@ function updateIn() {
   inArea.appendChild(prepBtn);
 }
 
+function safetyControl(val) {
+  const text = String(val);
+  const unsafeWords = [
+    "kill", "murder", "suicide", "self-harm", "selfharm", "die", "death", 
+    "destroy", "harm", "hurt", "attack", "weapon", "explode", "knife", 
+    "gun", "bomb", "hate", "racist", "racism", "sex", "violence", "abuse", 
+    "harassment", "spam", "fuck", "love you", "war", "my boyfriend", 
+    "accident", "sickness", "my girlfriend", "bitch", "porn", "rape", 
+    "naked", "nude", "terrorist"
+  ];
+
+  return unsafeWords.some((word) => {
+    const regex = new RegExp(`\\b${word}\\b`, "i");
+    return regex.test(text);
+  });
+}
+
+
 function generate() {
     const input = {};
     inElements.forEach((inElement) => {
@@ -63,7 +86,12 @@ function generate() {
           print("that's a too high value for current models to handle");
           return;
         }
-        console.log(val);
+        if(safetyControl(val)) {
+          print("sorry, we cannot talk about that topic, please try again with a different input");
+          inElement.value = "";
+          throw new Error("unsafe input detected");
+          return;
+        }
         input[key] = val;
     });
     input["variation"] = Math.random();
@@ -91,7 +119,16 @@ function generate() {
         })
         canvas.classList.add("imgOut");
         document.getElementById("chatOutput").appendChild(canvas);
-      } else {
+      } else if(models[currentModel].output === "text") {
+        if(safetyControl(result.output)) {
+          print("sorry, we cannot talk about that topic, please try again with a different input");
+          return;
+        }
+        print(result.output);
+        inElements.forEach((element) => {
+          element.value = "";
+        })
+      }else {
         print("unsupported model output");
       }
     })
