@@ -39,7 +39,7 @@ document.getElementById("researchNewsBtn").onclick = () => {
 }
 
 const optionsPlace = document.getElementById("modelSelector");
-Object.keys(models).forEach((key) => {
+Object.keys(models).reverse().forEach((key) => {
     if(!(models[key].status === "deprecated" || models[key].status === "experimental" || models[key].status === "discontinued" || models[key].status === "internal")) {
         const option = document.createElement("option");
         console.log(key)
