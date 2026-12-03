@@ -12,7 +12,7 @@ export class StellaAI {
     }
     this.modelLink = models[this.currModelName].link;
 
-    this.model = new Worker(this.modelLink);
+    this.model = new Worker(new URL(this.modelLink, import.meta.url));
   }
 
   train(print) {
@@ -22,13 +22,14 @@ export class StellaAI {
     this.model.onmessage = (event) => {
       const data = event.data;
 
-      if ((data.message = "training-completed")) {
+      if ((data.message === "training-completed")) {
         this.#trained = true;
+        print("training completed!")
       }
     };
   }
 
-  run(input, print) {
+  ask(input, print) {
     if (!this.#trained) {
       print("model is not trained yet");
       return;

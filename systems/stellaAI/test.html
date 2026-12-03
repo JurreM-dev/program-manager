@@ -25,7 +25,7 @@
       let output;
 
       document.getElementById("generateBtn").onclick = () => {
-        stella.run({ A: 1, variation: Math.random() }, (message, result) => {
+        stella.ask({ A: 1, variation: Math.random() }, (message, result) => {
           if (!result) {
             console.warn(message);
             return;
