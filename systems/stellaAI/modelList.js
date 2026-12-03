@@ -10,5 +10,10 @@ export const models = {
         width: 5,
         height: 7,
         input: {A: null, B: null, variation: null}
+      },
+      "stellaV0-0-3": {
+        link: "models/v-0-1/stellaV0-0-3.js",
+        output: "text",
+        input: {prompt: ""}
       }
 };
