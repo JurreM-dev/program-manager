@@ -113,6 +113,14 @@
       "installationTime": 1000,
       "version": "v0.1.0",
       "iconEmoji": "⌨"
+    },
+    "stellaAI": {
+      "name": "stellaAI",
+      "path": "projects/stellaAI/index.html",
+      "message": "the first stellarOS ai app",
+      "installationTime": 7500,
+      "version": "v0.1.0",
+      "iconEmoji": "🔶"
     }
   }
 }

@@ -76,7 +76,21 @@ function generate() {
       if(models[currentModel].output === "scoreObj") {
         print("given score: " + result.score);
       } else if(models[currentModel].output === "image") {
-        console.log(result);
+        const canvas = document.createElement("canvas");
+        canvas.width = models[currentModel].width;
+        canvas.height = models[currentModel].height;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        result.output.forEach((pixel, index) => {
+          const x = index % models[currentModel].width;
+          const y = Math.floor(index / models[currentModel].width);
+          ctx.fillStyle = `rgba(0, 0, 0, ${pixel})`;
+          ctx.fillRect(x, y, 1, 1);
+        })
+        canvas.classList.add("imgOut");
+        document.getElementById("chatOutput").appendChild(canvas);
       } else {
         print("unsupported model output");
       }
