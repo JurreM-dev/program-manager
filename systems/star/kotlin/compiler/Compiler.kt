@@ -191,6 +191,9 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                     l++
                 }
             }
+            "programExit" -> {
+                compiledParticle.add("HLT")
+            }
             else -> {
                 call(output, "unknown ast node")
             }
