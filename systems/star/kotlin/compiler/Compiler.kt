@@ -220,17 +220,17 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 val varName = node.get("varName") as String
                 val keyExists = variablePointers.any { it["name"] == varName }
                 if(!keyExists) {
-                    call(output, "cannot reveal a variable that does not exist")
+                    call(output, "cannot increment a variable that does not exist: $varName")
                     throw CompileFailure()
                 }
                 val pointerData = variablePointers.find { it["name"] == varName }
                 if (pointerData == null) {
-                    call(output, "cannot reveal a variable that does not exist")
+                    call(output, "cannot increment a variable that does not exist: $varName")
                     throw CompileFailure()
                 }
                 val pointerType = pointerData["type"]
                 if(pointerType != "integer") {
-                    call(output, "cannot increment a variable that is not an integer")
+                    call(output, "cannot increment a variable that is not an integer: $varName")
                     throw CompileFailure()
                 }
                 val pointer = pointerData["memoryPointer"]
@@ -243,6 +243,34 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 val setStr = "STORE B A"
                 compiledParticle.add(addStr)
                 compiledParticle.add(setStr)
+            }
+            "intVariableChange" -> {
+                val varName = node.get("varName") as String
+                val keyExists = variablePointers.any { it["name"] == varName }
+                if(!keyExists) {
+                    call(output, "cannot change a variable that does not exist: $varName")
+                    throw CompileFailure()
+                }
+                val pointerData = variablePointers.find { it["name"] == varName }
+                if (pointerData == null) {
+                    call(output, "cannot change a variable that does not exist: $varName")
+                    throw CompileFailure()
+                }
+                val pointerType = pointerData["type"]
+                if(pointerType != "integer") {
+                    call(output, "cannot increment a variable that is not an integer: $varName")
+                    throw CompileFailure()
+                }
+
+                val newValue = node.get("value") as? Int ?: throw CompileFailure()
+
+                val pointer = pointerData["memoryPointer"]
+                val ptrStr = "SET A $pointer"
+                val setStr = "SET B $newValue"
+                val storeStr = "STORE B A"
+                compiledParticle.add(ptrStr)
+                compiledParticle.add(setStr)
+                compiledParticle.add(storeStr)
             }
             else -> {
                 val type = node.get("type")
