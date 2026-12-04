@@ -172,9 +172,8 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     eat("EQUALS")
                     if(overToken.get("type") == "INTEGER") {
                         val valueToken = eat("INTEGER") 
-                        println(valueToken)
                         val valueFound = valueToken.get("value") as? Int ?: {
-                            println("Error: Expected integer value")
+                            call(output, "ERROR: Expected integer value")
                             throw ParseFailure()
                         }
                         val node = mutableMapOf<String, Any?>(
@@ -184,7 +183,24 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                         )
                         println(node)
                         AST.add(node)
-                        continue;
+                        continue
+                    } else if(overToken.get("type") == "STRING") {
+                        val valueToken = eat("STRING") 
+                        val valueUsed = valueToken["value"] as? String ?: run {
+                            call(output, "ERROR: Expected string or character value")
+                            throw ParseFailure()
+                        }
+                        val len = valueUsed.length
+                        if(len > 0 && len < 2) {
+                            val node = mutableMapOf<String, Any?>(
+                                "type" to "charVariableChange",
+                                "varName" to nameToken.get("value"),
+                                "value" to valueUsed
+                            )
+                            println(node)
+                            AST.add(node)
+                            continue
+                        }
                     }
                 }
             }
