@@ -16,6 +16,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
         different registers and what to use them for:
         A - pointers while loading/storing
         B - temporary storage for loading/storing
+        C - temporary storage for math operations
         H - no reference string outputs
     */
 
@@ -214,6 +215,34 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
             }
             "programExit" -> {
                 compiledParticle.add("HLT")
+            }
+            "incrementVariable" -> {
+                val varName = node.get("varName") as String
+                val keyExists = variablePointers.any { it["name"] == varName }
+                if(!keyExists) {
+                    call(output, "cannot reveal a variable that does not exist")
+                    throw CompileFailure()
+                }
+                val pointerData = variablePointers.find { it["name"] == varName }
+                if (pointerData == null) {
+                    call(output, "cannot reveal a variable that does not exist")
+                    throw CompileFailure()
+                }
+                val pointerType = pointerData["type"]
+                if(pointerType != "integer") {
+                    call(output, "cannot increment a variable that is not an integer")
+                    throw CompileFailure()
+                }
+                val pointer = pointerData["memoryPointer"]
+                compiledParticle.add("SET C 1")
+                val ptrStr = "SET A $pointer"
+                val loadStr = "LOAD B A" 
+                compiledParticle.add(ptrStr)
+                compiledParticle.add(loadStr)
+                val addStr = "ADD B C"
+                val setStr = "STORE B A"
+                compiledParticle.add(addStr)
+                compiledParticle.add(setStr)
             }
             else -> {
                 val type = node.get("type")
