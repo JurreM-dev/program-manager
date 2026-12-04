@@ -376,10 +376,12 @@ class BronzeKernel {
           this.exec("particle-accelerate", `${newName}`, terminal, null);
           terminal.println("deleting particle file...");
           rm(newName, terminal.println);
+
+          terminal.newLine()
         }
         if(!this.particleVars.ready) {
           terminal.println("starting particle accelerator...");
-          exec("particle-load", "", terminal, null).then(build);
+          this.exec("particle-load", "", terminal, null).then(build);
         } else {
           build()
         }
