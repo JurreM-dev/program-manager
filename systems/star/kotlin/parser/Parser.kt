@@ -119,7 +119,6 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     "value" to valueUsed
                 )
                 AST.add(node)}
-
             curType == "IDENTIFIER" && curVal == "list" -> {
                 eat("IDENTIFIER")
                 eat("LESS")
@@ -140,9 +139,19 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                         )
                         AST.add(node)
                     }
-                }
-            }
+                }}
             
+            curType == "IDENTIFIER" && curVal == "exit" -> {
+                eat("IDENTIFIER")
+                val node = mutableMapOf<String, Any?>(
+                    "type" to "programExit"
+                )
+                AST.add(node)
+            }
+
+           // curType == "IDENTIFIER" -> {
+
+          //  }
             else -> {
                 i++
             }}
