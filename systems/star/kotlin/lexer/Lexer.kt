@@ -117,6 +117,111 @@ fun tokenize(output: JsAny, source: String): itemArray {
                 )
                 tokens.add(token)
             }
+            currentChar == "+" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "PLUS",
+                    "value" to "+"
+                )
+                tokens.add(token)
+            }
+            currentChar == "-" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "MINUS",
+                    "value" to "-"
+                )
+                tokens.add(token)
+            }
+            currentChar == "*" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "MULTIPLY",
+                    "value" to "*"
+                )
+                tokens.add(token)
+            }
+            currentChar == "/" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "DIVIDE",
+                    "value" to "/"
+                )
+                tokens.add(token)
+            }
+            currentChar == ";" -> {
+                val token = mutableMapOf<String, Any?>( 
+                    "type" to "SEMICOLON",
+                    "value" to ";"
+                )
+                tokens.add(token)
+            }
+            currentChar == "," -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "COMMA",
+                    "value" to ","
+                )
+                tokens.add(token)
+            }
+            currentChar == "." -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "DOT",
+                    "value" to "."
+                )
+                tokens.add(token)
+            }
+            currentChar == "{" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "LBRACE",
+                    "value" to "{"
+                )
+                tokens.add(token)
+            }
+            currentChar == "}" -> {
+                val token = mutableMapOf<String, Any?>(         
+                    "type" to "RBRACE",
+                    "value" to "}"
+                )
+                tokens.add(token)
+            }  
+            currentChar == ":" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "COLON",
+                    "value" to ":"
+                )
+                tokens.add(token)
+            }
+            currentChar == "!" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "EXCLAMATION",
+                    "value" to "!"
+                )
+                tokens.add(token)
+            }
+            currentChar == "?" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "QUESTION",
+                    "value" to "?"
+                )
+                tokens.add(token)
+            }
+            currentChar == "&" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "AMPERSAND",
+                    "value" to "&"
+                )
+                tokens.add(token)
+            }
+            currentChar == "|" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "PIPE",
+                    "value" to "|"
+                )
+                tokens.add(token)
+            }
+            currentChar == "%" -> {
+                val token = mutableMapOf<String, Any?>(
+                    "type" to "PERCENT",
+                    "value" to "%"
+                )
+                tokens.add(token)
+            }
             else -> {
                 val token = mutableMapOf<String, Any?>(
                     "type" to "UNKNOWN",
