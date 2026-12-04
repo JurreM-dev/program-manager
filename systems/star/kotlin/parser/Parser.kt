@@ -27,6 +27,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
         var curVal = curToken["value"]
         var curType = curToken["type"]
         when {
+            // print statement
             curType == "IDENTIFIER" && curVal == "reveal" -> {
                 eat("IDENTIFIER")
                 eat("LPAREN")
@@ -86,6 +87,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                         AST.add(node)
                     }
                 }}
+            // integer declaration
             curType == "IDENTIFIER" && curVal == "int" -> {
                 eat("IDENTIFIER")
                 val nameToken = eat("IDENTIFIER")
@@ -102,6 +104,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     "value" to integer
                 )
                 AST.add(node)}
+            // char declaration
             curType == "IDENTIFIER" && curVal == "char" -> {
                 eat("IDENTIFIER")
                 val nameToken = eat("IDENTIFIER")
@@ -118,7 +121,8 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     "name" to name,
                     "value" to valueUsed
                 )
-                AST.add(node)}
+                AST.add(node)}       
+            // list declaration
             curType == "IDENTIFIER" && curVal == "list" -> {
                 eat("IDENTIFIER")
                 eat("LESS")
@@ -141,6 +145,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     }
                 }}
             
+            // exit statement
             curType == "IDENTIFIER" && curVal == "exit" -> {
                 eat("IDENTIFIER")
                 val node = mutableMapOf<String, Any?>(
@@ -149,9 +154,20 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                 AST.add(node)
             }
 
-           // curType == "IDENTIFIER" -> {
-
-          //  }
+            // variable operations
+            curType == "IDENTIFIER" -> {
+                val nameToken = eat("IDENTIFIER")
+                val nextToken = tokens[i]
+                val overToken = tokens[i + 1]
+                if(nextToken.get("type") == "PLUS" && nextToken.get("type") == "PLUS") {
+                    val node = mutableMapOf<String, Any?>(
+                        "type" to "incrementVariable",
+                        "varName" to nameToken.get("value")
+                    )
+                    println(node)
+                    AST.add(node)
+                }
+            }
             else -> {
                 i++
             }}

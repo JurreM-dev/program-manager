@@ -19,6 +19,10 @@ fun star(output: JsAny, source: String): String {
         return ""
     }
     val particleCode = compile(ast, output)
+    if(particleCode.isNullOrEmpty()) {
+        call(output, "ERROR, error in compiler")
+        return ""
+    }
     val particleString = particleCode.joinToString("\n")
     return particleString
 }

@@ -8,7 +8,9 @@ import help.call
 typealias itemArray = MutableList<MutableMap<String, Any?>>
 typealias item = MutableMap<String, Any?>
 
-fun compile(AST: itemArray, output: JsAny): MutableList<String> {
+private class CompileFailure : RuntimeException()
+
+fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
 
     /* 
         different registers and what to use them for:
@@ -20,7 +22,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
     val compiledParticle = mutableListOf<String>()
     var pointerCounter = 0
     val variablePointers = mutableListOf<MutableMap<String, Any>>()
-
+    return try {
     for(node: item in AST) {
         when(node.get("type")) {
             "print" -> {
@@ -42,12 +44,12 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                     var varType: String
                     if(!keyExists) {
                         call(output, "cannot reveal a variable that does not exist")
-                        continue
+                        throw CompileFailure()
                     }
                     val pointerData = variablePointers.find { it["name"] == varName }
                     if (pointerData == null) {
                         call(output, "cannot reveal a variable that does not exist")
-                        continue
+                        throw CompileFailure()
                     }
                     val pointerType = pointerData["type"]
                     if(pointerType == "integer") {
@@ -76,12 +78,12 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                                 val keyExistsSec = variablePointers.any { it["name"] == "$varName$l" }
                                 if(!keyExistsSec) {
                                     call(output, "cannot reveal a variable that does not exist")
-                                    continue
+                                    throw CompileFailure()
                                 }
                                 val pointerDataSec = variablePointers.find { it["name"] == "$varName$l" }
                                 if (pointerDataSec == null) {
                                     call(output, "cannot reveal a variable that does not exist")
-                                    continue
+                                    throw CompileFailure()
                                 }
                                 val pointer = pointerDataSec["memoryPointer"]
                                 setStr = "SET A $pointer"
@@ -116,6 +118,13 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                 val name = node.get("name") as String
                 val value = node.get("value") as Int
 
+                val keyExists = variablePointers.any { it["name"] == name }
+
+                if(keyExists) {
+                    call(output, "cannot declare a variable that already exists")
+                    throw CompileFailure()
+                }
+
                 val createStr = "SET B $value"
                 compiledParticle.add(createStr)
                 val pointer = pointerCounter
@@ -136,6 +145,13 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
             "charDecleration" -> {
                 val name = node.get("name") as String
                 val value = node.get("value") as String
+
+                val keyExists = variablePointers.any { it["name"] == name }
+
+                if(keyExists) {
+                    call(output, "cannot declare a variable that already exists")
+                    throw CompileFailure()
+                }
                 val asciiVal = value.first().code
                 
                 val createStr = "SET B $asciiVal"
@@ -158,6 +174,11 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
             "charArrayDecleration" -> {
                 val name = node.get("name") as String
                 val foundVal = node.get("value") as String
+                val keyExists = variablePointers.any { it["name"] == name }
+                if(keyExists) {
+                    call(output, "cannot declare a variable that already exists")
+                    throw CompileFailure()
+                }
                 var l = 0
                 for(ch in foundVal) {
                     val valueUsed = ch.code
@@ -195,10 +216,14 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String> {
                 compiledParticle.add("HLT")
             }
             else -> {
-                call(output, "unknown ast node")
+                val type = node.get("type")
+                call(output, "unknown ast node: $type")
             }
         }
     }
     compiledParticle.add("HLT")
-    return compiledParticle;
+    compiledParticle
+    } catch (_: CompileFailure) {
+        null
+    }
 }
