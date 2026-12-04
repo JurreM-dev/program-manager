@@ -46,8 +46,24 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     }
                     "IDENTIFIER" -> {
                         val variableToken = eat("IDENTIFIER")
+                        val nextToken = tokens[i]
+                        val nextType = nextToken.get("type")
+                        var printName = variableToken.get("value")
+                        if(nextType == "LBRACKET") {
+                            eat("LBRACKET")
+                            val arrIndexObj = eat("INTEGER")
+                            val arrIndex = arrIndexObj.get("value") as? Int ?: throw ParseFailure()
+                            eat("RBRACKET")
+                            if(arrIndex < 0) {
+                                call(output, "cannot have negative array indexes")
+                                throw ParseFailure()
+                            }
+                            if(arrIndex > 0) {
+                                printName = "$printName$arrIndex"
+                            } 
+                        }
+                        
                         eat("RPAREN")
-                        val printName = variableToken.get("value")
                         val node = mutableMapOf<String, Any?>(
                             "type" to "print",
                             "specifier" to "reference",
