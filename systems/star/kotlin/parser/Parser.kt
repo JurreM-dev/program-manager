@@ -203,13 +203,15 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     i++
                 }
                 eat("RBRACE")
+
+                val parsedBody = parse(body, output) ?: throw ParseFailure()
                 val node = mutableMapOf<String, Any?>(
                     "type" to "ifStatement",
                     "leftType" to left,
                     "right" to right,
                     "leftValue" to leftVal,
                     "rightValue" to rightVal,
-                    "body" to body
+                    "body" to parsedBody
                 )
                 println(node)
                 AST.add(node)
