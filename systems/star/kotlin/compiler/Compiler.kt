@@ -258,7 +258,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 }
                 val pointerType = pointerData["type"]
                 if(pointerType != "integer") {
-                    call(output, "cannot increment a variable that is not an integer: $varName")
+                    call(output, "cannot change a variable that is not an integer or character: $varName")
                     throw CompileFailure()
                 }
 
@@ -268,6 +268,36 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 val ptrStr = "SET A $pointer"
                 val setStr = "SET B $newValue"
                 val storeStr = "STORE B A"
+                compiledParticle.add(ptrStr)
+                compiledParticle.add(setStr)
+                compiledParticle.add(storeStr)
+            }
+            "charVariableChange" -> {
+                val varName = node.get("varName") as String
+                val keyExists = variablePointers.any { it["name"] == varName }
+                if(!keyExists) {
+                    call(output, "cannot change a variable that does not exist: $varName")
+                    throw CompileFailure()
+                }
+                val pointerData = variablePointers.find { it["name"] == varName }
+                if (pointerData == null) {
+                    call(output, "cannot change a variable that does not exist: $varName")
+                    throw CompileFailure()
+                }
+                val pointerType = pointerData["type"]
+                if(pointerType != "character") {
+                    call(output, "cannot change a variable that is not an integer or character: $varName")
+                    throw CompileFailure()
+                }
+
+                val newValueStr = node.get("value") as? String ?: throw CompileFailure()
+                val asciiVal = newValueStr.first().code
+
+                val pointer = pointerData["memoryPointer"]
+
+                val ptrStr = "SET A $pointer"
+                val setStr = "SET B $asciiVal"
+                val storeStr = "STOREB B A"
                 compiledParticle.add(ptrStr)
                 compiledParticle.add(setStr)
                 compiledParticle.add(storeStr)
