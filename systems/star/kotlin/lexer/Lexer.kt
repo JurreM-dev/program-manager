@@ -97,6 +97,14 @@ fun tokenize(output: JsAny, source: String): itemArray {
                 tokens.add(token)
             }
             currentChar == "=" -> {
+                if(chars[current + 1] == "=") {
+                    val token = mutableMapOf<String, Any?>(
+                        "type" to "EQUALCHECK",
+                        "value" to "=="
+                    )
+                    tokens.add(token)
+                    continue
+                } 
                 val token = mutableMapOf<String, Any?>(
                     "type" to "EQUALS",
                     "value" to "="
