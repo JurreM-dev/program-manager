@@ -87,6 +87,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                         AST.add(node)
                     }
                 }}
+            
             // integer declaration
             curType == "IDENTIFIER" && curVal == "int" -> {
                 eat("IDENTIFIER")
@@ -145,6 +146,75 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     }
                 }}
             
+            // if statements
+            curType == "IDENTIFIER" && curVal == "if" -> {
+                eat("IDENTIFIER")
+                eat("LPAREN")
+                var next = tokens[i]
+                var right: String
+                var left: String
+                var rightVal: Any?
+                var leftVal: Any?
+                if(next["type"] == "IDENTIFIER") {
+                    left = "variable"
+                    val used = eat("IDENTIFIER")
+                    leftVal = used["value"]
+                } else {
+                    left = "unknown"
+                    val used = eat("INTEGER")
+                    leftVal = used["value"]
+                }
+                val comparator = tokens[i]
+                var compOp: String
+                if(comparator["type"] == "EQUALCHECK") {
+                    eat("EQUALCHECK")
+                    compOp = "EQUALS"
+                }
+                next = tokens[i]
+                if(next["type"] == "IDENTIFIER") {
+                    right = "variable"
+                    val used = eat("IDENTIFIER")
+                    rightVal = used["value"]
+                } else {
+                    right = "unknown"
+                    val used = eat("INTEGER")
+                    rightVal = used["value"]
+                }
+                eat("RPAREN")
+                eat("LBRACE")
+                var nestCount = 1
+                val body = mutableListOf<MutableMap<String, Any?>>()
+                while(i < tokens.size && nestCount > 0) {
+                    val tok = tokens[i]
+                    val type = tok["type"]
+                    if(type == "LBRACE") {
+                        nestCount++
+                    }
+                    if(type == "RBRACE") {
+                        nestCount--
+                        if(nestCount == 0) {
+                            break
+                        }
+                    }
+                    body.add(tok)
+                    if(i >= tokens.size) {
+                       throw ParseFailure()
+                    }
+                    i++
+                }
+                eat("RBRACE")
+                val node = mutableMapOf<String, Any?>(
+                    "type" to "ifStatement",
+                    "leftType" to left,
+                    "right" to right,
+                    "leftValue" to leftVal,
+                    "rightValue" to rightVal,
+                    "body" to body
+                )
+                println(node)
+                AST.add(node)
+            }
+
             // exit statement
             curType == "IDENTIFIER" && curVal == "exit" -> {
                 eat("IDENTIFIER")
