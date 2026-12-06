@@ -8,21 +8,35 @@ import help.call
 typealias itemArray = MutableList<MutableMap<String, Any?>>
 typealias item = MutableMap<String, Any?>
 
+private class CompileState {
+    val compiledParticle = mutableListOf<String>()
+    var pointerCounter = 0
+    val jumpCounter = 0
+    val variablePointers = mutableListOf<MutableMap<String, Any>>()
+}
+
 private class CompileFailure : RuntimeException()
 
 fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
+    val state = CompileState()
+    val result = compile(AST, output, state) ?: return null
+    state.compiledParticle.add("HLT")
+    return result
+}
+
+private fun compile(AST: itemArray, output: JsAny, state: CompileState): MutableList<String>? {
 
     /* 
         different registers and what to use them for:
         A - pointers while loading/storing
         B - temporary storage for loading/storing
-        C - temporary storage for math operations
+        C - temporary storage for math operations and if statements
+        D - temporary storage for if statements
         H - no reference string outputs
     */
 
-    val compiledParticle = mutableListOf<String>()
-    var pointerCounter = 0
-    val variablePointers = mutableListOf<MutableMap<String, Any>>()
+    val compiledParticle = state.compiledParticle
+    val variablePointers = state.variablePointers
     return try {
     for(node: item in AST) {
         when(node.get("type")) {
@@ -128,7 +142,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
 
                 val createStr = "SET B $value"
                 compiledParticle.add(createStr)
-                val pointer = pointerCounter
+                val pointer = state.pointerCounter
                 val pointStr = "SET A $pointer"
                 compiledParticle.add(pointStr)
                 val storeStr = "STORE B A"
@@ -136,11 +150,11 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
 
                 val pointerData = mutableMapOf<String, Any>(
                     "name" to name,
-                    "memoryPointer" to pointerCounter,
+                    "memoryPointer" to state.pointerCounter,
                     "size" to 2,
                     "type" to "integer"
                 )
-                pointerCounter += 2
+                state.pointerCounter += 2
                 variablePointers.add(pointerData)
             }
             "charDecleration" -> {
@@ -157,7 +171,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 
                 val createStr = "SET B $asciiVal"
                 compiledParticle.add(createStr)
-                val pointer = pointerCounter
+                val pointer = state.pointerCounter
                 val pointerStr = "SET A $pointer"
                 compiledParticle.add(pointerStr)
                 val storeStr = "STOREB B A"
@@ -165,11 +179,11 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
 
                 val pointerData = mutableMapOf<String, Any>(
                     "name" to name,
-                    "memoryPointer" to pointerCounter,
+                    "memoryPointer" to state.pointerCounter,
                     "size" to 1,
                     "type" to "character"
                 )
-                pointerCounter += 1
+                state.pointerCounter += 1
                 variablePointers.add(pointerData)
             }
             "charArrayDecleration" -> {
@@ -193,7 +207,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                     }
                     val createStr = "SET B $valueUsed"
                     compiledParticle.add(createStr)
-                    val pointer = pointerCounter
+                    val pointer = state.pointerCounter
                     val pointerStr = "SET A $pointer"
                     compiledParticle.add(pointerStr)
                     val storeStr = "STOREB B A"
@@ -208,7 +222,7 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                     if(l == 0) {
                         pointerData["arrayLength"] = foundVal.length
                     }
-                    pointerCounter++
+                    state.pointerCounter++
                     variablePointers.add(pointerData)
                     l++
                 }
@@ -302,13 +316,78 @@ fun compile(AST: itemArray, output: JsAny): MutableList<String>? {
                 compiledParticle.add(setStr)
                 compiledParticle.add(storeStr)
             }
+            "ifStatement" -> {
+                fun checkPtr(side: String): Any? {
+                    var sideVal = "leftValue"
+                    if(side == "left") {
+                        sideVal = "leftValue"
+                    } else if(side == "right") {
+                        sideVal = "rightValue"
+                    }
+                    val varName = node.get(sideVal) as? String ?: throw CompileFailure()
+                    val keyExists = variablePointers.any { it["name"] == varName }
+                    if(!keyExists) {
+                        call(output, "cannot change a variable that does not exist: $varName")
+                        throw CompileFailure()
+                    }
+                    val pointerData = variablePointers.find { it["name"] == varName }
+                    if (pointerData == null) {
+                        call(output, "cannot change a variable that does not exist: $varName")
+                        throw CompileFailure()
+                    }
+                    val pointer = pointerData["memoryPointer"]
+                    return pointer
+                }
+                println(node)
+                val leftType = node.get("leftType") 
+                if(leftType != "variable") {
+                    call(output, "if statements can only process variables, not $leftType")
+                    throw CompileFailure()
+                }
+                val rightType = node.get("rightType")
+                if(rightType != "variable") {
+                    call(output, "if statements can only process variables, not $rightType")
+                    throw CompileFailure()  
+                }
+
+                val leftPointer = checkPtr("left")
+                val rightPointer = checkPtr("right")
+
+                val leftPtrStr = "SET A $leftPointer"
+                val leftLoadStr = "LOAD B A"
+                val rightPtrStr = "SET A $rightPointer"
+                val rightLoadStr = "LOAD C A"
+                compiledParticle.add(leftPtrStr)
+                compiledParticle.add(leftLoadStr)
+                compiledParticle.add(rightPtrStr)
+                compiledParticle.add(rightLoadStr)
+
+                val cmpStr = "CMP B C"
+                compiledParticle.add(cmpStr)
+
+                val comparator = node.get("comparator") as? String ?: throw CompileFailure()
+
+                val adress = state.jumpCounter
+
+                if(comparator == "EQUALS") {
+                    val jmpStr = "JNE ifJmp$adress"
+                    compiledParticle.add(jmpStr)
+                } else {
+                    call(output, "COMPILER ERROR, unknown comparison in if statement")
+                    throw CompileFailure()
+                }
+                val body = node["body"] as? itemArray ?: throw CompileFailure()
+                if (compile(body, output, state) == null) {
+                    throw CompileFailure()
+                }
+                compiledParticle.add("ifJmp${adress}:")
+            }
             else -> {
                 val type = node.get("type")
                 call(output, "unknown ast node: $type")
             }
         }
     }
-    compiledParticle.add("HLT")
     compiledParticle
     } catch (_: CompileFailure) {
         null

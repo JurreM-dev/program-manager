@@ -160,15 +160,16 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     val used = eat("IDENTIFIER")
                     leftVal = used["value"]
                 } else {
-                    left = "unknown"
-                    val used = eat("INTEGER")
-                    leftVal = used["value"]
+                    throw ParseFailure()
                 }
                 val comparator = tokens[i]
                 var compOp: String
                 if(comparator["type"] == "EQUALCHECK") {
                     eat("EQUALCHECK")
                     compOp = "EQUALS"
+                } else {
+                    call(output, "ERROR: Invalid comparator ${comparator["value"]}")
+                    throw ParseFailure()
                 }
                 next = tokens[i]
                 if(next["type"] == "IDENTIFIER") {
@@ -176,9 +177,7 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                     val used = eat("IDENTIFIER")
                     rightVal = used["value"]
                 } else {
-                    right = "unknown"
-                    val used = eat("INTEGER")
-                    rightVal = used["value"]
+                    throw ParseFailure()
                 }
                 eat("RPAREN")
                 eat("LBRACE")
@@ -208,9 +207,10 @@ fun parse(tokens: itemArray, output: JsAny): itemArray? {
                 val node = mutableMapOf<String, Any?>(
                     "type" to "ifStatement",
                     "leftType" to left,
-                    "right" to right,
+                    "rightType" to right,
                     "leftValue" to leftVal,
                     "rightValue" to rightVal,
+                    "comparator" to compOp,
                     "body" to parsedBody
                 )
                 println(node)
