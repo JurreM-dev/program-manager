@@ -55,6 +55,7 @@ for this use:
 * [bronzeOS docs](OS/bronzeOS/bronzeOS.md)
 * [stellaVM docs](systems/stellaVM/stellaVM.md)
 * [star docs](systems/star/star.md)
+* [stellaAI docs](systems/stellaAI/stellaAI.md)
 
 ## current focus
 
