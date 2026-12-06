@@ -10,6 +10,8 @@ programs were the very first core of stellarOS, these are basically just apps, t
 - skyDocs
 - timer
 
+(for more use `program list`)
+
 these are very simple apps. to install a program just run:
 `program install <program name>`
 
@@ -44,14 +46,6 @@ for this use:
 
 `os standardize <os name>`
 
-## other projects within stellarOS
-these are some other projects in stellarOS I have or am working on, note that some of these are not well polished or just not finished at all, since some of them are paused and not focused on.
-- eclipse
-a custom IDE and coding language that was heavily inspired off of the concept of dark magic
-
-- constellation
-my own version of git. This is still far from done and is also part of the eclipse ecosystem which is not my focus as of right now.
-
 ## more docs:
 
 * [autumnOS docs](OS/autumnOS/autumnOS.md)
@@ -64,4 +58,4 @@ my own version of git. This is still far from done and is also part of the eclip
 
 ## current focus
 
-the current focus is mainly building more useful and small apps and building the and for the os system, and working on autumnOS
+Main focus really is underlying systems, apps, stellaVM and more deeper features.
