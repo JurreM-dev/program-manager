@@ -32,7 +32,49 @@ as of right now lists only work for characters, which act like strings or arrays
 
 `list<char> greeting = "Hello, world!"`
 
-this also just works with reveal(). Getting an individual index is not supported yet.
+this also just works with reveal(). 
+
+to get an individual index in a reveal statement use:
+
+`reveal(greeting[1])`
+
+as of right now printing the first character is not possible since it is the string head.
+
+**fifth** incrementing variables
+
+you can increment an integer variable using:
+
+`variableName++`
+
+**sixth** redefining variables
+
+this works for normal char variables and int variables using:
+
+```star
+int varName = 20
+varName = 42
+```
+
+**seventh** exiting
+
+probably even simpler than reveal
+
+`exit`
+
+that's it
+
+**eight** if-statements
+
+if-statements in star are still *very* limited, the only check possible is == and only works for 2 compared variables
+
+```star
+    int number = 20
+    int checked = 20
+    if(number == checked) {
+        reveal("number is the checked number")
+    }
+```
+
 
 ## about the progress of star
 Star is still a really small language that needs a lot of work, but it just takes some time because for example reveal() has to know all options, or list<> needs to work, and that just takes time, but it is being worked on and the eventual goal it to make it a somewhat usable language
