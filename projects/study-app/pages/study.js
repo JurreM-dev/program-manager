@@ -52,7 +52,7 @@ export function StudyPage() {
         setAnswering("");
         rollQuestion();
     } else {
-        revealOutput("wrong! You'll get it next time though!");
+        revealOutput("wrong! You'll get it next time though!<br>The correct answer(s) was/were: " + currentQuestion.answers.join(", "));
         setAnswering("");
         rollQuestion();
     }
@@ -78,6 +78,11 @@ export function StudyPage() {
         <h2>Study</h2>
         ${chosen
           ? html`
+            <button class="playCloseBtn"
+              onclick=${()=>{
+                setChosen(null)
+              }}
+            >X</button>
               <h3>chose: ${chosen?.name}</h3>
               <h3 id="questionAnswer">...</h3>
               <p class="question">${currentQuestion?.question}</p>

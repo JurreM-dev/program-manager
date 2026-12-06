@@ -103,7 +103,7 @@
       "path": "projects/study-app/index.html",
       "message": "a very simple RPG-like studying system",
       "installationTime": 2000,
-      "version": "v0.1.0",
+      "version": "v0.1.1",
       "iconEmoji": "📝"
     },
     "basicIDE": {
