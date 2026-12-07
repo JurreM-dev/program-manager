@@ -1,0 +1,9 @@
+.stellaWindow {
+    border-radius: 20px;
+    box-shadow: 0 0 10px 10px grey;
+    resize: both;
+    overflow: auto;
+    width: 40vw;
+    height: 50vh;
+    background-color: rgb(8, 1, 34);
+}
