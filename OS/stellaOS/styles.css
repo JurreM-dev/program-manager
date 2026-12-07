@@ -8,10 +8,35 @@
     background-color: #191919;
     min-width: 10vw;
     min-height: 15vh;
+    position: absolute;
+    top: 10vh;
+    left: 10vw;
+    padding: 0;
+    overflow-x: hidden;
 }
 .windowTopBar {
     width: 100%;
     height: 30px;
     border-bottom: 1px solid gray;
-    background: linear-gradient(to right, #0a0023, #220332)
+    background: linear-gradient(to right, #0a0023, #220332);
+    display: flex;
+    padding-left: 10px;
+    align-items: center;
+    gap: 30px;
+    color: white;
+}
+.windowCloseBtn {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background: none;
+    border: none;
+    color: white;
+}
+.windowCloseBtn:hover {
+    background-color: #650380;
+}
+.windowTitle {
+    font-size: 16px;
+    font-weight: bold;
 }

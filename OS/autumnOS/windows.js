@@ -14,7 +14,7 @@ function addWindow(windowName) {
   closeBtn.innerText = "x"
   closeBtn.classList.add("windowBtn")
   closeBtn.addEventListener("pointerdown", (event) => {
-  event.stopPropagation();
+    event.stopPropagation();
   });
   closeBtn.onclick = () => windowBody.remove();
   titleBar.appendChild(closeBtn)
