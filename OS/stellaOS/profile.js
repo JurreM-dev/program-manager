@@ -7,6 +7,7 @@ const profilePage = `
     <h1>profile</h1>
     <img class="profilePagePfp pfp">
     <input oninput="uploadPfp(this.files[0])" type="file">
+    <input onblur="changeUsername(this.value)" type="text" placeholder="username" class="username">
 `
 
 document.getElementById("profileBox").addEventListener("pointerdown", () => {
@@ -36,10 +37,15 @@ function uploadPfp(input) {
     profile.pfp = input;
     updateProfilePreview()
 }
+function changeUsername(input) {
+    profile.username = input;
+    updateProfilePreview();
+}
 
 function updateProfilePreview() {
   document.querySelectorAll(".username").forEach((display) => {
     display.innerText = profile.username;
+    display.value = profile.username;
   });
   updatePfpDisplays();
   saveProfile();
