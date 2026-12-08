@@ -5,6 +5,12 @@
 
     <script src="./../../libraries/localforage.min.js"></script>
     <script src="./../autumnOS/helpers.js"></script>
+    <script src="./../../fileManager.js"></script>
+    <script type="module">
+      import { TerminalSystem } from './../../systems/terminal/terminalSystem.js'
+
+      window.TerminalSystem = TerminalSystem;
+    </script>
   </head>
   <body>
     <div id="topBar">

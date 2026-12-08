@@ -1,0 +1,36 @@
+export class TerminalSystem {
+    #print;
+    #callObj;
+
+    constructor(commandObj, print) {
+        this.#print = print;
+        this.#callObj = commandObj;
+        print("stellarOS terminal operational");
+    }
+
+    #tryEnv(funcName, ...args) {
+        if(!this.#callObj[funcName] || typeof this.#callObj[funcName] !== "function") {
+            this.#print("environment function cannot be called in current environment");
+            return;
+        }
+        this.#callObj[funcName](...args);
+    }
+
+    exec(command) {
+        const parts = command.split(" ");
+        const keyword = parts[0];
+        const args = parts.splice(1);
+        if(!this.#commandObj[keyword]) {
+            this.#print("command does not exist");
+            return;
+        }
+        this.#commandObj[keyword](args);
+    }
+
+    #commandObj = {
+        mkdir: (args) => {
+            const fileName = args[0];
+            mkdir(fileName, this.#print().bind(this));
+        }
+    }
+}
