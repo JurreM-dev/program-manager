@@ -113,9 +113,18 @@ body {
 .topBox p {
     margin: 0;
 }
+
+/* profile page */
 .miniPfpDisplay {
     width: 28px;
     height: 28px;
     border-radius: 50%;
     background-color: white;
+}
+.profilePagePfp {
+    background-color: white;
+    height: 75%;
+    width: auto;
+    max-width: 90%;
+    margin: 10px;
 }
