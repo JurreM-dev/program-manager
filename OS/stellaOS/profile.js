@@ -11,6 +11,7 @@ const profilePage = `
 
 document.getElementById("profileBox").addEventListener("pointerdown", () => {
     createStellaWindow("profile", profilePage)
+    updateProfilePreview()
 });
 
 function pfpLinkMaker() {
@@ -33,17 +34,24 @@ function updatePfpDisplays() {
 
 function uploadPfp(input) {
     profile.pfp = input;
-    updatePfpDisplays()
+    updateProfilePreview()
 }
 
 function updateProfilePreview() {
   document.querySelectorAll(".username").forEach((display) => {
     display.innerText = profile.username;
   });
+  updatePfpDisplays();
+  saveProfile();
+}
+
+function saveProfile() {
+    localforage.setItem("stellaOSUser", profile);
 }
 
 async function startProfilePreview() {
   const potential = await localforage.getItem("stellaOSUser");
+  console.log(potential)
   if(potential) {
     profile = potential
   }

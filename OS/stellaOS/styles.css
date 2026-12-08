@@ -120,6 +120,9 @@ body {
     height: 28px;
     border-radius: 50%;
     background-color: white;
+    border: none;
+    box-sizing: border-box;
+    object-fit: cover;
 }
 .profilePagePfp {
     background-color: white;
