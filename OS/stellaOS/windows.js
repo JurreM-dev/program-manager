@@ -1,5 +1,6 @@
 windowHeightCounter = 10000;
-function createStellaWindow(title) {
+
+function createStellaWindow(title, content = "") {
   const stellaWindow = document.createElement("div");
   stellaWindow.classList.add("stellaWindow");
 
@@ -17,6 +18,11 @@ function createStellaWindow(title) {
   closeBtn.onclick = () => {
     stellaWindow.remove();
   };
+
+  const windowContent = document.createElement("div");
+  windowContent.classList.add("windowContent");
+  windowContent.innerHTML = content;
+  stellaWindow.appendChild(windowContent);
 
   const windowTitle = document.createElement("p");
   windowTitle.classList.add("windowTitle");
