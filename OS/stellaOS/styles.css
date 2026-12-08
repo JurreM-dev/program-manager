@@ -131,3 +131,35 @@ body {
     max-width: 90%;
     margin: 10px;
 }
+
+/* terminal */
+.terminal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box
+}
+.terminal hr {
+    width: 100%;
+}
+.terminalOut {
+    height: 85%;
+    width: 100%;
+}
+.terminalInBox {
+    height: 10%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.terminalIn {
+    height: 100%;
+    background: none;
+    border: none;
+    width: 90%;
+    outline: none;
+}
