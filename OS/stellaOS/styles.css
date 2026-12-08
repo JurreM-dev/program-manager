@@ -67,6 +67,9 @@ body {
     margin: 0;
     overflow: auto;
     scrollbar-width: none;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 }
 .windowContent iframe {
     display: block;

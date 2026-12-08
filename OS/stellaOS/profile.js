@@ -3,7 +3,14 @@ let profile = {
   pfp: null,
 };
 
-document.getElementById("profileBox").addEventListener("pointerdown", () => {});
+const profilePage = `
+    <h1>profile</h1>
+    <img class="profilePagePfp">
+`
+
+document.getElementById("profileBox").addEventListener("pointerdown", () => {
+    createStellaWindow("profile", profilePage)
+});
 
 function updateProfilePreview() {
   document.querySelectorAll(".username").forEach((display) => {
