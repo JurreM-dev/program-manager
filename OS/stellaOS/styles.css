@@ -1,3 +1,20 @@
+:root {
+    /* background variables */
+    --standard-background: linear-gradient(to right, #310540, #050133, #33012b);
+    --green-galaxy-background: linear-gradient(to right, #120840, #043a1d, #156a0f);
+    --purple-galaxy-background: linear-gradient(to right, #4f0535, #5e035b, #410f6a);
+}
+
+body {
+    background: var(--standard-background);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+/* windows */
 .stellaWindow {
     border-radius: 20px;
     resize: both;
@@ -57,4 +74,45 @@
     height: 100%;
     border: 0;
     margin: 0;
+}
+
+/* major UI */
+#topBar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 38px;
+    background-color: #0b0114;
+    border-bottom: 1px solid grey;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+}
+.topBox {
+    box-sizing: border-box;
+    border-radius: 12px;
+    background-color: rgba(42, 42, 42, 0.442);
+    padding: 0 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    gap: 8px;
+    user-select: none;
+    cursor: default;
+}
+.topBox:hover {
+    background-color: rgba(104, 96, 96, 0.442);
+}
+.topBox p {
+    margin: 0;
+}
+.miniPfpDisplay {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: white;
 }

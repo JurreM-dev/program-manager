@@ -1,12 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <link rel="stylesheet" href="./styles.css">
-    </head>
-    <body>
-        <h1>stellaOS</h1>
-        <button onclick="createStellaWindow('test')">window test</button>
-        <script src="../autumnOS/helpers.js"></script>
-        <script src="./windows.js"></script>
-    </body>
+  <head>
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script src="./../../libraries/localforage.min.js"></script>
+  </head>
+  <body>
+    <div id="topBar">
+      <div></div>
+      <div id="profileBox" class="topBox">
+        <p class="username">username</p>
+        <img class="miniPfpDisplay" />
+      </div>
+    </div>
+
+    <script src="./windows.js"></script>
+    <script src="./profile.js"></script>
+  </body>
 </html>
