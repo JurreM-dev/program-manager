@@ -153,6 +153,7 @@ body {
     flex-direction: column;
     overflow-wrap: anywhere;
     overflow-x: hidden;
+    scrollbar-width: none;
 }
 .terminalInBox {
     height: 10%;

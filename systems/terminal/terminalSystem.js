@@ -31,6 +31,21 @@ export class TerminalSystem {
         mkdir: (args) => {
             const fileName = args[0];
             mkdir(fileName, this.#print);
+        },
+        ls: (args) => {
+            ls(args, this.#print)
+        },
+        rm: (args) => {
+            const fileName = args[0];
+            rm(fileName, this.#print);
+        },
+        touch: (args) => {
+            const fileName = args[0];
+            touch(fileName, this.#print);
+        },
+        cd: (args) => {
+            const dirName = args[0];
+            cd(dirName, this.#print);
         }
     }
 }

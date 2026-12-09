@@ -39,4 +39,6 @@ function createStellaWindow(title, content = "") {
       stellaWindow.style.zIndex = windowHeightCounter;
     }
   });
+
+  return windowContent;
 }

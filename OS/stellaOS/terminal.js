@@ -16,24 +16,31 @@ const terminalUI = `
     </div>
 `
 
-function print(msg) {
+let curTerminal;
+
+function print(msg, terminal = null) {
     const text = document.createElement("p");
     text.innerText = msg;
-    text.classList.add("gradientText")
-    document.querySelectorAll(".terminalOut").forEach((terminal) => {
-        terminal.appendChild(text);
-    })
+    text.classList.add("gradientText");
+    if(!curTerminal) {
+        return;
+    }
+    curTerminal.appendChild(text);
 }
 
 function runCommand(input) {
+    curTerminal = input.closest(".terminal").querySelector(".terminalOut");
     const data = input.value;
     input.value = "";
     print(">> " + data);
     system.exec(data);
+    curTerminal.scrollTop = curTerminal.scrollHeight
 }
 
 function startTerminal() {
-    createStellaWindow("terminal", terminalUI)
+    const terminal = createStellaWindow("terminal", terminalUI).querySelector(".terminal")
+    curTerminal = terminal.querySelector(".terminalOut");
+    print("stellaOS terminal running")
 }
 
 startTerminal()
