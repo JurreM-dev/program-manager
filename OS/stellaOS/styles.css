@@ -148,6 +148,11 @@ body {
 .terminalOut {
     height: 85%;
     width: 100%;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
 }
 .terminalInBox {
     height: 10%;
@@ -162,4 +167,5 @@ body {
     border: none;
     width: 90%;
     outline: none;
+    caret-color: white;
 }

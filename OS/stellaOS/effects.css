@@ -3,17 +3,18 @@
 }
 .gradientText {
   font-weight: bold;
-  width: 100%;
-  height: 100%;
   font-size: 14.5px;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
   background: var(--text-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   background-attachment: local;
-}
-.gradientText p {
-    font-weight: bold;
 }
