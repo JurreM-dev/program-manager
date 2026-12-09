@@ -5,7 +5,6 @@
   font-weight: bold;
   font-size: 14.5px;
   display: block;
-  width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   white-space: pre-wrap;
@@ -17,4 +16,5 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   background-attachment: local;
+  margin: 2px;
 }

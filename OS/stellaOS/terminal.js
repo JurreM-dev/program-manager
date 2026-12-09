@@ -1,3 +1,10 @@
+const callObj = {}
+let system;
+
+window.addEventListener('load', () => {
+    system = new TerminalSystem(callObj, print);
+}, {once: true})
+
 const terminalUI = `
     <div class="terminal">
         <div class="terminalOut"></div>
@@ -22,6 +29,7 @@ function runCommand(input) {
     const data = input.value;
     input.value = "";
     print(">> " + data);
+    system.exec(data);
 }
 
 function startTerminal() {

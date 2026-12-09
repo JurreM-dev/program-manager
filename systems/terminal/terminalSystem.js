@@ -30,7 +30,7 @@ export class TerminalSystem {
     #commandObj = {
         mkdir: (args) => {
             const fileName = args[0];
-            mkdir(fileName, this.#print().bind(this));
+            mkdir(fileName, this.#print);
         }
     }
 }
