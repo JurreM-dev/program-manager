@@ -7,7 +7,7 @@ function installApp(appName) {
         warning("app not found")
         return;
     }
-    notification("app installed");
+    notification("app installed: " + appName);
 }
 
 // saving function

@@ -11,6 +11,7 @@ export class TerminalSystem {
     #tryEnv(funcName, ...args) {
         if(!this.#callObj[funcName] || typeof this.#callObj[funcName] !== "function") {
             this.#print("environment function cannot be called in current environment");
+            console.log(this.#callObj);
             return;
         }
         this.#callObj[funcName](...args);
@@ -46,6 +47,11 @@ export class TerminalSystem {
         cd: (args) => {
             const dirName = args[0];
             cd(dirName, this.#print);
+        },
+
+        "app-install": (args) => {
+            const appName = args[0];
+            this.#tryEnv("installApp", appName);
         }
     }
 }

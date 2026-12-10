@@ -1,4 +1,6 @@
-const callObj = {}
+const callObj = {
+    installApp
+}
 let system;
 
 window.addEventListener('load', () => {
