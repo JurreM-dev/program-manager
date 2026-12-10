@@ -52,6 +52,10 @@ export class TerminalSystem {
         "app-install": (args) => {
             const appName = args[0];
             this.#tryEnv("installApp", appName);
+        },
+        "app-open": (args) => {
+            const appName = args[0];
+            this.#tryEnv("openApp", appName);
         }
     }
 }

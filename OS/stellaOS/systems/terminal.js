@@ -1,5 +1,6 @@
 const callObj = {
-    installApp
+    installApp,
+    openApp
 }
 let system;
 

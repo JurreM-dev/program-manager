@@ -32,6 +32,21 @@ function installApp(appName) {
     notification("app installed: " + appName);
 }
 
+function openApp(appName) {
+    if(!downloadedLoaded || !listLoaded) {
+        return;
+    }
+    if(!downloadedApps.some(app => app.name === appName)) {
+        notification("app not installed");
+        return;
+    }
+    const app = downloadedApps.find(now => now.name === appName);
+    const link = "./../../" + app.path;
+    createStellaWindow(appName, `
+        <iframe class="appWindow" src=${link}></iframe>
+    `)
+}
+
 // saving function
 
 function saveApps() {
