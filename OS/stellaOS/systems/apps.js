@@ -1,12 +1,34 @@
 let appData;
 
-let downloadedApps;
+let downloadedApps = [];
+
+let downloadedLoaded = false;
+let listLoaded = false;
 
 function installApp(appName) {
+    if(!downloadedLoaded || !listLoaded) {
+        return;
+    }
     if(!Object.values(appData).some(app => app.name === appName)) {
         warning("app not found")
         return;
     }
+    const app = Object.values(appData).find(app => app.name === appName);
+    if(downloadedApps.find(now => now.name === appName) && downloadedApps.find(now => now.name === appName).version === app.version) {
+        notification("app already installed");
+        return;
+    }
+    if(downloadedApps.find(now => now.name === appName) && downloadedApps.find(now => now.name === appName).version !== app.version) {
+        notification("app already installed, updating...");
+        downloadedApps = downloadedApps.map(found => 
+            found.name === appName ? app : found
+        );
+        notification("updated!");
+        saveApps();
+        return;
+    }
+    downloadedApps.push(app);
+    saveApps()
     notification("app installed: " + appName);
 }
 
@@ -25,12 +47,13 @@ async function loadDownloadedApps() {
     if(potential) {
         downloadedApps = potential;
     };
+    downloadedLoaded = true;
 }
 
 async function fetchAppList() {
     const data = await (await fetch("./../../programs.json")).json();
     appData = data.programs;
-    console.log(appData);
+    listLoaded = true;
 }
 
 function start() {
