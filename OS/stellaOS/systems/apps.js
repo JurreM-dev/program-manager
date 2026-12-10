@@ -4,10 +4,10 @@ let downloadedApps;
 
 function installApp(appName) {
     if(!Object.values(appData).some(app => app.name === appName)) {
-        console.log("app not found")
+        warning("app not found")
         return;
     }
-    console.log("app installed");
+    notification("app installed");
 }
 
 // saving function
