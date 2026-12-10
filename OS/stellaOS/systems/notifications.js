@@ -29,10 +29,20 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('pagehide', closeChannel);
 
+function notificationUI(notification) {
+  const box = document.createElement("div");
+  box.classList.add("notification");
+  box.innerText = notification;
+  document.getElementById("notificationPlace").appendChild(box);
+  setTimeout(() => {
+    box.remove();
+  }, 4000)
+}
+
 notificationChannel.onmessage = (event) => {
     if(event.data.type === "normal") {
-        alert("notification: " + event.data.message);
+        notificationUI(event.data.message);
     } else if(event.type === "warning") {
-        alert("warning: " + event.data.message);
+
     }
 }

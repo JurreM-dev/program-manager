@@ -1,0 +1,22 @@
+.notificationsContainer {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    right: 10px;
+    top: 45px;
+    width: 165px;
+    pointer-events: none;
+}
+.notification {
+    width: 90%;
+    background-color: rgba(83, 83, 84, 0.513);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
