@@ -13,6 +13,13 @@
             "downloadTime": 6000,
             "message": "A more technical inner OS, made for customizability",
             "version": "v0.1.0"
+        },
+        "stellaOS": {
+            "name": "stellaOS",
+            "path": "./OS/stellaOS/stella.html",
+            "downloadTime": 12000,
+            "message": "a more advanced GUI inner OS",
+            "version": "v0.1.0"
         }
     }
 }
