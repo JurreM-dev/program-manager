@@ -37,7 +37,7 @@ function openApp(appName) {
         return;
     }
     if(!downloadedApps.some(app => app.name === appName)) {
-        notification("app not installed");
+        notification(`app (${appName}) not installed`);
         return;
     }
     const app = downloadedApps.find(now => now.name === appName);
@@ -47,6 +47,18 @@ function openApp(appName) {
     `)
 }
 
+function render() {
+    const desk = document.getElementById("desktop");
+    downloadedApps.forEach((app) => {
+        const icon = document.createElement("button");
+        icon.innerText = app.iconEmoji;
+        icon.classList.add("appIcon");
+        desk.appendChild(icon);
+        icon.onclick = () => {
+            openApp(app.name);
+        }
+    })
+}
 // saving function
 
 function saveApps() {
@@ -63,6 +75,7 @@ async function loadDownloadedApps() {
         downloadedApps = potential;
     };
     downloadedLoaded = true;
+    render();
 }
 
 async function fetchAppList() {

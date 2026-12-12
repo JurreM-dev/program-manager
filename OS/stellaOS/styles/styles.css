@@ -81,9 +81,9 @@ body {
 
 /* major UI */
 #topBar {
-    position: fixed;
+  /*  position: fixed;
     left: 0;
-    top: 0;
+    top: 0; */
     box-sizing: border-box;
     width: 100%;
     height: 38px;
@@ -174,4 +174,25 @@ body {
 .appWindow {
     width: 100%;
     height: 100%;
+}
+
+#desktop {
+    height: calc(100% - 38px);
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.appIcon {
+    width: 65px;
+    height: 65px;
+    background-color: rgba(75, 75, 75, 0.525);
+    font-size: 30px;
+    border-radius: 25px;
+    border-shape: squircle;
+}
+.appIcon:hover {
+    background-color: rgba(148, 147, 147, 0.525);
 }
