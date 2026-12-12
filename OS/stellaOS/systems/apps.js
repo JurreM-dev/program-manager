@@ -28,7 +28,8 @@ function installApp(appName) {
         return;
     }
     downloadedApps.push(app);
-    saveApps()
+    saveApps();
+    render();
     notification("app installed: " + appName);
 }
 
@@ -49,6 +50,7 @@ function openApp(appName) {
 
 function render() {
     const desk = document.getElementById("desktop");
+    desk.replaceChildren();
     downloadedApps.forEach((app) => {
         const icon = document.createElement("button");
         icon.innerText = app.iconEmoji;
