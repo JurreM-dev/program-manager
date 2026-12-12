@@ -34,6 +34,7 @@
     <div id="buttonBox">
       <button onclick="saveFile()">export to file system</button>
     </div>
+    <script src="./../notifications.js"></script>
     <script>
       const queryString = window.location.search;
       const urlParams = new URLSearchParams(queryString);
@@ -50,6 +51,7 @@
       function saveFile() {
         let fileName = prompt("file name?") ?? "unknown.txt";
         writeFile(fileName, view.state.doc.toString(), alert);
+        notification(`file saved as ${fileName}`);
       }
     </script>
     <script type="module">

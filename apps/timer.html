@@ -37,7 +37,7 @@
                 <button onclick="confirmTime()">confirm</button>
             </details>
         </div>
-
+        <script src="./../notifications.js"></script>
         <script>
             const display = document.getElementById("display")
             const startBtn = document.getElementById("startBtn");
@@ -73,7 +73,8 @@
                 if(timeLeft === 0) {
                     clearInterval(timerInterval);
                     timerInterval = null;
-                    alert("timer is up!")
+                    alert("timer is up!");
+                    notification("timer is up!", 7000);
                 }
             }
 

@@ -43,6 +43,7 @@ function updateIn() {
     stella.train((message) => {
         print(message);
         if(message === "training completed!") {
+            notification("stellaAI model training completed");
             prepBtn.innerText = "generate";
             prepBtn.onclick = generate;
         }

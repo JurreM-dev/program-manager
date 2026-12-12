@@ -1,6 +1,6 @@
-function notification(msg) {
+function notification(msg, displayTime = 5000) {
     const notificationChannel = new BroadcastChannel("notifications");
-    notificationChannel.postMessage({ type: "normal", message: msg});
+    notificationChannel.postMessage({ type: "normal", message: msg, time: displayTime});
     notificationChannel.close()
 } 
 

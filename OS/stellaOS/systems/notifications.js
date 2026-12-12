@@ -29,19 +29,19 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('pagehide', closeChannel);
 
-function notificationUI(notification) {
+function notificationUI(notification, timer) {
   const box = document.createElement("div");
   box.classList.add("notification");
   box.innerText = notification;
   document.getElementById("notificationPlace").appendChild(box);
   setTimeout(() => {
     box.remove();
-  }, 4000)
+  }, timer)
 }
 
 notificationChannel.onmessage = (event) => {
     if(event.data.type === "normal") {
-        notificationUI(event.data.message);
+        notificationUI(event.data.message, event.data.time);
     } else if(event.type === "warning") {
 
     }
