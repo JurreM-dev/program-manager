@@ -53,6 +53,11 @@ export class TerminalSystem {
             const path = args[1];
             mv(fileName, path, this.#print);
         },
+        cp: (args) => {
+            const fileName = args[0];
+            const path = args[1];
+            cp(fileName, path, this.#print);
+        },
 
         "app-install": (args) => {
             const appName = args[0];

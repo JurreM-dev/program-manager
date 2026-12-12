@@ -158,6 +158,10 @@ function mv(fileName, path, logs = console.log, del = true) {
   saveRoot();
 }
 
+function cp(fileName, path, logs = console.log) {
+  mv(fileName, path, logs, false);
+}
+
 // READING AND WRITING FILES
 
 function writeFile(fileName, content, log = console.log) {
