@@ -113,6 +113,9 @@ body {
 .topBox p {
     margin: 0;
 }
+.topBpx button {
+    color: white;
+}
 
 /* profile page */
 .miniPfpDisplay {
@@ -130,6 +133,18 @@ body {
     width: auto;
     max-width: 90%;
     margin: 10px;
+}
+#terminalOpener {
+    background: none;
+    border: none;
+    border-radius: 20px;
+    padding: 8px;
+    color: white;
+}
+
+/* jump topBox */
+#terminalOpener:hover {
+    background-color: rgba(175, 167, 167, 0.442);
 }
 
 /* terminal */

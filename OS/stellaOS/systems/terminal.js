@@ -46,4 +46,4 @@ function startTerminal() {
     print("stellaOS terminal running")
 }
 
-startTerminal()
+document.getElementById("terminalOpener").onclick = startTerminal;
