@@ -54,9 +54,10 @@ function render() {
         icon.innerText = app.iconEmoji;
         icon.classList.add("appIcon");
         desk.appendChild(icon);
-        icon.onclick = () => {
+        icon.addEventListener('dblclick', () => {
             openApp(app.name);
         }
+    )
     })
 }
 // saving function
