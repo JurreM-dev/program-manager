@@ -9,3 +9,9 @@ function warning(msg) {
     notificationChannel.postMessage({ type: "warning", message: msg});
     notificationChannel.close()
 }
+
+function fileOpenRequest(filePath) {
+    const notificationChannel = new BroadcastChannel("notifications");
+    notificationChannel.postMessage({ type: "open file", path: filePath});
+    notificationChannel.close()
+}

@@ -5,6 +5,8 @@ let root = {
   directory: "/",
 };
 
+let loaded = false;
+
 let currentDirectory = root;
 let currentPath = "/";
 
@@ -15,6 +17,8 @@ window.fileManagerReady = (async () => {
     currentDirectory = root;
     currentPath = "/";
   }
+
+  loaded = true;
 })();
 
 // MAIN SYSTEMS
@@ -42,7 +46,8 @@ function getDirectoryByPath(path) {
 }
 
 // MAIN FILE MANAGER COMMANDS
-function mkdir(dirName, Logs) {
+function mkdir(dirName, Logs = console.log) {
+  if(!loaded) return;
   if(currentDirectory.files.some(dir => dir.name === dirName)) {
     Logs("directory already exists");
     return;
@@ -59,6 +64,7 @@ function mkdir(dirName, Logs) {
 }
 
 function touch(fileName, Logs = console.log) {
+  if(!loaded) return;
   let fileParts = fileName.split(".");
   let newFile = {
     type: "file",
@@ -73,6 +79,7 @@ function touch(fileName, Logs = console.log) {
 }
 
 function cd(dirName, Logs = console.log) {
+  if(!loaded) return;
   if (dirName === "..") {
     if (currentPath !== "/") {
       let pathParts = currentPath.split("/").filter((part) => part !== "");
@@ -97,6 +104,7 @@ function cd(dirName, Logs = console.log) {
 }
 
 function rm(fileName, Logs = console.log) {
+  if(!loaded) return;
   let fileIndex = currentDirectory.files.findIndex((f) => f.name === fileName);
   if (fileIndex !== -1) {
     currentDirectory.files.splice(fileIndex, 1);
@@ -108,6 +116,7 @@ function rm(fileName, Logs = console.log) {
 }
 
 function ls(parts, Logs = console.log) {
+  if(!loaded) return;
   Logs("\n" + "current directory: " + currentPath + "\n");
   let files = currentDirectory.files;
   if (files.length === 0) {
@@ -127,6 +136,7 @@ function ls(parts, Logs = console.log) {
 }
 
 function mv(fileName, path, logs = console.log, del = true) {
+  if(!loaded) return;
   function goto(pathName) {
     if(cd(pathName, logs) === false) {
       logs("directory not found");
@@ -159,46 +169,54 @@ function mv(fileName, path, logs = console.log, del = true) {
 }
 
 function cp(fileName, path, logs = console.log) {
+  if(!loaded) return;
   mv(fileName, path, logs, false);
 }
 
 // READING AND WRITING FILES
 
 function writeFile(fileName, content, log = console.log) {
+  if(!loaded) return;
   const file = currentDirectory.files.find(
     (entry) => entry.name === fileName && entry.type === "file",
   );
   if (file) {
     file.content = content;
   } else {
+    let fileParts = fileName.split(".");
     currentDirectory.files.push({
       type: "file",
       name: fileName,
       directory: currentPath + fileName,
       content: content,
+      typeFile: fileParts[fileParts.length - 1]
     });
   }
   saveRoot();
 }
 
 function writeBinary(fileName, binArr, log = console.log) {
+  if(!loaded) return;
   const file = currentDirectory.files.find(
     (entry) => entry.name === fileName && entry.type === "binary",
   );
   if (file) {
     file.content = binArr;
   } else {
+    let fileParts = fileName.split(".");
     currentDirectory.files.push({
       type: "binary",
       name: fileName,
       directory: currentPath + fileName,
       content: binArr,
+      typeFile: fileParts[fileParts.length - 1]
     });
   }
   saveRoot();
 }
 
 function readFile(fileName, log = console.log) {
+  if(!loaded) return;
   let file = currentDirectory.files.find(
     (f) => f.name === fileName && f.type === "file",
   );
@@ -210,6 +228,7 @@ function readFile(fileName, log = console.log) {
 }
 
 function readBin(fileName, log = console.log) {
+  if(!loaded) return;
   let file = currentDirectory.files.find(
     (f) => f.name === fileName && f.type === "binary",
   );
@@ -220,7 +239,22 @@ function readBin(fileName, log = console.log) {
   }
 }
 
+function readDir() {
+  if(!loaded) return;
+  const list = [];
+  currentDirectory.files.forEach((file) => {
+    const item = {
+      name: file.name,
+      type: file.type,
+      fileType: file.typeFile ?? "??"
+    }
+    list.push(item);
+  });
+  return list;
+}
+
 function refreshFiles() {
+  loaded = false;
   (async () => {
   const potential = await localforage.getItem("rootSave");
   if (potential) {
@@ -228,6 +262,7 @@ function refreshFiles() {
     currentDirectory = root;
     currentPath = "/";
   }
+  loaded = true;
 })();
 }
 

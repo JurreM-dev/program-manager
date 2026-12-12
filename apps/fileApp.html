@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+
+        <script src="./../libraries/localforage.min.js"></script>
+        <script src="./../fileManager.js"></script>
+        <script src="./../notifications.js"></script>
+    </head>
+    <body>
+        <script>
+            function loadFiles() {
+                const files = readDir();
+                files.forEach((file) => {
+                    let icon;
+                    if(file.type === "binary") {
+                        icon = "📟";
+                    } else if(file.type === "directory") {
+                        icon = "📁"
+                    } else {
+                        icon = "📄"
+                    };
+                    const rule = document.createElement("p");
+                    let extra = ""
+                    if(file.type !== "directory") {
+                        extra = `     |    ${file.fileType}`
+                    }
+                    rule.innerText = `${icon}  ${file.name}${extra}`;
+                    document.body.appendChild(rule);
+                });
+            }
+            setTimeout(() => {
+                mkdir("ok");
+                touch("lol.txt")
+                loadFiles();
+            }, 100)
+        </script>
+    </body>
+</html>
