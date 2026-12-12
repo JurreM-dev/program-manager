@@ -1,10 +1,10 @@
 let notificationChannel = null;
-const pendingNotifications = [];
 
 function openChannel() {
   if (notificationChannel) return;
 
   notificationChannel = new BroadcastChannel('notifications');
+
   notificationChannel.onmessage = handleNotification;
 }
 
@@ -18,16 +18,16 @@ function closeChannel() {
 openChannel();
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
+  if (document.visibilityState === 'hidden') {
+    closeChannel();
+  } else {
     openChannel();
-    pendingNotifications.splice(0).forEach(showNotification);
   }
 });
 
 window.addEventListener('pagehide', closeChannel);
-window.addEventListener('pageshow', openChannel);
 
-function notificationUI(notification, timer = 5000) {
+function notificationUI(notification, timer) {
   const box = document.createElement("div");
   box.classList.add("notification");
   box.innerText = notification;
@@ -37,17 +37,12 @@ function notificationUI(notification, timer = 5000) {
   }, timer)
 }
 
-function showNotification(data) {
-  if (data.type === "normal" || data.type === "warning") {
-    notificationUI(data.message, data.time);
-  }
-}
-
 function handleNotification(event) {
-  if (document.visibilityState === 'hidden') {
-    pendingNotifications.push(event.data);
-    return;
-  }
+  if(event.data.type === "normal") {
+        notificationUI(event.data.message, event.data.time);
+    } else if(event.type === "warning") {
 
-  showNotification(event.data);
+    }
 }
+
+notificationChannel.onmessage = handleNotification
