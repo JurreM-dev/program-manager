@@ -91,7 +91,7 @@ function cd(dirName, Logs = console.log) {
       Logs("changed directory to " + currentPath);
     } else {
       Logs("error, could not find directory");
-      return;
+      return false;
     }
   }
 }
@@ -124,6 +124,38 @@ function ls(parts, Logs = console.log) {
       }
     });
   }
+}
+
+function mv(fileName, path, logs = console.log, del = true) {
+  function goto(pathName) {
+    if(cd(pathName, logs) === false) {
+      logs("directory not found");
+      return;
+    }
+  }
+
+  const startDir = currentDirectory;
+  const startPath = currentPath;
+
+  const pathParts = path.trim().split("/");
+  const fileExists = currentDirectory.files.some(file => file.name === fileName) 
+  if(!fileExists) {
+    logs("file does not exist");
+    return;
+  }
+  const file = currentDirectory.files.find(file => file.name === fileName);
+  pathParts.forEach((part) => {
+    part = part.trim();
+    goto(part);
+  });
+  currentDirectory.files.push(file);
+  currentDirectory = startDir;
+  currentPath = startPath;
+
+  if(del) {
+    rm(fileName, logs);
+  }
+  saveRoot();
 }
 
 // READING AND WRITING FILES
