@@ -15,5 +15,12 @@ export const models = {
         link: "models/v-0-1/stellaV0-0-3.js",
         output: "text",
         input: {prompt: ""}
+      },
+      "stellaV1-letters": {
+        link: "models/V1/stellaV1-letters.js",
+        output: "image",
+        width: 5,
+        height: 7,
+        input: {prompt: ""}
       }
 };
