@@ -21,7 +21,11 @@ function createStellaWindow(title, content = "") {
 
   const windowContent = document.createElement("div");
   windowContent.classList.add("windowContent");
-  windowContent.innerHTML = content;
+  if(typeof content === "string") {
+    windowContent.innerHTML = content;
+  } else {
+    windowContent.appendChild(content);
+  }
   stellaWindow.appendChild(windowContent);
 
   const windowTitle = document.createElement("p");
