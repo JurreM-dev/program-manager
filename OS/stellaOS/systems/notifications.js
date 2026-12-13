@@ -40,8 +40,10 @@ function notificationUI(notification, timer) {
 function handleNotification(event) {
   if(event.data.type === "normal") {
         notificationUI(event.data.message, event.data.time);
-    } else if(event.type === "warning") {
+    } else if(event.data.type === "warning") {
 
+    } else if(event.data.type === "open file") {
+      openFile(event.data.path);
     }
 }
 

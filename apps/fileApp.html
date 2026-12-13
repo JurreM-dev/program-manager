@@ -75,7 +75,7 @@
             };
           } else if(file.type === "file") {
             rule.onclick = () => {
-                fileOpenRequest(currentPath + fileName);
+                fileOpenRequest(currentPath + file.name);
             }
           }
         });
