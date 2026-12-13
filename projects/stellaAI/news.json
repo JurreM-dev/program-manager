@@ -3,5 +3,10 @@
         "title": "official release stellaAI and the stella first 3 models",
         "date": "3-12-2026",
         "content": "StellaAI is the new official AI of stellarOS! It is mainly meant as a hobby project to experiment with ML, it is <strong>not</strong> meant commercially or profesionally. It is also <strong>not</strong> meant to be used for anything important or mental or physical health. <br><br> The V0.1 series has 3 models and is made using the library brain.js. The first model is: V0-0-1, a stat rating model. You give it an attack, defense and speed, and it gives it a rating. The second model is V0-0-2, a very very simple image generation model, it takes a score between 0 and 100 for both B and A and generates a 5x7 image of it. The final model is the LSTM model V0-0-3 which can generate text (kind of...), not very well, but it definitely works and can generate some sentences. <br><br> In the future we want to build more and more models, but stay close to our goals of running locally in the browser with small scale models."
+    },
+    {
+        "title": "first models released in V1 family",
+        "date": "13-12-2026",
+        "content": "the first 2 models of stella V1 have released, V1-letters and V1-questions. Both use reusable data sets for the in-browser training meaning they could improve with new model releases too. <br><br> <strong>V1-letters:</strong><br>The first model is V1-letters, taking 'prompt' input, transforms that into letters and sets them to 100. It currently generates A, B, C and D properly. It seems to perform better than V0-0-2. <br><br><strong>V1-questions:</strong><br>This is a text model with a different architecture compared to V0-0-3, it seems to be smarter and generate more coherent sentences within understood contexts."
     }
 ]
