@@ -39,7 +39,6 @@ function trainStella() {
         logPeriod: 50
     });
     self.postMessage({ message: "training-completed" });
-    ready = true;
 }
 
 function run(input) {

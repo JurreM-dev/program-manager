@@ -22,5 +22,10 @@ export const models = {
         width: 5,
         height: 7,
         input: {prompt: ""}
+      },
+      "stellaV1-questions": {
+        link: "models/V1/stellaV1-questions.js",
+        output: "text",
+        input: {prompt: ""}
       }
 };
