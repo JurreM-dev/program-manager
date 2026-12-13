@@ -1,39 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
 
-        <script src="./../libraries/localforage.min.js"></script>
-        <script src="./../fileManager.js"></script>
-        <script src="./../notifications.js"></script>
-    </head>
-    <body>
-        <script>
-            function loadFiles() {
-                const files = readDir();
-                files.forEach((file) => {
-                    let icon;
-                    if(file.type === "binary") {
-                        icon = "📟";
-                    } else if(file.type === "directory") {
-                        icon = "📁"
-                    } else {
-                        icon = "📄"
-                    };
-                    const rule = document.createElement("p");
-                    let extra = ""
-                    if(file.type !== "directory") {
-                        extra = `     |    ${file.fileType}`
-                    }
-                    rule.innerText = `${icon}  ${file.name}${extra}`;
-                    document.body.appendChild(rule);
-                });
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .fileLister {
+        width: 90vw;
+        height: 5vh;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        font-size: 3vh;
+        padding-left: 10px;
+        user-select: none;
+      }
+      .fileLister:hover {
+        padding-left: 20px;
+        font-size: 3.5vh;
+      }
+
+      #place {
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+
+    <script src="./../libraries/localforage.min.js"></script>
+    <script src="./../fileManager.js"></script>
+    <script src="./../notifications.js"></script>
+  </head>
+  <body>
+    <div id="place"></div>
+    <script>
+      function loadFiles() {
+        const files = readDir();
+        document.getElementById("place").replaceChildren();
+        if (currentPath !== "/") {
+          const rule = document.createElement("p");
+          rule.innerText = `📂  ..`;
+          rule.classList.add("fileLister");
+          document.getElementById("place").appendChild(rule);
+          rule.onclick = () => {
+            cd("..");
+            loadFiles()
+            return;
+          };
+        }
+        files.forEach((file) => {
+          let icon;
+          if (file.type === "binary") {
+            icon = "📟";
+          } else if (file.type === "directory") {
+            icon = "📁";
+          } else {
+            icon = "📄";
+          }
+          const rule = document.createElement("p");
+          let extra = "";
+          if (file.type !== "directory") {
+            extra = `     |    ${file.fileType}`;
+          }
+          rule.innerText = `${icon}  ${file.name}${extra}`;
+          rule.classList.add("fileLister");
+          document.getElementById("place").appendChild(rule);
+          if (file.type === "directory") {
+            rule.onclick = () => {
+              cd(file.name);
+              loadFiles();
+              return;
+            };
+          } else if(file.type === "file") {
+            rule.onclick = () => {
+                fileOpenRequest(currentPath + fileName);
             }
-            setTimeout(() => {
-                mkdir("ok");
-                touch("lol.txt")
-                loadFiles();
-            }, 100)
-        </script>
-    </body>
+          }
+        });
+      }
+      setTimeout(() => {
+        loadFiles();
+      }, 100);
+    </script>
+  </body>
 </html>

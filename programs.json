@@ -121,6 +121,14 @@
       "installationTime": 7500,
       "version": "v0.1.0",
       "iconEmoji": "🔶"
+    },
+    "fileApp": {
+      "name": "fileApp",
+      "path": "apps/fileApp.html",
+      "message": "a simple files app",
+      "installationTime": 1200,
+      "version": "v0.1.0",
+      "iconEmoji": "📁"
     }
   }
 }
