@@ -129,6 +129,14 @@
       "installationTime": 1200,
       "version": "v0.1.0",
       "iconEmoji": "📁"
+    },
+    "skyDrive": {
+      "name": "skyDrive",
+      "path": "apps/skyDrive.html",
+      "message": "the main doc opener for skyDocs",
+      "installationTime": 700,
+      "version": "v0.1.0",
+      "iconEmoji": "🌨"
     }
   }
 }
