@@ -49,10 +49,11 @@ for this use:
 ## more docs:
 
 * [autumnOS docs](OS/autumnOS/autumnOS.md)
+* [bronzeOS docs](OS/bronzeOS/bronzeOS.md)
+* [stellaOS docs](OS/stellaOS/stellaOS.md)
 * [eclipse docs](eclipse/eclipse.md)
 * [moon game engine docs](projects/game-engine/moon-game-engine.md)
 * [bronze language docs](projects/bronze/bronzeLang.md)
-* [bronzeOS docs](OS/bronzeOS/bronzeOS.md)
 * [stellaVM docs](systems/stellaVM/stellaVM.md)
 * [star docs](systems/star/star.md)
 * [stellaAI docs](systems/stellaAI/stellaAI.md)

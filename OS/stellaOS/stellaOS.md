@@ -1,0 +1,23 @@
+# stellaOS docs
+## what is stellaOS?
+stellaOS is the third inner OS system built for stellarOS, meant to grow to become the best.
+
+## installing
+in the main terminal run:
+* `os download stellaOS`
+* `os boot stellaOS`
+
+## profile
+in the top right corner you can make a profile, this is saved locally using indexedDB through the localforage library.
+
+## terminal
+the terminal can be opened in the top left, it uses the [terminal system](./../../systems/terminal/terminalSystem.md) and is currently the only way to install apps and make and remove files
+
+## apps
+To install an app use app-install in the terminal. After you can open it by double tapping the appeared icon or with app-open
+
+## files
+Files can be opened and edited using the fileApp. To control directories and files you use the terminal.
+
+## notifications
+stellaOS is the first system supporting notifications. These are sent in apps using the broadcast API and caught by stellaOS to display them or for communications like file open requests.
