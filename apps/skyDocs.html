@@ -9,6 +9,7 @@
       rel="stylesheet"
     />
     <script src="./../libraries/localforage.min.js"></script>
+    <script src="../notifications.js"></script>
     <style>
       :root {
         color-scheme: light;
@@ -271,6 +272,11 @@
         },
       });
 
+      const queryString = window.location.search;
+      const urlParams = new URLSearchParams(queryString);
+      
+      const fileOpened = urlParams.get("document");
+
       function saveFile() {
         let fileName = document.getElementById("nameInput").value;
         if (!fileName) {
@@ -282,26 +288,37 @@
           name: fileName.split(" ").join("_"),
           content: quill.getContents(),
         };
-        alert(
-          "succesfully saved content (all white space replaced with underscores)",
+        notification(
+          "succesfully saved content",
         );
         localforage.setItem("skyDocuments", docs);
       }
 
-      async function loadFile() {
-        let name = prompt("what file do you want to load?");
+      async function loadFile(fileName) {
+        let name;
+        if(!fileName && first) {
+          first == false;
+          return;
+        }
+        if(!fileName) {
+          name = prompt("what file do you want to load?");
         if (!name) {
           alert("input a valid name");
           return;
         }
-        loadDocs();
+        } else {
+          name = fileName;
+        }
+        await loadDocs();
         if (!docs[name]) {
           alert("file not found");
+          first = false;
           return;
         }
         quill.setContents(docs[name].content);
         document.getElementById("nameInput").value = docs[name].name;
-        alert("succesfully loaded content");
+        notification("succesfully loaded content");
+        first = false;
       }
       async function loadDocs() {
         let potential = await localforage.getItem("skyDocuments");
@@ -310,7 +327,8 @@
         }
         docs = potential;
       }
-      loadDocs();
+      let first = true;
+      loadFile(fileOpened);
       quill.root.setAttribute("spellcheck", false);
     </script>
   </body>
