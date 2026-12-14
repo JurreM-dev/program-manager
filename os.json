@@ -19,7 +19,7 @@
             "path": "./OS/stellaOS/stella.html",
             "downloadTime": 12000,
             "message": "a more advanced GUI inner OS",
-            "version": "v0.2.0"
+            "version": "v0.2.1"
         }
     }
 }
