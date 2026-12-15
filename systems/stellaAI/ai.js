@@ -39,7 +39,7 @@ export class StellaAI {
     this.model.onmessage = (event) => {
       const data = event.data;
 
-      if (data.message == "run-completed") {
+      if (data.message === "run-completed") {
         print("model output: ", data.output);
       }
     };

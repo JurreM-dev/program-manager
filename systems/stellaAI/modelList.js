@@ -27,5 +27,10 @@ export const models = {
         link: "models/V1/stellaV1-questions.js",
         output: "text",
         input: {prompt: ""}
+      },
+      "stellaV1-colors": {
+        link: "models/V1/stellaV1-colors.js",
+        output: "hsl-color",
+        input: {prompt: ""}
       }
 };

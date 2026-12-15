@@ -14,6 +14,7 @@ function print(message) {
   const p = document.createElement("p");
   p.innerText = message;
   chatArea.appendChild(p);
+  chatArea.scrollTop = chatArea.scrollHeight;
 }
 
 function updateIn() {
@@ -143,7 +144,9 @@ function generate() {
           ctx.fillRect(x, y, 1, 1);
         })
         canvas.classList.add("imgOut");
-        document.getElementById("chatOutput").appendChild(canvas);
+        const chatArea = document.getElementById("chatOutput");
+        chatArea.appendChild(canvas);
+        chatArea.scrollTop = chatArea.scrollHeight;
       } else if(models[currentModel].output === "text") {
         if(safetyControl(result.output)) {
           print("sorry, we cannot talk about that topic, please try again with a different input");
@@ -153,7 +156,18 @@ function generate() {
         inElements.forEach((element) => {
           element.value = "";
         })
-      }else {
+      } else if(models[currentModel].output === "hsl-color") {
+        const div = document.createElement("div");
+        div.style.width = "80px";
+        div.style.height = "80px";
+        div.style.backgroundColor = result.output;
+        const chatArea = document.getElementById("chatOutput");
+        chatArea.appendChild(div);
+        chatArea.scrollTop = chatArea.scrollHeight;
+        inElements.forEach((element) => {
+          element.value = "";
+        })
+      } else {
         print("unsupported model output");
       }
     })

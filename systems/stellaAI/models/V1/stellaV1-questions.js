@@ -25,7 +25,6 @@ async function load() {
 }
 
 function trainStella() {
-    console.log("reached");
     if(!ready) {
         console.log("not ready");
         setTimeout(() => {
@@ -33,7 +32,6 @@ function trainStella() {
         }, 1000);
         return;
     }
-    console.log("start training");
     net.train(trainData, {
         iterations: 250,
         log: true,

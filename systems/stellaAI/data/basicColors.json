@@ -1,0 +1,42 @@
+[
+    {
+        "input": "red",
+        "output": [0.00]
+    },
+    {
+        "input": "orange",
+        "output": [0.08]
+    },
+    {
+        "input": "yellow",
+        "output": [0.17]
+    },
+    {
+        "input": "lime",
+        "output": [0.25]
+    },
+    {
+        "input": "green",
+        "output": [0.33]
+    },
+    {
+        "input": "cyan",
+        "output": [0.50]
+    },
+    {
+        "input": "blue",
+        "output": [0.67]
+    },
+    {
+        "input": "purple",
+        "output": [0.75]
+    },
+    {
+        "input": "magenta",
+        "output": [0.83]
+    },
+    {
+        "input": "pink",
+        "output": [0.92]
+    }
+]
