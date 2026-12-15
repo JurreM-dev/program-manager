@@ -2,6 +2,11 @@ export class TerminalSystem {
     #print;
     #callObj;
 
+    stellaVm = {
+        ready: false,
+        VM: null
+    }
+
     constructor(commandObj, print) {
         this.#print = print;
         this.#callObj = commandObj;
@@ -25,7 +30,7 @@ export class TerminalSystem {
             this.#print("command does not exist");
             return;
         }
-        this.#commandObj[keyword](args);
+        return this.#commandObj[keyword](args, this.#print);
     }
 
     #commandObj = {
@@ -66,6 +71,48 @@ export class TerminalSystem {
         "app-open": (args) => {
             const appName = args[0];
             this.#tryEnv("openApp", appName);
+        },
+
+        "stellaVM": async (args, print) => {
+            if(typeof createStellaModule !== "function") {
+                this.#print("current environment does not support starting stellaVM");
+                return;
+            }
+            const fileName = args[0];
+            if(!fileName) {
+                this.#print("No file provided");
+                return;
+            }
+            if(!fileName.endsWith(".energy")) {
+                this.#print("File needs to be an energy file");
+                return;
+            }
+            const content = readBin(fileName, this.#print);
+            if(!content) {
+                this.#print("file needs to be a proper energy binary");
+                return;
+            }
+            const { StellaVM } = await import('./../stellaVM/JS/stellaVM.js');
+            const terminalSys = this;
+
+            function execute() {
+                terminalSys.stellaVm.VM.run(content);
+            }
+
+            if(!this.stellaVm.ready) {
+            const stellaVMConfig = {
+                onRuntimeInitialized: function () {
+                    terminalSys.stellaVm.ready = true;
+                    terminalSys.stellaVm.VM = new StellaVM(
+                        this,
+                        print
+                    )
+                    execute();
+                }
+            }
+            return createStellaModule(stellaVMConfig);
+            }
+            execute();
         }
     }
 }

@@ -36,7 +36,13 @@ function runCommand(input) {
     const data = input.value;
     input.value = "";
     print(">> " + data);
-    system.exec(data);
+    const result = system.exec(data);
+    if(result && typeof result.catch === "function") {
+        result.catch((error) => {
+            console.error("Terminal command failed:", error);
+            print(`Command failed: ${error instanceof Error ? error.message : String(error)}`);
+        });
+    }
     curTerminal.scrollTop = curTerminal.scrollHeight
 }
 
