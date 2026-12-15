@@ -139,7 +139,7 @@ export class TerminalSystem {
       }
       const content = readFile(fileName, this.#print);
       if (!content) {
-        this.#print("file needs to be a proper energy binary");
+        this.#print("file needs to be a proper particle file");
         return;
       }
 
@@ -172,5 +172,27 @@ export class TerminalSystem {
       }
       execute();
     },
+    "compile-star": async (args, print) => {
+      const fileName = args[0];
+      if (!fileName) {
+        this.#print("No file provided");
+        return;
+      }
+      if (!fileName.endsWith(".star")) {
+        this.#print("File needs to be a .star file");
+        return;
+      }
+      const content = readFile(fileName, this.#print);
+      if (!content) {
+        this.#print("file needs to be a proper star file");
+        return;
+      }
+
+      const { star } = await import("./../star/kotlin/build/starCompiler.mjs");
+
+      const compiledCode = star(print, content);
+      writeFile(`${fileName.split(".")[0]}.particle`, compiledCode, print);
+      print("succesfully compiled star code into particle");
+    }
   };
 }
