@@ -46,6 +46,13 @@ export class TerminalSystem {
   }
 
   #commandObj = {
+    help: () => {
+      this.#print("Welcome to the terminal system!");
+      this.#print("available commands are:");
+      Object.keys(this.#commandObj).forEach((command) => {
+        this.#print(`- ${command}`);
+      })
+    },
     mkdir: (args) => {
       const fileName = args[0];
       mkdir(fileName, this.#print);
