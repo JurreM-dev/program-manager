@@ -1,3 +1,5 @@
+import appList from './../../programs.json' with { 'type': 'json'};
+
 export class TerminalSystem {
   #print;
   #callObj;
@@ -81,6 +83,22 @@ export class TerminalSystem {
     "app-open": (args) => {
       const appName = args[0];
       this.#tryEnv("openApp", appName);
+    },
+    "program-list": () => {
+      const list = appList.programs;
+      Object.values(list).forEach((item) => {
+        if(item.version !== "v0.0.0" && !item.version.startsWith("x")) {
+          this.#print(`- ${item.name}`);
+        }
+      })
+    },
+    "app-list": () => {
+      const list = appList.programs;
+      Object.values(list).forEach((item) => {
+        if(item.version !== "v0.0.0" && !item.version.startsWith("x")) {
+          this.#print(`- ${item.iconEmoji} ${item.name}`);
+        }
+      })
     },
 
     stellaVM: async (args, print) => {
