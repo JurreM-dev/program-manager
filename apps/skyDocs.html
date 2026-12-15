@@ -295,8 +295,13 @@
       }
 
       async function loadFile(fileName) {
+        notification(first)
         let name;
-        first = false;
+        if(!fileName && first) {
+          notification("reached");
+          first = false;
+          return;
+        }
         if(!fileName) {
           name = prompt("what file do you want to load?");
         if (!name) {
