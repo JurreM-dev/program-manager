@@ -301,6 +301,9 @@
           notification("reached");
           first = false;
           return;
+        } else if(first) {
+          first = false;
+          return;
         }
         if(!fileName) {
           name = prompt("what file do you want to load?");
