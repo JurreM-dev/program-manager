@@ -285,7 +285,7 @@
         }
         loadDocs();
         docs[fileName] = {
-          name: fileName.split(" ").join("_"),
+          name: fileName,
           content: quill.getContents(),
         };
         notification(
@@ -296,10 +296,7 @@
 
       async function loadFile(fileName) {
         let name;
-        if(!fileName && first) {
-          first == false;
-          return;
-        }
+        first = false;
         if(!fileName) {
           name = prompt("what file do you want to load?");
         if (!name) {
