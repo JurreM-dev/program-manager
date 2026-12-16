@@ -1,17 +1,12 @@
-
 {
-  "output": "$(OutDir)tps/",
+  "output": "site/",
   "fileName": "app.js",
-
   "html": {
-    "disabled": false,
-    "title": "Contacts",
-    "head": "<link rel=\"stylesheet\" href=\"contacts.css\">"
+    "title": "webOS Contacts"
   },
-
   "resources": [
     {
-      "name": "contacts.css",
+      "name": "app.css",
       "files": ["style.css"]
     }
   ]

@@ -1,4 +1,4 @@
-name: Build stellaVM, particle accelerator and star, and deploy to GitHub Pages
+name: Build things that need to be built
 
 on:
   push:
@@ -35,6 +35,11 @@ jobs:
         with:
           gradle-version: "9.4.0"
 
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
       - name: Build StellaVM
         run: bash build.sh
         working-directory: systems/stellaVM/C
@@ -46,6 +51,10 @@ jobs:
       - name: Build star Kotlin
         run: bash build.sh
         working-directory: systems/star/kotlin
+
+      - name: Build contacts app
+        run: bash build.sh
+        working-directory: projects/contactsApp
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
