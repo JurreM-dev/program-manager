@@ -40,7 +40,6 @@ function closeContextMenu(event) {
     for(let i = revealed.length - 1; i >= 0; i--) {
         revealed[i].style.display = "none";
         revealed.pop();
-        console.log(revealed);
     }
 
     removeEventListener('pointerdown', menu);

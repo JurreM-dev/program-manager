@@ -48,6 +48,18 @@ function openApp(appName) {
     `)
 }
 
+function deleteApp(appName) {
+    if(!downloadedLoaded || !listLoaded) {
+        return;
+    }
+    if(!downloadedApps.some(app => app.name === appName)) {
+        notification(`app (${appName}) not installed`);
+        return;
+    }
+    downloadedApps = downloadedApps.filter(app => app.name !== appName);
+    saveApps();
+}
+
 function render() {
     const desk = document.getElementById("desktop");
     desk.replaceChildren();
@@ -58,9 +70,13 @@ function render() {
         desk.appendChild(icon);
         icon.addEventListener('dblclick', () => {
             openApp(app.name);
+        })
+        const openAppContextMenu = (event) => {
+            openContextMenu(event.x, event.y, ["deleteBtn"]);
+            document.getElementById("deleteBtn").onclick = () => { deleteApp(app.name); render(); closeContextMenu()};
         }
-    )
-    })
+        icon.addEventListener('contextmenu', openAppContextMenu);
+    });
 }
 // saving function
 
