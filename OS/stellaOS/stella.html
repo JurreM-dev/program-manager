@@ -30,6 +30,12 @@
     <div id="desktop">
     </div>
 
+    <div id="contextMenu" style="display: none; position: absolute;">
+      <button id="deleteBtn">X  delete</button>
+      <button id="startTerminalBtn" onclick="startTerminal()">>_ open terminal</button>
+      <button id="newFileBtn">+ new file</button>
+    </div>
+
     <div id="notificationPlace" class="notificationsContainer"></div>
 
     <script src="./UI/windows.js"></script>
@@ -40,6 +46,7 @@
     <script src="./systems/notifications.js"></script>
     <script src="./systems/terminal.js"></script>
     <script src="./systems/fileOpener.js"></script>
+    <script src="./UI/contextMenu.js"></script>
 
     <script src="../../systems/stellaVM/C/vm.js"></script>
     <script src="../../systems/particle-accelerator/C/particle.js"></script>

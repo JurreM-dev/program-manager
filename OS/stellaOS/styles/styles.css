@@ -214,3 +214,25 @@ body {
 .appIcon:hover {
     background-color: rgba(148, 147, 147, 0.525);
 }
+
+#contextMenu button {
+    display: none;
+    width: 90%;
+    background: none;
+    border: none;
+    font-size: 12px;
+    border-radius: 20px;
+    padding: 4px;
+}
+#contextMenu button:hover {
+    background-color: gray;
+}
+#contextMenu {
+    width: 120px;
+    align-items: center;
+    background-color: darkslategray;
+    border-radius: 20px;
+    z-index: 1000000;
+    flex-direction: column;
+    padding: 10px;
+}
