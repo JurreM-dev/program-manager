@@ -35,3 +35,12 @@ function openFile(path) {
 
   createStellaWindow(`file: ${fileName}`, usedBody);
 }
+
+function createAndOpenFile() {
+  const fileName = prompt("file name?");
+  if(!fileName) {
+    return;
+  }
+  touch(fileName, notification);
+  openFile(fileName);
+}
