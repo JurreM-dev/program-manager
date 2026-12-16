@@ -1,7 +1,7 @@
 importScripts("https://unpkg.com/brain.js")
 
 const net = new brain.recurrent.LSTM({
-    hiddenLayers: [16, 8]
+    hiddenLayers: [32, 16, 8]
 });
 
 self.onmessage = function(event) {
@@ -29,7 +29,8 @@ const trainData = [
     { input: "can you open README.md", output: "open-file|README.md"},
     { input: "show me project.css", output: "open-file|project.css"},
     { input: "load config.yaml", output: "open-file|config.yaml"},
-    { input: "please open draft.docx", output: "open-file|draft.docx"}
+    { input: "please open draft.docx", output: "open-file|draft.docx"},
+    { input: "open the file hello.txt", output: "open-file|hello.txt"}
 ];
 
 function trainStella() {
@@ -43,6 +44,7 @@ function trainStella() {
 
 function run(input) {
     const out = net.run(input.prompt);
+    console.log(out);
     const id = out.split("|")[0];
     const value = input.prompt.split(" ").pop();
     const output = [id, value];
