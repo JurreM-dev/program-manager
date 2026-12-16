@@ -1,5 +1,7 @@
 import { models } from "./modelList.js";
 
+import { handleTool } from "./toolcalls/processor.js";
+
 export class StellaAI {
 
   #trained = false;
@@ -11,6 +13,8 @@ export class StellaAI {
       return;
     }
     this.modelLink = models[this.currModelName].link;
+
+    this.modelType = models[this.currModelName].output;
 
     this.model = new Worker(new URL(this.modelLink, import.meta.url));
   }
@@ -40,6 +44,10 @@ export class StellaAI {
       const data = event.data;
 
       if (data.message === "run-completed") {
+        if(this.modelType === "tool-call") {
+          handleTool(data.output, print);
+          return;
+        }
         print("model output: ", data.output);
       }
     };

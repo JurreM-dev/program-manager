@@ -31,6 +31,11 @@ export const models = {
       "stellaV1-colors": {
         link: "models/V1/stellaV1-colors.js",
         output: "hsl-color",
+        input: {color: ""}
+      },
+      "stellaV1-tools": {
+        link: "models/V1/stellaV1-tools.js",
+        output: "tool-call",
         input: {prompt: ""}
       }
 };
