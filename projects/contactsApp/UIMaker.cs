@@ -16,4 +16,15 @@ public static class UI
         }
         target.appendChild(p);
     }
+
+    public static HTMLElement div(HTMLElement parent = null) {
+        var div = document.createElement("div");
+        var target = parent;
+        if (target == null)
+        {
+            target = document.body;
+        }
+        target.appendChild(div);
+        return div;
+    }
 }

@@ -9,9 +9,11 @@ public static class Program
 {
     static void rerender(List<Contact> contacts)
     {
+        document.body.innerHTML = "";
+        var container = UI.div();
         foreach (Contact contact in contacts)
         {
-            UI.text(contact.Name);
+            UI.text(contact.Name, container);
         }
     }
 
@@ -32,13 +34,7 @@ public static class Program
         );
         contacts.Add(contact2);
 
-        document.body.innerHTML = @"
-            <main>
-                <h1>webOS Contacts</h1>
-                <p>Built using C# and Transpose.</p>
-            </main>
-        ";
-
+        rerender(contacts);
         rerender(contacts);
         System.Console.WriteLine(contact.Name);
     }
