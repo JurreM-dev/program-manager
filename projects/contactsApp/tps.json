@@ -1,0 +1,18 @@
+
+{
+  "output": "$(OutDir)tps/",
+  "fileName": "app.js",
+
+  "html": {
+    "disabled": false,
+    "title": "Contacts",
+    "head": "<link rel=\"stylesheet\" href=\"contacts.css\">"
+  },
+
+  "resources": [
+    {
+      "name": "contacts.css",
+      "files": ["style.css"]
+    }
+  ]
+}

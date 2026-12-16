@@ -10,3 +10,8 @@ kotlin-js-store
 
 vm.js
 particle.js
+
+**/bin/
+**/obj/
+
+projects/contactsApp/site/
