@@ -8,5 +8,10 @@
         "title": "first models released in V1 family",
         "date": "13-12-2026",
         "content": "the first 2 models of stella V1 have released, V1-letters and V1-questions. Both use reusable data sets for the in-browser training meaning they could improve with new model releases too. <br><br> <strong>V1-letters:</strong><br>The first model is V1-letters, taking 'prompt' input, transforms that into letters and sets them to 100. It currently generates A, B, C and D properly. It seems to perform better than V0-0-2. <br><br><strong>V1-questions:</strong><br>This is a text model with a different architecture compared to V0-0-3, it seems to be smarter and generate more coherent sentences within understood contexts."
+    },
+    {
+        "title": "2 new powerful stella models released",
+        "date": "16-12-2026",
+        "content": "there have recently been <strong>2</strong> new stella models released, which will also be the last 2 in the V1 series: V1-colors and V1-tools! <br><br><strong>stellaV1-colors:</strong><br>this model has been taught ten different colors, which it can generate and output by coloring a div using hsl. This model only knows 10 different colors, but this could be more for future models! Also this is a huge step towards better image models! <br><br><strong>stellaV1-tools:</strong><br>This model is unique compared to all the others so far, because it does not generate text, images, a score or colors... It generates tool calls! As of right now we could only train 1 model 1 type of tool call, so for stellaV1-tools that is open-file, allowing file opening within stellaOS! The AI does make a lot of mistakes here though and it is a goal to make that better for future tool call models."
     }
 ]
