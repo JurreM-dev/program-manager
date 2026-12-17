@@ -5,7 +5,7 @@ using static Transpose.Core.dom;
 
 public static class UI
 {
-    public static void text(string content, HTMLElement parent = null)
+    public static HTMLElement text(string content, HTMLElement parent = null)
     {
         var p = document.createElement("p");
         p.textContent = content;
@@ -15,9 +15,10 @@ public static class UI
             target = document.body;
         }
         target.appendChild(p);
+        return p;
     }
 
-    public static void btn(string content, HTMLElement parent = null)
+    public static HTMLElement btn(string content, HTMLElement parent = null)
     {
         var btn = document.createElement("button");
         btn.textContent = content;
@@ -27,6 +28,7 @@ public static class UI
             target = document.body;
         }
         target.appendChild(btn);
+        return btn;
     }
 
     public static HTMLElement div(HTMLElement parent = null) {
@@ -38,5 +40,20 @@ public static class UI
         }
         target.appendChild(div);
         return div;
+    }
+
+    public static HTMLElement header(string content, int level, HTMLElement parent = null) {
+        if(level < 1 || level > 6) {
+            return null;
+        }
+        var header = document.createElement($"h{level}");
+        header.textContent = content;
+        var target = parent;
+        if (target == null)
+        {
+            target = document.body;
+        }
+        target.appendChild(header);
+        return header;
     }
 }

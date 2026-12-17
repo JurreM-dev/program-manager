@@ -10,10 +10,13 @@ public static class Program
     static void rerender(List<Contact> contacts)
     {
         document.body.innerHTML = "";
-        var container = UI.div();
+        var contactsContainer = UI.div();
+        contactsContainer.classList.add("contactsList");
         foreach (Contact contact in contacts)
         {
-            UI.text(contact.Name, container);
+            var box = UI.div(contactsContainer);
+            box.classList.add("contactBox");
+            UI.header(contact.Name, 2, box);
         }
     }
 
