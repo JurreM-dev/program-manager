@@ -52,6 +52,11 @@ jobs:
         run: bash build.sh
         working-directory: systems/star/kotlin
 
+      - name: Install Transpose compiler
+        run: |
+          dotnet tool install --global Transpose.Compiler
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
       - name: Build contacts app
         run: bash build.sh
         working-directory: projects/contactsApp
