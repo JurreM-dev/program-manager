@@ -46,16 +46,20 @@ public static class Program
     static void buildCreatePart()
     {
         createContainer.classList.add("container");
-        UI.text("create box", createContainer);
+        UI.header("Add contact", 1, createContainer);
     }
+
     static void rerender(List<Contact> contacts)
     {
         contactsContainer.innerHTML = "";
+        UI.header("Contacts", 1, contactsContainer);
         foreach (Contact contact in contacts)
         {
             var box = UI.div(contactsContainer);
             box.classList.add("contactBox");
             UI.header(contact.Name, 2, box);
+            UI.text($"email: {contact.Email}", box);
+            UI.text($"phone: {contact.Phone}", box);
         }
     }
 
@@ -69,6 +73,11 @@ public static class Program
         addContact(
             "John",
             "exampleJohn@exampleMain.com",
+            "???"
+        );
+        addContact(
+            "Jeff",
+            "exampleJeff@exampleMain.com",
             "???"
         );
         addContact(
