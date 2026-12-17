@@ -51,6 +51,19 @@ public static class Program
         var mailIn = UI.input("email...", false, createContainer);
         var phoneIn = UI.input("phone number...", false, createContainer);
         var confirmBtn = UI.btn("add", createContainer);
+        confirmBtn.addEventListener("click", () => {
+            createProcessor(nameIn, mailIn, phoneIn);
+        });
+    }
+
+    static void createProcessor(HTMLInputElement nameIn, HTMLInputElement mailIn, HTMLInputElement phoneIn)
+    {
+        addContact(
+            nameIn.value,
+            mailIn.value,
+            phoneIn.value
+        );
+        rerender(contacts);
     }
 
     static void rerender(List<Contact> contacts)

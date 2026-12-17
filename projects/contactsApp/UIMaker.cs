@@ -31,9 +31,9 @@ public static class UI
         return btn;
     }
 
-    public static HTMLElement input(string placeHolder = null, bool spellcheck = true, HTMLElement parent = null)
+    public static HTMLInputElement input(string placeHolder = null, bool spellcheck = true, HTMLElement parent = null)
     {
-        var input = document.createElement("input");
+        var input = (HTMLInputElement)document.createElement("input");
         var example = placeHolder;
         if (example == null)
         {
