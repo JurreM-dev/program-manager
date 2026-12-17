@@ -31,7 +31,7 @@ public static class UI
         return btn;
     }
 
-    public static HTMLElement input(string placeHolder = null, HTMLElement parent = null)
+    public static HTMLElement input(string placeHolder = null, bool spellcheck = true, HTMLElement parent = null)
     {
         var input = document.createElement("input");
         var example = placeHolder;
@@ -39,6 +39,7 @@ public static class UI
         {
             example = "";
         }
+        input.setAttribute("spellcheck", spellcheck ? "true" : "false");
         input.setAttribute("placeholder", example);
         var target = parent;
         if (target == null)

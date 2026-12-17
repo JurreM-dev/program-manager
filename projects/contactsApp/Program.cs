@@ -47,9 +47,9 @@ public static class Program
     {
         createContainer.classList.add("container");
         UI.header("Add contact", 1, createContainer);
-        var nameIn = UI.input("name...", createContainer);
-        var mailIn = UI.input("email...", createContainer);
-        var phoneIn = UI.input("phone number...", createContainer);
+        var nameIn = UI.input("name...", false, createContainer);
+        var mailIn = UI.input("email...", false, createContainer);
+        var phoneIn = UI.input("phone number...", false, createContainer);
         var confirmBtn = UI.btn("add", createContainer);
     }
 
