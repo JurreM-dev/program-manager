@@ -17,6 +17,18 @@ public static class UI
         target.appendChild(p);
     }
 
+    public static void btn(string content, HTMLElement parent = null)
+    {
+        var btn = document.createElement("button");
+        btn.textContent = content;
+        var target = parent;
+        if (target == null)
+        {
+            target = document.body;
+        }
+        target.appendChild(btn);
+    }
+
     public static HTMLElement div(HTMLElement parent = null) {
         var div = document.createElement("div");
         var target = parent;

@@ -1,2 +1,4 @@
 #!/bin/bash
-dotnet build ContactsApp.csproj
+set -e
+dotnet restore ContactsApp.csproj
+tps ContactsApp.csproj

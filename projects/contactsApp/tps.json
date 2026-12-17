@@ -2,12 +2,12 @@
   "output": "site/",
   "fileName": "app.js",
   "html": {
-    "title": "webOS Contacts"
+    "title": "Contacts"
   },
   "resources": [
     {
       "name": "app.css",
-      "files": ["style.css"]
+      "files": ["styles.css"]
     }
   ]
 }
