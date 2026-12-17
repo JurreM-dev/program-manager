@@ -47,6 +47,10 @@ public static class Program
     {
         createContainer.classList.add("container");
         UI.header("Add contact", 1, createContainer);
+        var nameIn = UI.input("name...", createContainer);
+        var mailIn = UI.input("email...", createContainer);
+        var phoneIn = UI.input("phone number...", createContainer);
+        var confirmBtn = UI.btn("add", createContainer);
     }
 
     static void rerender(List<Contact> contacts)
@@ -69,22 +73,6 @@ public static class Program
         buildCreatePart();
 
         load();
-
-        addContact(
-            "John",
-            "exampleJohn@exampleMain.com",
-            "???"
-        );
-        addContact(
-            "Jeff",
-            "exampleJeff@exampleMain.com",
-            "???"
-        );
-        addContact(
-            "Eva",
-            "exampleEva@exampleMain.com",
-            "???"
-        );
 
         rerender(contacts);
     }

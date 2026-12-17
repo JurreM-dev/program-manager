@@ -31,6 +31,24 @@ public static class UI
         return btn;
     }
 
+    public static HTMLElement input(string placeHolder = null, HTMLElement parent = null)
+    {
+        var input = document.createElement("input");
+        var example = placeHolder;
+        if (example == null)
+        {
+            example = "";
+        }
+        input.setAttribute("placeholder", example);
+        var target = parent;
+        if (target == null)
+        {
+            target = document.body;
+        }
+        target.appendChild(input);
+        return input;
+    }
+
     public static HTMLElement div(HTMLElement parent = null) {
         var div = document.createElement("div");
         var target = parent;
