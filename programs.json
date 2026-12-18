@@ -137,6 +137,14 @@
       "installationTime": 700,
       "version": "v0.1.0",
       "iconEmoji": "🌨"
+    },
+    "contacts": {
+      "name": "contacts",
+      "path": "projects/contactsApp/site",
+      "message": "a simple contacts app",
+      "installationTime": 800,
+      "version": "v0.1.0",
+      "iconEmoji": "📫"
     }
   }
 }
