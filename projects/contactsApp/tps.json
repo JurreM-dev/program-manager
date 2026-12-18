@@ -8,6 +8,10 @@
     {
       "name": "app.css",
       "files": ["styles.css"]
+    },
+    {
+      "name": "localforage.min.mjs",
+      "files": ["./../../libraries/localforage.min.mjs"]
     }
   ]
 }
