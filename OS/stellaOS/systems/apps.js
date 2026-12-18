@@ -85,6 +85,59 @@ function saveApps() {
 }
 
 //===============================================================//
+//app store functions                                            //
+//===============================================================//
+
+function openAppStore() {
+    if(!listLoaded) {
+        return;
+    }
+    const space = createStellaWindow("app store");
+    space.classList.add("appStoreContent");
+    space.style.color = "white";
+    renderAppStore(space);
+}
+
+function renderAppStore(space) {
+    if(!listLoaded) {
+        return;
+    }
+
+    const storeHead = document.createElement("h1")
+    storeHead.innerText = "app store"
+    space.appendChild(storeHead);
+
+    Object.values(appData).forEach((app) => {
+        if(app.version === "v0.0.0" || app.version.startsWith("x")) {
+            return;
+        }
+        const storeItem = document.createElement("div");
+        storeItem.classList.add("appStoreItem");
+
+        const storeIcon = document.createElement("p");
+        storeIcon.innerText = app.iconEmoji;
+        storeIcon.classList.add("appStoreIcon");
+        storeItem.appendChild(storeIcon);
+
+        const storeName = document.createElement("p");
+        storeName.innerText = app.name;
+        storeItem.appendChild(storeName);
+
+        const installBtn = document.createElement("button");
+        installBtn.innerText = "install";
+        installBtn.classList.add("installBtn");
+        installBtn.onclick = () => {
+            installApp(app.name);
+        }
+        storeItem.appendChild(installBtn);
+
+        space.appendChild(storeItem);
+    })
+}
+
+document.getElementById("appStoreOpener").onclick = openAppStore;
+
+//===============================================================//
 //starting functions                                             //
 //===============================================================//
 

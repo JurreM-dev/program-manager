@@ -136,7 +136,7 @@ body {
     max-width: 90%;
     margin: 10px;
 }
-#terminalOpener {
+.topBox button {
     background: none;
     border: none;
     border-radius: 20px;
@@ -145,7 +145,7 @@ body {
 }
 
 /* jump topBox */
-#terminalOpener:hover {
+.topBox button:hover {
     background-color: rgba(175, 167, 167, 0.442);
 }
 
@@ -235,4 +235,25 @@ body {
     z-index: 1000000;
     flex-direction: column;
     padding: 10px;
+}
+
+/* app store */
+.appStoreItem {
+    width: 90%;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    border: 2px solid gray;
+    border-radius: 20px;
+    margin: 5px;
+    align-items: center;
+}
+.appStoreIcon {
+    font-size: 40px;
+}
+.installBtn {
+    background: rgba(169, 169, 169, 0.588);
+    font-size: 20px;
+    border-radius: 5px;
 }
