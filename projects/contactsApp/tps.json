@@ -2,7 +2,8 @@
   "output": "site/",
   "fileName": "app.js",
   "html": {
-    "title": "Contacts"
+    "title": "Contacts",
+    "head": "<script src=\"localforage.min.js\"></script>"
   },
   "resources": [
     {
@@ -10,8 +11,8 @@
       "files": ["styles.css"]
     },
     {
-      "name": "localforage.min.mjs",
-      "files": ["./../../libraries/localforage.min.mjs"]
+      "name": "localforage.min.js",
+      "files": ["./../../libraries/localforage.min.js"]
     }
   ]
 }

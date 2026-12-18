@@ -11,10 +11,15 @@ public static class Program
     private static HTMLElement createContainer = UI.div();
     private static HTMLElement contactsContainer = UI.div();
 
+    private static bool loaded = false;
+
     private static List<Contact> contacts = new List<Contact>();
 
     static void addContact(string name, string email, string phone) 
     {
+        if(!loaded) {
+            return;
+        }
         Contact contact = new Contact(
             name,
             email,
@@ -28,10 +33,14 @@ public static class Program
 
     static void save() 
     {
+        if(!loaded) {
+            return;
+        } 
         localStorage.setItem("contactsAppIdCounter", idCounter.ToString());
+        LocalForage.setItem("contactsAppSavedContacts", BrowserJSON.stringify(contacts.ToArray()));
     }
 
-    static void load()
+    static async void load()
     {
         string idCounterStr = localStorage.getItem("contactsAppIdCounter");
         if(idCounterStr != null) {
@@ -41,6 +50,13 @@ public static class Program
                 idCounter = output;
             }
         }
+        string savedContacts = await LocalForage.getItem("contactsAppSavedContacts");
+        loaded = true;
+        if(savedContacts == null) {
+            return;
+        }
+        contacts = new List<Contact>(BrowserJSON.parse(savedContacts));
+        rerender(contacts);
     }
 
     static void buildCreatePart()
@@ -83,6 +99,7 @@ public static class Program
             deleteBtn.addEventListener("click", () => {
                 contacts.Remove(contact);
                 rerender(contacts);
+                save();
             });
         }
     }
