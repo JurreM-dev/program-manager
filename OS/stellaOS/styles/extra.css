@@ -33,7 +33,7 @@
     border: 2px solid white;
     border-radius: 20px;
     width: 90%;
-    gap: 5px;
+    gap: 15px;
     align-items: center;
     justify-content: center;
 }
@@ -41,4 +41,7 @@
     height: 70%;
     width: 30%;
     border-radius: 10px;
+}
+.backgroundSettingsBox div:hover {
+    box-shadow: 0 0 5px 5px rgb(220, 220, 45);
 }
