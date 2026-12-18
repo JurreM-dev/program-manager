@@ -77,6 +77,13 @@ public static class Program
             UI.header(contact.Name, 2, box);
             UI.text($"email: {contact.Email}", box);
             UI.text($"phone: {contact.Phone}", box);
+
+            var deleteBtn = UI.btn("X", box);
+            deleteBtn.classList.add("deleteBtn");
+            deleteBtn.addEventListener("click", () => {
+                contacts.Remove(contact);
+                rerender(contacts);
+            });
         }
     }
 
