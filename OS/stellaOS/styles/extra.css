@@ -20,3 +20,25 @@
     justify-content: center;
     padding: 5px;
 }
+
+/* settings menu */
+
+.backgroundSettingsBox {
+    margin: 5px;
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    gap: 20px;
+    height: 60%;
+    border: 2px solid white;
+    border-radius: 20px;
+    width: 90%;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+}
+.backgroundSettingsBox div {
+    height: 70%;
+    width: 30%;
+    border-radius: 10px;
+}
