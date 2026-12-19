@@ -38,14 +38,15 @@ function trainStella() {
     logPeriod: 50,
   });
   self.postMessage({ message: "training-completed" });
-  self.postMessage({ message: "training-completed" });
 }
 
 function run(input) {
-  const output = net.run(input.prompt);
+  const output = net.run(input.color);
+  console.log(output);
   const hue = Number.parseFloat(output);
   const result = {
     output: `hsl(${Math.round(hue * 360)}, 100%, 50%)`,
   };
+  console.log(result.output);
   self.postMessage({ message: "run-completed", output: result });
 }

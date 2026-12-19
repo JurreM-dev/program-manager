@@ -157,6 +157,7 @@ function generate() {
           element.value = "";
         })
       } else if(models[currentModel].output === "hsl-color") {
+        console.log(result.output);
         const div = document.createElement("div");
         div.style.width = "80px";
         div.style.height = "80px";
