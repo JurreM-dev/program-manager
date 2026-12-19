@@ -29,7 +29,7 @@
     },
     {
         "input": "purple",
-        "output": [128, 0, 128]
+        "output": [255, 0, 255]
     },
     {
         "input": "magenta",
@@ -57,7 +57,7 @@
     },
     {
         "input": "beige",
-        "output": [245, 245, 220]
+        "output": [180, 100, 70]
     },
     {
         "input": "teal",

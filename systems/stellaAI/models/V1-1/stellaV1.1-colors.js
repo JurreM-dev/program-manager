@@ -36,7 +36,7 @@ function trainStella() {
     return;
   }
   net.train(trainData, {
-    iterations: 250,
+    iterations: 600,
     log: true,
     logPeriod: 50,
   });
@@ -44,7 +44,7 @@ function trainStella() {
 }
 
 function run(input) {
-  const strOutput = net.run(input.color); // e.g. "255,0,0"
+  const strOutput = net.run(input.color);
   const output = strOutput.split(",").map(Number);
   console.log(output);
   const result = {
