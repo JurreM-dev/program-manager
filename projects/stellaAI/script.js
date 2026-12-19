@@ -156,7 +156,7 @@ function generate() {
         inElements.forEach((element) => {
           element.value = "";
         })
-      } else if(models[currentModel].output === "hsl-color") {
+      } else if(models[currentModel].output === "hsl-color" || models[currentModel].output === "rgb-color") {
         console.log(result.output);
         const div = document.createElement("div");
         div.style.width = "80px";

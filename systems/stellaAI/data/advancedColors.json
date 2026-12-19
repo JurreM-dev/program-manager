@@ -1,0 +1,78 @@
+[
+    {
+        "input": "red",
+        "output": [255, 0, 0]
+    },
+    {
+        "input": "orange",
+        "output": [255, 165, 0]
+    },
+    {
+        "input": "yellow",
+        "output": [255, 255, 0]
+    },
+    {
+        "input": "lime",
+        "output": [0, 255, 0]
+    },
+    {
+        "input": "green",
+        "output": [0, 128, 0]
+    },
+    {
+        "input": "cyan",
+        "output": [0, 255, 255]
+    },
+    {
+        "input": "blue",
+        "output": [0, 0, 255]
+    },
+    {
+        "input": "purple",
+        "output": [128, 0, 128]
+    },
+    {
+        "input": "magenta",
+        "output": [255, 0, 255]
+    },
+    {
+        "input": "pink",
+        "output": [255, 192, 203]
+    },
+    {
+        "input": "black",
+        "output": [0, 0, 0]
+    },
+    {
+        "input": "white",
+        "output": [255, 255, 255]
+    },
+    {
+        "input": "gray",
+        "output": [128, 128, 128]
+    },
+    {
+        "input": "brown",
+        "output": [165, 42, 42]
+    },
+    {
+        "input": "beige",
+        "output": [245, 245, 220]
+    },
+    {
+        "input": "teal",
+        "output": [0, 128, 128]
+    },
+    {
+        "input": "navy",
+        "output": [0, 0, 128]
+    },
+    {
+        "input": "olive",
+        "output": [128, 128, 0]
+    },
+    {
+        "input": "maroon",
+        "output": [128, 0, 0]
+    }
+]

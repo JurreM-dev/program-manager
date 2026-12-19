@@ -37,5 +37,10 @@ export const models = {
         link: "models/V1/stellaV1-tools.js",
         output: "tool-call",
         input: {prompt: ""}
-      }
+      },
+      "stellaV1.1-colors": {
+        link: "models/V1-1/stellaV1.1-colors.js",
+        output: "rgb-color",
+        input: {color: ""}
+      },
 };
