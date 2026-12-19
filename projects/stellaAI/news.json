@@ -13,5 +13,10 @@
         "title": "2 new powerful stella models released",
         "date": "16-12-2026",
         "content": "there have recently been <strong>2</strong> new stella models released, which will also be the last 2 in the V1 series: V1-colors and V1-tools! <br><br><strong>stellaV1-colors:</strong><br>this model has been taught ten different colors, which it can generate and output by coloring a div using hsl. This model only knows 10 different colors, but this could be more for future models! Also this is a huge step towards better image models! <br><br><strong>stellaV1-tools:</strong><br>This model is unique compared to all the others so far, because it does not generate text, images, a score or colors... It generates tool calls! As of right now we could only train 1 model 1 type of tool call, so for stellaV1-tools that is open-file, allowing file opening within stellaOS! The AI does make a lot of mistakes here though and it is a goal to make that better for future tool call models."
+    },
+    {
+        "title": "official release of stellaAI V1.1 with launch of new model",
+        "date": "19-12-2026",
+        "content": "After the end of development of the V1 series, there is now the first model of the V1.1 series, stellaV1.1-colors! Instead of generating 10 colors using hsl, not even allowing it colors like grey, this new model uses <strong>rgb</strong> instead to actually get access to almost all colors in the future! The model does seem to confuse colors more often, but in general knows more of them than stellaV1-colors. This model also has significantly longer training times, needing 600 epochs during our training for it to function well. This is a huge step towards better image generation models, and we hope to continue this trend with future models! But we are still working on making more efficient models that need less training time, so we can have more models in the future!"
     }
 ]
