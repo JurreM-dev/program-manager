@@ -1,4 +1,7 @@
 # stellaOS docs
+
+![stellaOS preview image](../../images/docs/stellaOSPreview.webp)
+
 ## what is stellaOS?
 stellaOS is the third inner OS system built for stellarOS, meant to grow to become the best.
 
@@ -6,6 +9,8 @@ stellaOS is the third inner OS system built for stellarOS, meant to grow to beco
 in the main terminal run:
 * `os download stellaOS`
 * `os boot stellaOS`
+
+**make sure to run `os download stellaOS` and NOT `os download stellarOS`**
 
 ## profile
 in the top right corner you can make a profile, this is saved locally using indexedDB through the localforage library.

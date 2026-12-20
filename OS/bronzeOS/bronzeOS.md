@@ -1,4 +1,7 @@
 # bronzeOS 
+
+![bronzeOS preview image](../../images/docs/bronzeOSPreview.webp)
+
 ## what is bronzeOS?
 bronze is an inner OS system of stellarOS, just like autumnOS for example. Where autumnOS is GUI focused bronzeOS is CLI focused. 
 

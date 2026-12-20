@@ -1,7 +1,10 @@
 # stellarOS (program-manager)
+
+![stellarOS preview image](./images/docs/stellarOSPreview.png)
+
 ## introduction: what is stellarOS?
 stellarOS started as a project to make a terminal and apps inside of the web, as a webOS.
-That is what it still is today, but stellarOS now also lets you boot an inner OS like autumn OS!
+That is what it still is today, but stellarOS now also lets you boot an inner OS like autumn OS or stellaOS! Please note stellarOS is not the same thing as the inner OS [stellaOS](OS/stellaOS/stellaOS.md)!
 
 ## programs
 programs were the very first core of stellarOS, these are basically just apps, the main programs I advice experimenting with are:
@@ -45,6 +48,28 @@ you can actually make an OS your standard! If you do so when you open stellarOS 
 for this use:
 
 `os standardize <os name>`
+
+## languages used
+In this project there have been used several languages, they are listed down here:
+
+- html, css, javascript
+- kotlin (compiled into webAssembly using gradle)
+- C (compiled into webAssembly using emscripten)
+- C# (transpiled into javascript using Transpose)
+- shell (used to build above languages)
+
+## main libraries used
+In this project several javascript libraries have been used.
+
+- localforage
+- anime.js
+- DOMPurify
+- htm + preact
+- codeMirror
+- quill.js
+- Phaser.js
+- Brain.js
+- marked.js
 
 ## more docs:
 

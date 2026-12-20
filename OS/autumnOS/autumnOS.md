@@ -1,5 +1,9 @@
 # autumnOS
 
+![bronzeOS preview image](../../images/docs/autumnOSPreview.webp)
+
+## what is autumnOS?
+
 autumnOS is the first ever inner OS in stellarOS.
 
 ## install & boot
