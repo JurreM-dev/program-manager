@@ -2,6 +2,9 @@
 ## using this system:
 - stellaOS terminal
 
+## terminal commands
+- help
+
 ## file commands
 - mkdir [dir name]
 - touch [file name]
@@ -13,4 +16,11 @@
 
 ## app commands
 - app-install [app name]
-- app-open
+- app-open [app name]
+- program list
+- app list
+
+## stellaVM, particle and star commands
+- stellaVM [energy file]
+- particle-accelerate [particle file]
+- compile-star [star file]
