@@ -24,6 +24,15 @@ jobs:
       - name: Set up Emscripten
         uses: mymindstorm/setup-emsdk@v14
 
+      - name: Install lci build headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends libreadline-dev
+
+      - name: Build lci WebAssembly runtime
+        run: ./compile.sh
+        working-directory: libraries/lci
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:

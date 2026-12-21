@@ -17,6 +17,10 @@ particle.js
 **/obj/
 
 projects/contactsApp/site/
+systems/creature-generator/dist/
+systems/creature-generator/tmp/
+libraries/lci/dist/
+libraries/lci/tmp/
 
 node_modules/
 package-lock.json
