@@ -8,6 +8,8 @@ build
 .kotlin
 kotlin-js-store
 
+*.lol.js
+
 vm.js
 particle.js
 
@@ -15,3 +17,7 @@ particle.js
 **/obj/
 
 projects/contactsApp/site/
+
+node_modules/
+package-lock.json
+package.json
