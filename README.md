@@ -58,6 +58,8 @@ In this project there have been used several languages, they are listed down her
 - C# (transpiled into javascript using Transpose)
 - shell (used to build above languages)
 
+![Languages](languages.svg)
+
 ## main libraries used
 In this project several javascript libraries have been used.
 
