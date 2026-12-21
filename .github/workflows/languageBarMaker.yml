@@ -13,7 +13,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: pip install PyYAML
 
       - name: Generate SVG
         env:
@@ -23,13 +27,15 @@ jobs:
           python3 - << 'EOF'
           import os
           import json
+          import html
           import re
+          import yaml
           import urllib.request
 
           repo = os.environ["REPO"]
           token = os.environ["GITHUB_TOKEN"]
 
-          # Fetch language statistics from GitHub API
+          # Get repository language statistics
           api_url = f"https://api.github.com/repos/{repo}/languages"
 
           req = urllib.request.Request(
@@ -41,82 +47,101 @@ jobs:
               }
           )
 
-          with urllib.request.urlopen(req) as res:
-              langs = json.loads(res.read().decode())
-
-          # Fetch official GitHub language colors
-          yml_url = "https://raw.githubusercontent.com/ozh/github-colors/master/colors.yml"
-
-          with urllib.request.urlopen(yml_url) as res:
-              yml_text = res.read().decode()
-
-          color_map = {}
-          curr_lang = None
-
-          for line in yml_text.splitlines():
-              if line and not line.startswith((" ", "#")) and line.endswith(":"):
-                  curr_lang = line[:-1].strip('"')
-
-              elif curr_lang and "color:" in line:
-                  m = re.search(r'color:\s*["\']?(#[0-9a-fA-F]{6})', line)
-
-                  if m:
-                      color_map[curr_lang] = m.group(1)
-                      curr_lang = None
+          with urllib.request.urlopen(req) as response:
+              langs = json.loads(response.read().decode())
 
           if not langs:
-              raise Exception("No language statistics found.")
+              raise Exception("GitHub returned no language statistics.")
 
+          # Download GitHub's official language database
+          yml_url = (
+              "https://raw.githubusercontent.com/"
+              "github-linguist/linguist/main/"
+              "lib/linguist/languages.yml"
+          )
+
+          with urllib.request.urlopen(yml_url) as response:
+              yml_text = response.read().decode()
+
+          # Parse YAML properly
+          language_data = yaml.safe_load(yml_text)
+
+          color_map = {}
+
+          for name, info in language_data.items():
+              if isinstance(info, dict):
+                  color = info.get("color")
+
+                  if color and re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+                      color_map[name] = color
+
+          # Generate language bar
           total = sum(langs.values())
 
-          bar_rects = ""
-          legend_items = ""
+          bar_rects = []
+          legend_items = []
+
           x_offset = 0.0
 
-          for i, (lang, bytes_count) in enumerate(langs.items()):
-              pct = (bytes_count / total) * 100
-              color = color_map.get(lang, "#8b949e")
+          # Sort from largest to smallest
+          sorted_langs = sorted(
+              langs.items(),
+              key=lambda item: item[1],
+              reverse=True
+          )
 
-              bar_rects += (
-                  f'<rect x="{x_offset:.4f}%" y="0" '
-                  f'width="{pct:.4f}%" height="10" fill="{color}" />'
+          for i, (lang, byte_count) in enumerate(sorted_langs):
+              pct = byte_count / total * 100
+
+              color = color_map.get(lang, "#8b949e")
+              safe_lang = html.escape(lang)
+
+              bar_rects.append(
+                  f'<rect x="{x_offset:.6f}%" '
+                  f'y="0" width="{pct:.6f}%" '
+                  f'height="10" fill="{color}" />'
               )
 
               x_offset += pct
 
               row, col = divmod(i, 3)
 
-              legend_items += (
+              legend_items.append(
                   f'<g transform="translate({col * 200}, {26 + row * 22})">'
                   f'<circle cx="5" cy="-4" r="5" fill="{color}" />'
                   f'<text x="15" y="0" font-family="sans-serif" '
                   f'font-size="12" fill="#8b949e">'
                   f'<tspan font-weight="bold" fill="#c9d1d9">'
-                  f'{lang}</tspan> {pct:.3f}%</text></g>'
+                  f'{safe_lang}</tspan> {pct:.3f}%'
+                  f'</text></g>'
               )
 
+          # SVG dimensions
           height = 30 + ((len(langs) + 2) // 3) * 22
 
-          ns = "http://www.w3.org/2000/svg"
-
           svg = (
-              f'<svg width="600" height="{height}" '
-              f'viewBox="0 0 600 {height}" '
-              f'xmlns="{ns}">'
+              f'<svg xmlns="http://www.w3.org/2000/svg" '
+              f'width="600" height="{height}" '
+              f'viewBox="0 0 600 {height}">'
               f'<defs>'
               f'<clipPath id="bar-clip">'
-              f'<rect x="0" y="0" width="600" height="10" rx="5" />'
+              f'<rect x="0" y="0" width="600" height="10" rx="5"/>'
               f'</clipPath>'
               f'</defs>'
-              f'<g clip-path="url(#bar-clip)">{bar_rects}</g>'
-              f'{legend_items}'
+              f'<g clip-path="url(#bar-clip)">'
+              f'{"".join(bar_rects)}'
+              f'</g>'
+              f'{"".join(legend_items)}'
               f'</svg>'
           )
 
           with open("languages.svg", "w", encoding="utf-8") as f:
               f.write(svg)
 
-          print("Generated languages.svg successfully.")
+          print(f"Successfully generated language bar.")
+          print(f"Languages detected: {len(langs)}")
+          print(f"Languages with official colors: {sum(1 for lang in langs if lang in color_map)}")
+
           EOF
 
       - name: Commit SVG
@@ -126,7 +151,10 @@ jobs:
 
           git add languages.svg
 
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
 
           git commit -m "Update language bar"
           git push
