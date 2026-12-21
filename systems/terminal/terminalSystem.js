@@ -218,6 +218,16 @@ export class TerminalSystem {
       const compiledCode = star(print, content);
       writeFile(`${fileName.split(".")[0]}.particle`, compiledCode, print);
       print("succesfully compiled star code into particle");
+    },
+
+    "creature-generate": async (args, print) => {
+      const { creatureGenerator } = await import("./../creature-generator/creatureGenerator.js");
+      const generator = new creatureGenerator();
+      const generated = args[0];
+      if(generated === "cat") {
+        const cat = await generator.catGenerator(print);
+        console.log(cat);
+      }
     }
   };
 }

@@ -1,16 +1,20 @@
 import { runLolcode } from '../../libraries/lci/index.js';
 
 export class creatureGenerator {
-    async catGenerator() {
-        let catCode = await fetch('./CATS.lol');
-        catCode = await catCode.text();
+    async catGenerator(print = console.log) {
+        const response = await fetch(new URL('./CATS.lol', import.meta.url));
+        if (!response.ok) {
+            throw new Error(`Failed to load CATS.lol (${response.status} ${response.statusText}).`);
+        }
+
+        let catCode = await response.text();
         const seedCall = /I IZ STDLIB'Z MIX YR \d+ MKAY/;
         if (!seedCall.test(catCode)) {
-            throw new Error('CATS.lol must contain an STDLIB MIX seed call.');
+            throw new Error('Fetched CATS.lol does not contain an STDLIB MIX seed call.');
         }
 
         const seed = Math.floor(Math.random() * 0x7fffffff);
         catCode = catCode.replace(seedCall, `I IZ STDLIB'Z MIX YR ${seed} MKAY`);
-        return await runLolcode(catCode);
+        return await runLolcode(catCode, {print});
     }
 }
