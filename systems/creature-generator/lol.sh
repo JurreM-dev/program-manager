@@ -1,1 +1,1 @@
-node ../../node_modules/lolcode/app.js CATS.lol --plain >> CATS.lol.js
+node ../../node_modules/lolcode/app.js CATS.lol --plain > CATS.lol.js

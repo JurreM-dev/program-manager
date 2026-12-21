@@ -1,3 +1,7 @@
 HAI 1.3
-    VISIBLE "hello, world"
+    HOW DUZ I CATNAME YR MATH_RANDOM
+        VISIBLE MATH_RANDOM
+        
+    IF U SAY SO
+
 KTHXBYE
