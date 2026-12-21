@@ -5,7 +5,7 @@ HAI 1.4
    BTW seed
     I IZ STDLIB'Z MIX YR 45678 MKAY
 
-   VISIBLE "======= Cat generator ======="
+   VISIBLE "========= Cat generator ========="
 
    BTW making the array of names
     I HAS A NAMELIST ITZ A BUKKIT
