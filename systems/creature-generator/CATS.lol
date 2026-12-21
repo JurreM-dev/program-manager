@@ -53,6 +53,26 @@ HAI 1.4
 
     VISIBLE "Age: " AGE
 
+   BTW generating hobbies
+    I HAS A PREHOBBYS ITZ A BUKKIT
+    PREHOBBYS HAS A SRS 0 ITZ "chewing on "
+    PREHOBBYS HAS A SRS 1 ITZ "playing with "
+    PREHOBBYS HAS A SRS 2 ITZ "hunting "
+    PREHOBBYS HAS A SRS 3 ITZ "getting ragebaited by "
+    PREHOBBYS HAS A SRS 4 ITZ "fighting with "
+
+    I HAS A SECHOBBYS ITZ A BUKKIT
+    SECHOBBYS HAS A SRS 0 ITZ "rocks"
+    SECHOBBYS HAS A SRS 1 ITZ "mice"
+    SECHOBBYS HAS A SRS 2 ITZ "leaves"
+    SECHOBBYS HAS A SRS 3 ITZ "dogs"
+    SECHOBBYS HAS A SRS 4 ITZ "the neighbor's cat"
+
+    I HAS A PRE_IDX ITZ I IZ STDLIB'Z BLOW YR 5 MKAY
+    I HAS A SEC_IDX ITZ I IZ STDLIB'Z BLOW YR 5 MKAY
+
+    VISIBLE "Hobby: " PREHOBBYS'Z SRS PRE_IDX SECHOBBYS'Z SRS SEC_IDX
+
   BTW closing the block
    VISIBLE "============================="
 KTHXBYE
