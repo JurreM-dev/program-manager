@@ -1,13 +1,11 @@
-import './CATS.lol.js'
+import { runLolcode } from '../../libraries/lci/index.js';
 
-class creatureGenerator {
-    static catGenerator = class {
-        #catName() {
-            
-        }
-
-        generate() {
-
-        }
+export class creatureGenerator {
+    async catGenerator() {
+        let catCode = await fetch('./CATS.lol');
+        catCode = await catCode.text();
+        console.log(catCode);
+        console.log(typeof catCode);
+        runLolcode(catCode);
     }
 }
