@@ -1,6 +1,7 @@
 <!doctype html>
 <html>
   <head>
+    <link rel="stylesheet" href="./main.css" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/@pyscript/core@latest/dist/core.css"
@@ -11,7 +12,10 @@
     ></script>
   </head>
   <body>
-
+    <h1>Oracle</h1>
+    <p id="typeIndicator">prediction type: ...</p>
+    <p id="resultOut"></p>
+    <button onclick="start()">start</button>
     <script src="main.js"></script>
     <script type="py" src="main.py"></script>
   </body>
