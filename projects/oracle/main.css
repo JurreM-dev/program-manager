@@ -1,6 +1,43 @@
+* {
+    font-family: 'Brush Script MT', cursive;
+}
+
 .hasColor {
     transition: all 0.45s ease-in-out;
 }
 body {
     transition: background-color 0.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+button {
+    background: none;
+    border: none;
+    font-size: 40px;
+}
+h1 {
+    font-size: 50px;
+}
+
+.deco {
+    font-size: 70px;
+    position: absolute;
+}
+
+#decoA {
+    top: 5vh;
+    left: 20vw;
+}
+#decoB {
+    bottom: 10vh;
+    right: 20vw;
+}
+#decoC {
+    bottom: 10vh;
+    left: 10vw;
+}
+#decoD {
+    top: 5vh;
+    right: 30vw;
 }

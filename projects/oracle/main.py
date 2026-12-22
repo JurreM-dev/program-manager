@@ -10,6 +10,11 @@ colorHave = document.querySelectorAll(".hasColor")
 def setBack(color):
     document.body.style.backgroundColor = color
 
+def setDeco(emoji):
+    elements = document.querySelectorAll(".deco")
+    for element in elements:
+        element.innerText = emoji
+
 def start():
     type = random.choice(answerTypes)
     window.writeType(type)
@@ -39,6 +44,7 @@ aetherPredictions = [
 async def aetherPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    setDeco("🌟")
     for hasColor in colorHave:
         hasColor.style.color = "yellow"
     setBack("white")
@@ -59,6 +65,7 @@ async def hellishPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
     for hasColor in colorHave:
+        setDeco("👹")
         hasColor.style.color = "red"
     setBack("black")
     answer = random.choice(hellishPredictions)
@@ -77,6 +84,7 @@ neutralPredictions = [
 async def neutralPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    setDeco("-")
     for hasColor in colorHave:
         hasColor.style.color = "black"
     setBack("gray")
@@ -96,6 +104,7 @@ underworldPredictions = [
 async def underworldPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    setDeco("☠")
     for hasColor in colorHave:
         hasColor.style.color = "lime"
     setBack("black")
@@ -115,6 +124,7 @@ galaxyPredictions = [
 async def galaxyPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    setDeco("🌠")
     for hasColor in colorHave:
         hasColor.style.color = "yellow"
     setBack("purple")
@@ -134,6 +144,7 @@ unknownPredictions = [
 async def unknownPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    setDeco("???")
     for hasColor in colorHave:
         hasColor.style.color = "white"
     setBack("black")
