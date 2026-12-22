@@ -4,3 +4,10 @@ function writeType(typeWord) {
 function writeAnswer(answer) {
     document.getElementById("resultOut").innerText = answer;
 }
+
+function getPrediction() {
+    if(typeof start !== "function") {
+        return;
+    }
+    start();
+}
