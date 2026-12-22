@@ -145,6 +145,14 @@
       "installationTime": 800,
       "version": "v0.1.0",
       "iconEmoji": "📫"
+    },
+    "oracle": {
+      "name": "oracle",
+      "path": "projects/oracle/index.html",
+      "message": "a mystical oracle... or is it?",
+      "installationTime": 1000,
+      "version": "v0.1.0",
+      "iconEmoji": "🔮"
     }
   }
 }
