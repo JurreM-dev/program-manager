@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Quantum lab</title>
+    </head>
+    <body>
+        <h1>stellarOS Quantum lab</h1>
+        <h2>A quantum playground</h2>
+
+        <h3>quantum coin flip:</h3>
+        <p id="coinResult">result comes here!</p>
+        <button id="coinFlipper">flip coin</button>
+        <script type="module">
+            await import("./dist/runner.js");
+
+            document.getElementById("coinFlipper").onclick = async () => {
+                const [shot] = await window.runQsharp({
+                    expression: "QuantumLab.simpleQChoice()",
+                    shots: 1
+                })
+
+                const actual = shot.result === "true"
+                
+                document.getElementById("coinResult").innerText = actual ? "heads" : "tails"
+            }
+        </script>
+    </body>
+</html>

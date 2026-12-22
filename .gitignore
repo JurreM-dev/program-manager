@@ -25,3 +25,7 @@ libraries/lci/tmp/
 node_modules/
 package-lock.json
 package.json
+
+projects/quantum-lab/dist/
+
+dist/
