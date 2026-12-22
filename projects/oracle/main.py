@@ -1,5 +1,5 @@
 import random
-from pyscript import window
+from pyscript import window, document
 from pyscript.ffi import create_proxy
 import asyncio
 import secrets
@@ -15,6 +15,12 @@ def start():
         asyncio.ensure_future(hellishPrediction())
     elif(type == "neutral"):
         asyncio.ensure_future(neutralPrediction())
+    elif(type == "underworldly"):
+        asyncio.ensure_future(underworldPrediction())
+    elif(type == "galaxy"):
+        asyncio.ensure_future(galaxyPrediction())
+    elif(type == "???"):
+        asyncio.ensure_future(unknownPrediction())
 
 # aether predictions
 
@@ -62,6 +68,54 @@ async def neutralPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
     answer = random.choice(neutralPredictions)
+    window.writeAnswer(answer)
+
+# underworldly predictions
+
+underworldPredictions = [
+    "One day, death will come...",
+    "Even life has an end, and so does yours.",
+    "Time runs out...",
+    "You will soon find yourself in a dark place.",
+    "Remember, the end is inevitable."
+]
+
+async def underworldPrediction():
+    window.writeAnswer(secrets.token_hex(40))
+    await asyncio.sleep(2)
+    answer = random.choice(underworldPredictions)
+    window.writeAnswer(answer)
+
+# galaxy predictions
+
+galaxyPredictions = [
+    "The universe is vast and full of mysteries.",
+    "You are a small part of a much larger whole.",
+    "The stars will guide you to your destiny.",
+    "Your journey is just beginning, and the cosmos awaits.",   
+    "Embrace the unknown, for it holds infinite possibilities."
+]
+
+async def galaxyPrediction():
+    window.writeAnswer(secrets.token_hex(40))
+    await asyncio.sleep(2)
+    answer = random.choice(galaxyPredictions)
+    window.writeAnswer(answer)
+
+# ??? predictions
+
+unknownPredictions = [
+    "The answer is beyond comprehension.",
+    "???",
+    "WhoamIwhereamIwhoareyouwhatisthishelpme",
+    "Βίος",
+    "Don't ask questions you can't answer."
+]
+
+async def unknownPrediction():
+    window.writeAnswer(secrets.token_hex(40))
+    await asyncio.sleep(2)
+    answer = random.choice(unknownPredictions)
     window.writeAnswer(answer)
 
 window.start = create_proxy(start)
