@@ -1,0 +1,6 @@
+.hasColor {
+    transition: all 0.45s ease-in-out;
+}
+body {
+    transition: background-color 0.5s ease-in-out;
+}

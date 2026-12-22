@@ -6,6 +6,10 @@ import secrets
 
 answerTypes = ["Aetherial", "hellish", "neutral", "underworldly", "galaxy", "???"]
 
+colorHave = document.querySelectorAll(".hasColor")
+def setBack(color):
+    document.body.style.backgroundColor = color
+
 def start():
     type = random.choice(answerTypes)
     window.writeType(type)
@@ -35,6 +39,9 @@ aetherPredictions = [
 async def aetherPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "yellow"
+    setBack("white")
     answer = random.choice(aetherPredictions)
     window.writeAnswer(answer)
 
@@ -51,6 +58,9 @@ hellishPredictions = [
 async def hellishPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "red"
+    setBack("black")
     answer = random.choice(hellishPredictions)
     window.writeAnswer(answer)
 
@@ -67,6 +77,9 @@ neutralPredictions = [
 async def neutralPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "black"
+    setBack("gray")
     answer = random.choice(neutralPredictions)
     window.writeAnswer(answer)
 
@@ -83,6 +96,9 @@ underworldPredictions = [
 async def underworldPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "lime"
+    setBack("black")
     answer = random.choice(underworldPredictions)
     window.writeAnswer(answer)
 
@@ -99,6 +115,9 @@ galaxyPredictions = [
 async def galaxyPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "yellow"
+    setBack("purple")
     answer = random.choice(galaxyPredictions)
     window.writeAnswer(answer)
 
@@ -115,6 +134,9 @@ unknownPredictions = [
 async def unknownPrediction():
     window.writeAnswer(secrets.token_hex(40))
     await asyncio.sleep(2)
+    for hasColor in colorHave:
+        hasColor.style.color = "white"
+    setBack("black")
     answer = random.choice(unknownPredictions)
     window.writeAnswer(answer)
 
