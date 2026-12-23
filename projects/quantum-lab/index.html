@@ -30,8 +30,24 @@
       </p>
     </details>
 
+    <h3>difference in relative states</h3>
+    <p id="relativeA">qubit A</p>
+    <p id="relativeB">qubit B</p>
+    <button id="relativeBtn">run relative states</button>
+    <details>
+      <summary>explaination</summary>
+      <h4>relative states</h4>
+      <p>
+        In this example, we have 2 completely seperate qubits. They first both go through a Hadamard gate, which puts them both into a superposition state. Then we apply a Z gate to the second qubit, which flips its phase. After that they both go through another Hadamard gate, which causes a form of interference. This makes it so the first qubit will always be measured as 0, and the second qubit will always be measured as 1. This demonstrates the effects of relative states.
+    </details>
+
     <script type="module">
       await import("./dist/runner.js");
+
+      function tupleToArr(tuple) {
+        console.log(tuple);
+        return tuple.slice(1, -1).split(",").map((item) => item.trim());
+      }
 
       // coin flipper
 
@@ -56,14 +72,26 @@
         });
 
         const out = shot.result;
-        const resultArray = out
-          .slice(1, -1)
-          .split(",")
-          .map((item) => item.trim());
+        const resultArray = tupleToArr(out);
 
         document.getElementById("entangledA").innerText = resultArray[0];
         document.getElementById("entangledB").innerText = resultArray[1];
       };
+
+      // relative states
+      document.getElementById("relativeBtn").onclick = async () => {
+        const [shot] = await window.runQsharp({
+          expression: "QuantumLab.relativeStates()",
+          shots: 1
+        });
+
+        const out = shot.result;
+        const resultArr = tupleToArr(out);
+
+        document.getElementById("relativeA").innerText = resultArr[0];
+        document.getElementById("relativeB").innerText = resultArr[1];
+      }
+
     </script>
   </body>
 </html>

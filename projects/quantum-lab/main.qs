@@ -12,6 +12,9 @@ namespace QuantumLab {
         H(b);
         let resultB = M(b); // always 1
 
+        Reset(a);
+        Reset(b);
+
         return (resultA, resultB);
     }    
 
