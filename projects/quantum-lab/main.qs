@@ -1,4 +1,21 @@
 namespace QuantumLab {
+
+    operation entangleRoll(): (Result, Result) {
+        use a = Qubit();
+        use b = Qubit();
+
+        H(a);
+
+        CNOT(a, b);
+
+        let resultA = M(a);
+        let resultB = M(b);
+
+        Reset(a);
+        Reset(b);
+
+        return (resultA, resultB);
+    }
     operation simpleQChoice() : Bool {
         use q = Qubit();
 
@@ -8,7 +25,7 @@ namespace QuantumLab {
 
         Reset(q);
 
-        if(result == One) {
+        if (result == One) {
             return true;
         } else {
             return false;

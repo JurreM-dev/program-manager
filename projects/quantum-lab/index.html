@@ -10,6 +10,12 @@
         <h3>quantum coin flip:</h3>
         <p id="coinResult">result comes here!</p>
         <button id="coinFlipper">flip coin</button>
+
+        <h3>2 entangled qubits!</h3>
+        <p id="entangledA">qubit A</p>
+        <p id="entangledB">qubit B</p>
+        <button onclick="entangleQubits()">entangle & reveal qubits</button>
+
         <script type="module">
             await import("./dist/runner.js");
 
