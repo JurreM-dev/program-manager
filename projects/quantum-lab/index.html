@@ -1,34 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-    <head>
-        <title>Quantum lab</title>
-    </head>
-    <body>
-        <h1>stellarOS Quantum lab</h1>
-        <h2>A quantum playground</h2>
+  <head>
+    <title>Quantum lab</title>
+  </head>
+  <body>
+    <h1>stellarOS Quantum lab</h1>
+    <h2>A quantum playground</h2>
 
-        <h3>quantum coin flip:</h3>
-        <p id="coinResult">result comes here!</p>
-        <button id="coinFlipper">flip coin</button>
+    <h3>quantum coin flip:</h3>
+    <p id="coinResult">result comes here!</p>
+    <button id="coinFlipper">flip coin</button>
 
-        <h3>2 entangled qubits!</h3>
-        <p id="entangledA">qubit A</p>
-        <p id="entangledB">qubit B</p>
-        <button onclick="entangleQubits()">entangle & reveal qubits</button>
+    <h3>2 entangled qubits!</h3>
+    <p id="entangledA">qubit A</p>
+    <p id="entangledB">qubit B</p>
+    <button id="entangleBtn">entangle & reveal qubits</button>
 
-        <script type="module">
-            await import("./dist/runner.js");
+    <script type="module">
+      await import("./dist/runner.js");
 
-            document.getElementById("coinFlipper").onclick = async () => {
-                const [shot] = await window.runQsharp({
-                    expression: "QuantumLab.simpleQChoice()",
-                    shots: 1
-                })
+      // coin flipper
 
-                const actual = shot.result === "true"
-                
-                document.getElementById("coinResult").innerText = actual ? "heads" : "tails"
-            }
-        </script>
-    </body>
+      document.getElementById("coinFlipper").onclick = async () => {
+        const [shot] = await window.runQsharp({
+          expression: "QuantumLab.simpleQChoice()",
+          shots: 1,
+        });
+
+        const actual = shot.result === "true";
+
+        document.getElementById("coinResult").innerText = actual
+          ? "heads"
+          : "tails";
+      };
+
+      // entangle
+      document.getElementById("entangleBtn").onclick = async () => {
+        const [shot] = await window.runQsharp({
+          expression: "QuantumLab.entangleRoll()",
+          shots: 1,
+        });
+
+        const out = shot.result;
+        const resultArray = out
+          .slice(1, -1)
+          .split(",")
+          .map((item) => item.trim());
+
+        document.getElementById("entangledA").innerText = resultArray[0];
+        document.getElementById("entangledB").innerText = resultArray[1];
+      };
+    </script>
+  </body>
 </html>
