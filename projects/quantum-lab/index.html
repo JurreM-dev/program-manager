@@ -10,11 +10,25 @@
     <h3>quantum coin flip:</h3>
     <p id="coinResult">result comes here!</p>
     <button id="coinFlipper">flip coin</button>
+    <details>
+      <summary>explaination</summary>
+    <h4>qubits</h4>
+      <p>
+        Using the Q# language we simulate a <strong>qubit</strong>, this is a basic quantum unit that is both a 0 and a 1 <strong>at the same time</strong>! This is called a superposition state. When we measure the qubit, it will collapse to either 0 or 1 with equal odds!
+      </p>
+    </details>
 
     <h3>2 entangled qubits!</h3>
     <p id="entangledA">qubit A</p>
     <p id="entangledB">qubit B</p>
     <button id="entangleBtn">entangle & reveal qubits</button>
+    <details>
+      <summary>explaination</summary>
+      <h4>quantum entanglement</h4>
+      <p>
+        We entangle two qubits using a Q# CNOT gate. The first qubit is put into a superposition state using a Hadamard gate, and then the second qubit is entangled with the first qubit using the CNOT gate. When we measure the two qubits, we will always get correlated results: if the first qubit is measured as 0, the second qubit will also be 0, and if the first qubit is measured as 1, the second qubit will also be 1. This demonstrates the effects of quantum entanglement.
+      </p>
+    </details>
 
     <script type="module">
       await import("./dist/runner.js");
