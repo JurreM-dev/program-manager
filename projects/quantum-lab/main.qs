@@ -1,5 +1,21 @@
 namespace QuantumLab {
 
+    operation relativeStates(): (Result, Result) {
+        use (a, b) = (Qubit(), Qubit());
+
+        H(a);
+        H(a);
+        let resultA = M(a); // always 0
+
+        H(b);
+        Z(b);
+        H(b);
+        let resultB = M(b); // always 1
+
+        return (resultA, resultB);
+    }    
+
+
     operation entangleRoll(): (Result, Result) {
         use a = Qubit();
         use b = Qubit();
