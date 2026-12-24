@@ -1,7 +1,11 @@
 namespace QuantumLab {
+    import Std.Math.*;
 
     operation teleportation(): Result {
         use (q0, q1, q2) = (Qubit(), Qubit(), Qubit());
+
+        Ry(PI() / 4.0, q0);
+        Rx(PI() / 3.0, q0);
 
         H(q1);
 
