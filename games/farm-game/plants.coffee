@@ -5,5 +5,6 @@ plants =
         shopMin: 15
         shopMax: 25
         sellPrice: 20
+        sellPriceVariance: 8
         buyPrice: 10
         emoji: "🥕"
