@@ -44,7 +44,23 @@ secondUpdate = () ->
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
         
     
+renderShop = () -> 
+    shop = document.getElementById("shop")
+    for own key, plant of plants
+        console.log plant
+        box = document.createElement "div"
+        box.classList.add "shopItemBox"
+        
+        title = document.createElement "h2"
+        title.innerText = plant.emoji + "  " + plant.name
+        box.appendChild title
 
+        amount = document.createElement "p"
+        amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
+        amount.innerText = "stock: #{amountCount}"
+        box.appendChild amount
+
+        shop.appendChild box
 
 setInterval secondUpdate, 1000
 
@@ -54,3 +70,4 @@ for plot in [0..plots]
     document.getElementById("placeArea").appendChild plot
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
+renderShop()

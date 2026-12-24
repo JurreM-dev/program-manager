@@ -1,5 +1,6 @@
 plants =
     carrot: 
+        name: "carrot"
         duration: 10
         shopChance: 1
         shopMin: 15
