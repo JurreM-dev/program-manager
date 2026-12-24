@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  build-wasm:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -33,6 +33,31 @@ jobs:
         run: ./compile.sh
         working-directory: libraries/lci
 
+      - name: Build StellaVM
+        run: bash build.sh
+        working-directory: systems/stellaVM/C
+
+      - name: Build particle accelerator
+        run: bash build.sh
+        working-directory: systems/particle-accelerator/C
+
+      - name: Upload WebAssembly build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-builds
+          path: |
+            libraries/lci/dist/
+            systems/stellaVM/C/vm.js
+            systems/particle-accelerator/C/particle.js
+          if-no-files-found: error
+          retention-days: 1
+
+  build-kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -44,22 +69,28 @@ jobs:
         with:
           gradle-version: "9.4.0"
 
+      - name: Build star Kotlin
+        run: bash build.sh
+        working-directory: systems/star/kotlin
+
+      - name: Upload Kotlin build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: kotlin-build
+          path: systems/star/kotlin/build/starCompiler.*
+          if-no-files-found: error
+          retention-days: 1
+
+  build-contacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-
-      - name: Build StellaVM
-        run: bash build.sh
-        working-directory: systems/stellaVM/C
-
-      - name: Build particle accelerator
-        run: bash build.sh
-        working-directory: systems/particle-accelerator/C
-
-      - name: Build star Kotlin
-        run: bash build.sh
-        working-directory: systems/star/kotlin
 
       - name: Install Transpose compiler
         run: |
@@ -69,6 +100,71 @@ jobs:
       - name: Build contacts app
         run: bash build.sh
         working-directory: projects/contactsApp
+
+      - name: Upload contacts app build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: contacts-build
+          path: projects/contactsApp/site/
+          if-no-files-found: error
+          retention-days: 1
+
+  build-farm-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Cache CoffeeScript package
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm/_npx
+          key: coffeescript-${{ runner.os }}-${{ hashFiles('games/farm-game/build.sh') }}
+          restore-keys: |
+            coffeescript-${{ runner.os }}-
+
+      - name: Build farm game
+        run: bash build.sh
+        working-directory: games/farm-game
+
+      - name: Upload farm game files
+        uses: actions/upload-artifact@v4
+        with:
+          name: farm-game-build
+          path: games/farm-game/
+          if-no-files-found: error
+          retention-days: 1
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [build-wasm, build-kotlin, build-contacts, build-farm-game]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download WebAssembly build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: wasm-builds
+          path: .
+
+      - name: Download Kotlin build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: kotlin-build
+          path: systems/star/kotlin/build/
+
+      - name: Download contacts app build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: contacts-build
+          path: projects/contactsApp/site/
+
+      - name: Download farm game files
+        uses: actions/download-artifact@v4
+        with:
+          name: farm-game-build
+          path: games/farm-game/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
