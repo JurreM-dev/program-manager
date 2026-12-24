@@ -153,6 +153,14 @@
       "installationTime": 1000,
       "version": "v0.1.0",
       "iconEmoji": "🔮"
+    },
+    "quantum-lab": {
+      "name": "quantum-lab",
+      "path": "projects/quantum-lab/index.html",
+      "message": "a simple quantum lab to experiment with quantum mechanics",
+      "installationTime": 2000,
+      "version": "v0.1.0",
+      "iconEmoji": "🧪"
     }
   }
 }
