@@ -1,5 +1,34 @@
 namespace QuantumLab {
 
+    operation teleportation(): Result {
+        use (q0, q1, q2) = (Qubit(), Qubit(), Qubit());
+
+        H(q1);
+
+        CNOT(q1, q2);
+
+        CNOT(q0, q1);
+        H(q0);
+
+        let m0 = M(q0);
+        let m1 = M(q1);
+
+        if(m1 == One) {
+            X(q2);
+        }
+        if(m0 == One) {
+            Z(q2);
+        }
+
+        let result = M(q2);
+
+        Reset(q0);
+        Reset(q1);
+        Reset(q2);
+
+        return result;
+    }
+
     operation relativeStates(): (Result, Result) {
         use (a, b) = (Qubit(), Qubit());
 

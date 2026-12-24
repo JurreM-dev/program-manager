@@ -14,7 +14,7 @@
       <summary>explaination</summary>
     <h4>qubits</h4>
       <p>
-        Using the Q# language we simulate a <strong>qubit</strong>, this is a basic quantum unit that is both a 0 and a 1 <strong>at the same time</strong>! This is called a superposition state. When we measure the qubit, it will collapse to either 0 or 1 with equal odds!
+        Using the Q# language we simulate a <strong>qubit</strong>, this is a basic quantum unit that is in<strong> superposition</strong>! This means it can result in both a One and a Zero. When we measure the qubit, it will collapse to either 0 or 1 with equal odds!
       </p>
     </details>
 
@@ -39,6 +39,17 @@
       <h4>relative states</h4>
       <p>
         In this example, we have 2 completely seperate qubits. They first both go through a Hadamard gate, which puts them both into a superposition state. Then we apply a Z gate to the second qubit, which flips its phase. After that they both go through another Hadamard gate, which causes a form of interference. This makes it so the first qubit will always be measured as 0, and the second qubit will always be measured as 1. This demonstrates the effects of relative states.
+    </details>
+
+    <h3>quantum teleportation</h3>
+    <p id="teleportResult"></p>
+    <button id="teleportBtn">run teleportation</button>
+    <details>
+      <summary>explaination</summary>
+      <h4>quantum teleportation</h4>
+      <p>
+        In this example, we have 3 qubits. The first qubit is in an unknown state, which we want to teleport to the third qubit. The second and third qubits are entangled using a CNOT gate. Then we apply a series of gates to the first and second qubits, which allows us to measure them and obtain classical bits of information. We then use these classical bits to apply gates to the third qubit, which allows us to reconstruct the original state of the first qubit on the third qubit. This demonstrates the effects of quantum teleportation.
+      </p>
     </details>
 
     <script type="module">
@@ -90,6 +101,16 @@
 
         document.getElementById("relativeA").innerText = resultArr[0];
         document.getElementById("relativeB").innerText = resultArr[1];
+      }
+
+      document.getElementById("teleportBtn").onclick = async () => {
+        const [shot] = await window.runQsharp({
+          expression: "QuantumLab.teleportation()",
+          shots: 1
+        });
+
+        const out = shot.result;
+        document.getElementById("teleportResult").innerText = out;
       }
 
     </script>
