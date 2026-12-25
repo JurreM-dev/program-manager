@@ -1,8 +1,10 @@
 plots = 5
-currentSeed = "carrot"
+currentSeed = null
+money = 10
+inventory = {}
+
 growingPlants = []
 id = 1
-money = 10
 
 page = document.body
 
@@ -13,6 +15,9 @@ updateMoney = (amount) ->
 clickPlot = (event) -> 
     plot = event.target.closest ".plot"
     if(!plot.status || plot.status == "empty")
+        if(not currentSeed) 
+            return
+
         plot.innerText = "🌱"
 
         plot.status = "growing"
@@ -47,7 +52,6 @@ secondUpdate = () ->
 renderShop = () -> 
     shop = document.getElementById("shop")
     for own key, plant of plants
-        console.log plant
         box = document.createElement "div"
         box.classList.add "shopItemBox"
         
@@ -62,6 +66,13 @@ renderShop = () ->
 
         shop.appendChild box
 
+loadInventory = () ->
+    for plantKey in Object.keys(plants)
+        inventory[plantKey] =
+            owned: 0
+
+    console.log inventory
+
 setInterval secondUpdate, 1000
 
 for plot in [0..plots]
@@ -70,4 +81,5 @@ for plot in [0..plots]
     document.getElementById("placeArea").appendChild plot
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
+loadInventory()
 renderShop()
