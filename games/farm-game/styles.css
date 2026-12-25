@@ -48,3 +48,12 @@ body {
     border-radius: 10px;
     margin: 5px;
 }
+.buyBtn {
+    font-size: 18px;
+    background: none;
+    border: none;
+    font-family: 'brush script mt', cursive;
+}
+.buyBtn:hover {
+    font-size: 20px;
+}

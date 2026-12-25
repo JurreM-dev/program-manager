@@ -6,6 +6,8 @@ inventory = {}
 growingPlants = []
 id = 1
 
+shop = {}
+
 page = document.body
 
 updateMoney = (amount) -> 
@@ -47,11 +49,18 @@ secondUpdate = () ->
             growing.plotElement.cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
 
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
-        
+
+refreshShop = () -> 
+    for own key, plant of plants
+        shop[plant.name] = plant
+        shop[plant.name].stock = amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
     
 renderShop = () -> 
-    shop = document.getElementById("shop")
-    for own key, plant of plants
+    shopElement = document.getElementById("shop")
+    for box in shopElement.querySelectorAll ".shopItemBox"
+        box.remove()
+
+    for own key, plant of shop
         box = document.createElement "div"
         box.classList.add "shopItemBox"
         
@@ -60,11 +69,27 @@ renderShop = () ->
         box.appendChild title
 
         amount = document.createElement "p"
-        amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
-        amount.innerText = "stock: #{amountCount}"
+        amount.innerText = "stock: #{plant.stock}, owned: #{inventory[plant.name].owned}, price: #{plant.buyPrice}"
         box.appendChild amount
 
-        shop.appendChild box
+        buyBtn = document.createElement "button"
+        buyBtn.innerText = "buy"
+        buyBtn.classList.add "buyBtn"
+
+        buyBtn.onclick = do (plant) ->
+            ->
+                if money < plant.buyPrice
+                    return
+                if plant.stock <= 0
+                    return
+                updateMoney -plant.buyPrice
+                inventory[plant.name].owned++
+                shop[plant.name].stock--
+                renderShop()
+
+        box.appendChild buyBtn
+
+        shopElement.appendChild box
 
 loadInventory = () ->
     for plantKey in Object.keys(plants)
@@ -82,4 +107,5 @@ for plot in [0..plots]
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
+refreshShop()
 renderShop()
