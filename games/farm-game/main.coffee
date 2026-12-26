@@ -17,7 +17,9 @@ updateMoney = (amount) ->
 clickPlot = (event) -> 
     plot = event.target.closest ".plot"
     if(!plot.status || plot.status == "empty")
-        if(not currentSeed) 
+        if not currentSeed
+            return
+        if inventory[currentSeed].owned <= 0
             return
 
         plot.innerText = "🌱"
@@ -30,7 +32,11 @@ clickPlot = (event) ->
             timeLeft: plants[currentSeed].duration
             id: id++
 
+        inventory[currentSeed].owned--
+        if inventory[currentSeed].owned <= 0
+            currentSeed = null
         growingPlants.push growPlant
+        renderShop()
     else if(plot.status == "grown")
         plot.status = "empty"
         plot.innerText = ""
@@ -89,6 +95,8 @@ renderShop = () ->
 
         equipBtn = document.createElement "button"
         equipBtn.innerText = "equip"
+        if currentSeed and currentSeed is plant.name
+            equipBtn.innerText = "equipped"
         equipBtn.classList.add "buyBtn"
         equipBtn.classList.add "equipBtn"
 
@@ -97,9 +105,7 @@ renderShop = () ->
                 if(inventory[plant.name].owned <= 0)
                     return
                 currentSeed = plant.name
-                for btn in document.querySelectorAll ".equipBtn"
-                    btn.innerText = "equip"
-                equipBtn.innerText = "equipped"
+                renderShop()
 
         box.appendChild buyBtn
         box.appendChild equipBtn
