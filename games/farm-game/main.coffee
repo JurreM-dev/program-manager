@@ -3,6 +3,10 @@ currentSeed = null
 money = 10
 inventory = {}
 
+restockTime = 10
+baseRestockTime = 180
+timer = document.getElementById "restockTimer"
+
 growingPlants = []
 id = 1
 
@@ -43,7 +47,6 @@ clickPlot = (event) ->
         updateMoney plot.cropWorth
         plot.cropWorth = 0
         
-
 secondUpdate = () -> 
     removedIds = []
     for growing in growingPlants
@@ -55,6 +58,7 @@ secondUpdate = () ->
             growing.plotElement.cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
 
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
+    stockCountDown()
 
 refreshShop = () -> 
     for own key, plant of plants
@@ -66,6 +70,13 @@ renderShop = () ->
     for box in shopElement.querySelectorAll ".shopItemBox"
         box.remove()
 
+    for head in shopElement.querySelectorAll ".shopHead"
+        head.remove()
+
+    cropsHead = document.createElement "h2"
+    cropsHead.innerText = "crops"
+    cropsHead.classList.add "shopHead"
+    shopElement.appendChild cropsHead
     for own key, plant of shop
         box = document.createElement "div"
         box.classList.add "shopItemBox"
@@ -118,6 +129,20 @@ loadInventory = () ->
             owned: 0
 
     console.log inventory
+
+stockCountDown = () -> 
+    restockTime -= 1
+    minutes = Math.floor restockTime / 60
+    seconds = restockTime % 60
+    if seconds < 10
+        seconds = "0#{seconds}"
+    timer.innerText = "restock in #{minutes}:#{seconds}"
+
+    if minutes <= 0 and seconds <= 0
+        refreshShop()
+        renderShop()
+        notification "farm game stock reset!"
+        restockTime = baseRestockTime
 
 setInterval secondUpdate, 1000
 
