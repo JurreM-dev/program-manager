@@ -19,3 +19,23 @@ plants =
         sellPriceVariance: 20
         buyPrice: 35
         emoji: "🍓"
+    tomato: 
+        name: "tomato"
+        duration: "45"
+        shopChance: 0.8
+        shopMin: 2
+        shopMax: 12
+        sellPrice: 55
+        sellPriceVariance: 40
+        buyPrice: 40
+        emoji: "🍅"
+    potato: 
+        name: "potato"
+        duration: "60"
+        shopChance: 0.7
+        shopMin: 1
+        shopMax: 5
+        sellPrice: 75
+        sellPriceVariance: 50
+        buyPrice: 65
+        emoji: "🥔"

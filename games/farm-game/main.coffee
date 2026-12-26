@@ -1,4 +1,4 @@
-plots = 5
+plots = 50
 currentSeed = null
 money = 10
 inventory = {}
