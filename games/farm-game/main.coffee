@@ -87,7 +87,22 @@ renderShop = () ->
                 shop[plant.name].stock--
                 renderShop()
 
+        equipBtn = document.createElement "button"
+        equipBtn.innerText = "equip"
+        equipBtn.classList.add "buyBtn"
+        equipBtn.classList.add "equipBtn"
+
+        equipBtn.onclick = do (plant, equipBtn) ->
+            ->
+                if(inventory[plant.name].owned <= 0)
+                    return
+                currentSeed = plant.name
+                for btn in document.querySelectorAll ".equipBtn"
+                    btn.innerText = "equip"
+                equipBtn.innerText = "equipped"
+
         box.appendChild buyBtn
+        box.appendChild equipBtn
 
         shopElement.appendChild box
 

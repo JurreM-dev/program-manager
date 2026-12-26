@@ -53,6 +53,7 @@ body {
     background: none;
     border: none;
     font-family: 'brush script mt', cursive;
+    margin: 3px;
 }
 .buyBtn:hover {
     font-size: 20px;
