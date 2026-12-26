@@ -36,6 +36,8 @@ body {
     justify-content: flex-start;
     height: 90%;
     overflow-x: scroll;
+    align-content: flex-start;
+    row-gap: 0;
 }
 #statsBox p {
     margin: 4px;

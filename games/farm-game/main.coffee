@@ -1,7 +1,10 @@
-plots = 50
 currentSeed = null
 money = 10
 inventory = {}
+
+plotsCount = 20
+plotManagement = new Array(plotsCount).fill null    
+plots = []
 
 lastSeed = 0
 
@@ -34,9 +37,12 @@ clickPlot = (event) ->
 
         growPlant = 
             key: currentSeed
-            plotElement: plot
             timeLeft: plants[currentSeed].duration
+            planted: Date.now()
+            plotIdx: plot.index
             id: id++
+
+        plotManagement[plot.index] = growPlant
 
         inventory[currentSeed].owned--
         if inventory[currentSeed].owned <= 0
@@ -54,10 +60,10 @@ secondUpdate = () ->
     for growing in growingPlants
         growing.timeLeft--
         if growing.timeLeft <= 0
-            growing.plotElement.innerText = plants[growing.key].emoji
+            plots[growing.plotIdx].innerText = plants[growing.key].emoji
             removedIds.push growing.id
-            growing.plotElement.status = "grown"
-            growing.plotElement.cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
+            plots[growing.plotIdx].status = "grown"
+            plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
 
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
     stockCountDown()
@@ -165,10 +171,14 @@ stockCountDown = () ->
 
 setInterval secondUpdate, 1000
 
-for plot in [0..plots]
+for plotIdx in [0..plotsCount]
     plot = document.createElement "div"
+    plot.index = plotIdx
     plot.classList.add "plot"
     document.getElementById("placeArea").appendChild plot
+    plots.push(plot)
+
+
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
