@@ -3,7 +3,7 @@ currentSeed = null
 money = 10
 inventory = {}
 
-restockTime = 10
+restockTime = 180
 baseRestockTime = 180
 timer = document.getElementById "restockTimer"
 
@@ -63,7 +63,11 @@ secondUpdate = () ->
 refreshShop = () -> 
     for own key, plant of plants
         shop[plant.name] = plant
-        shop[plant.name].stock = amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
+        chance = Math.random()
+        if chance < plant.shopChance
+            shop[plant.name].stock = amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
+        else
+            shop[plant.name].stock = 0
     
 renderShop = () -> 
     shopElement = document.getElementById("shop")
