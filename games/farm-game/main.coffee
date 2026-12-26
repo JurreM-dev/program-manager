@@ -60,14 +60,22 @@ secondUpdate = () ->
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
     stockCountDown()
 
-refreshShop = () -> 
-    for own key, plant of plants
-        shop[plant.name] = plant
-        chance = Math.random()
-        if chance < plant.shopChance
-            shop[plant.name].stock = amountCount = plant.shopMin + Math.floor(Math.random() * (plant.shopMax - plant.shopMin))
-        else
-            shop[plant.name].stock = 0
+refreshShop = ->
+  baseSeed = Math.floor Date.now() / 180000
+  index = 0
+
+  for own key, plant of plants
+    index++
+    shop[plant.name] = plant
+    x = Math.sin(baseSeed + index) * 104729
+    chance = x - Math.floor x
+
+    if chance < plant.shopChance
+      y = Math.sin(baseSeed + index * 100) * 104729
+      stockRand = y - Math.floor y
+      shop[plant.name].stock = plant.shopMin + Math.floor(stockRand * (plant.shopMax - plant.shopMin + 1))
+    else
+      shop[plant.name].stock = 0
     
 renderShop = () -> 
     shopElement = document.getElementById("shop")
