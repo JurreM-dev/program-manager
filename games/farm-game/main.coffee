@@ -3,6 +3,8 @@ currentSeed = null
 money = 10
 inventory = {}
 
+lastSeed = 0
+
 restockTime = 180
 baseRestockTime = 180
 timer = document.getElementById "restockTimer"
@@ -143,18 +145,23 @@ loadInventory = () ->
     console.log inventory
 
 stockCountDown = () -> 
-    restockTime -= 1
-    minutes = Math.floor restockTime / 60
-    seconds = restockTime % 60
-    if seconds < 10
-        seconds = "0#{seconds}"
-    timer.innerText = "restock in #{minutes}:#{seconds}"
+    now = Date.now()
+    interval = 180000
+    curSeed = Math.floor now / interval
 
-    if minutes <= 0 and seconds <= 0
+    if curSeed isnt lastSeed
+        lastSeed = curSeed
         refreshShop()
         renderShop()
-        notification "farm game stock reset!"
-        restockTime = baseRestockTime
+    msLeft = interval - (now % interval)
+    totalSLeft = Math.ceil msLeft / 1000
+    minutesLeft = Math.floor totalSLeft / 60
+    secondsLeft = totalSLeft % 60
+
+    if secondsLeft < 10
+        secondsLeft = "0#{secondsLeft}"
+    
+    timer.innerText = "restock in: #{minutesLeft}:#{secondsLeft}"
 
 setInterval secondUpdate, 1000
 
@@ -167,3 +174,4 @@ document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
 refreshShop()
 renderShop()
+secondUpdate()
