@@ -49,6 +49,7 @@ clickPlot = (event) ->
             currentSeed = null
         growingPlants.push growPlant
         renderShop()
+        save()
     else if(plot.status == "grown")
         plot.status = "empty"
         plot.innerText = ""
@@ -122,6 +123,7 @@ renderShop = () ->
                 updateMoney -plant.buyPrice
                 inventory[plant.name].owned++
                 shop[plant.name].stock--
+                save()
                 renderShop()
 
         equipBtn = document.createElement "button"
@@ -144,11 +146,15 @@ renderShop = () ->
         shopElement.appendChild box
 
 loadInventory = () ->
-    for plantKey in Object.keys(plants)
-        inventory[plantKey] =
-            owned: 0
-
-    console.log inventory
+    potential = await localforage.getItem "farmGameInventory"
+    if potential
+        inventory = potential
+    else
+        for plantKey in Object.keys(plants)
+            inventory[plantKey] =
+                owned: 0
+    refreshShop()
+    renderShop()
 
 stockCountDown = () -> 
     now = Date.now()
@@ -169,6 +175,13 @@ stockCountDown = () ->
     
     timer.innerText = "restock in: #{minutesLeft}:#{secondsLeft}"
 
+save = () -> 
+    localforage.setItem "farmGameInventory", inventory
+    plotManagementObj = 
+        amount: plotsCount
+        register: plotManagement
+    localforage.setItem "farmGamePlotManagement", plotManagementObj
+
 setInterval secondUpdate, 1000
 
 for plotIdx in [0..plotsCount]
@@ -178,10 +191,6 @@ for plotIdx in [0..plotsCount]
     document.getElementById("placeArea").appendChild plot
     plots.push(plot)
 
-
-
 document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
-refreshShop()
-renderShop()
 secondUpdate()
