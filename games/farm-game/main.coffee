@@ -88,6 +88,8 @@ refreshShop = ->
       shop[plant.name].stock = plant.shopMin + Math.floor(stockRand * (plant.shopMax - plant.shopMin + 1))
     else
       shop[plant.name].stock = 0
+
+    notification "farm game shop refreshed!"
     
 renderShop = () -> 
     shopElement = document.getElementById("shop")

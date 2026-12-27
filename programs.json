@@ -161,6 +161,14 @@
       "installationTime": 2000,
       "version": "v0.1.0",
       "iconEmoji": "🧪"
+    },
+    "farm-game": {
+      "name": "farm-game",
+      "path": "games/farm-game",
+      "message": "a very simple relaxed farming game",
+      "installationTime": "1500",
+      "version": "v0.1.0",
+      "iconEmoji": "🍅"
     }
   }
 }
