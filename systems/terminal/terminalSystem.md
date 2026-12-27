@@ -24,3 +24,13 @@
 - stellaVM [energy file]
 - particle-accelerate [particle file]
 - compile-star [star file]
+
+## extra cool commands
+- creature-generate [creature]
+
+
+## extra reference
+* [creature generator docs](./../creature-generator/creatureGenerator.md)
+* [star docs](./../star/star.md)
+* [particle docs](./../particle-accelerator/particle.md)
+* [energy docs](./../stellaVM/stellaVM.md)

@@ -56,6 +56,10 @@ In this project there have been used several languages, they are listed down her
 - kotlin (compiled into webAssembly using gradle)
 - C (compiled into webAssembly using emscripten)
 - C# (transpiled into javascript using Transpose)
+- LOLCODE (using a wasm-compiled version of lci)
+- python (using pyodide and pyScript)
+- coffeescript (compiled into javascript)
+- Q# (wasm-compiled using npm's qsharp-lang)
 - shell (used to build above languages)
 
 ![Languages](languages.svg)
@@ -84,6 +88,7 @@ In this project several javascript libraries have been used.
 * [stellaVM docs](systems/stellaVM/stellaVM.md)
 * [star docs](systems/star/star.md)
 * [stellaAI docs](systems/stellaAI/stellaAI.md)
+* [quantum lab docs](projects/quantum-lab/quantumLab.md)
 
 ## current focus
 
