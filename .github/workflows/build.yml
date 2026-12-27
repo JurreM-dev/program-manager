@@ -135,9 +135,32 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  build-quantum-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build quantum lab
+        run: bash build.sh
+        working-directory: projects/quantum-lab
+
+      - name: Upload quantum lab build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantum-lab-build
+          path: projects/quantum-lab/dist/
+          if-no-files-found: error
+          retention-days: 1
+
   build:
     runs-on: ubuntu-latest
-    needs: [build-wasm, build-kotlin, build-contacts, build-farm-game]
+    needs: [build-wasm, build-kotlin, build-contacts, build-farm-game, build-quantum-lab]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -165,6 +188,12 @@ jobs:
         with:
           name: farm-game-build
           path: games/farm-game/
+
+      - name: Download quantum lab build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: quantum-lab-build
+          path: projects/quantum-lab/dist/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
