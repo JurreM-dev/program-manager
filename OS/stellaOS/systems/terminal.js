@@ -29,6 +29,7 @@ function print(msg, terminal = null) {
         return;
     }
     curTerminal.appendChild(text);
+    curTerminal.scrollTop = curTerminal.scrollHeight
 }
 
 function runCommand(input) {

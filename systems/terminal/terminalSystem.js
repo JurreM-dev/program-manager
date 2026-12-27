@@ -227,6 +227,9 @@ export class TerminalSystem {
       if(generated === "cat") {
         const cat = await generator.catGenerator(print);
         console.log(cat);
+      } else if(generated === "dog") {
+        const dog = await generator.dogGenerator(print);
+        console.log(dog);
       }
     }
   };
