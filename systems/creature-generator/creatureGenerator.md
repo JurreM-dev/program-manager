@@ -1,5 +1,7 @@
 # creature generator docs
 
+![creature generator preview image](./../../images/docs/creatureGeneratorPreview.png)
+
 ## what is the creature generator?
 The creature is a small terminal based text-based creature randomizer built using LOLCODE and javascript
 

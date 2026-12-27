@@ -1,5 +1,7 @@
 # quantum lab docs
 
+![quantum lab preview image](./../../images/docs/quantumLabPreview.png)
+
 ## what is the quantum lab?
 The quantum lab is a small quantum playground app with explainations in stellarOS, built using html, css, javascript and Q# 
 
