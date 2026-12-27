@@ -170,7 +170,7 @@ loadPlots = () ->
     if potential
         for plotData in potential.register
             if not plotData
-                return
+                continue
             if plotData.timeLeft is 0
                 plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
             else
@@ -209,4 +209,3 @@ setInterval secondUpdate, 1000
 document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
 loadPlots()
-secondUpdate()
