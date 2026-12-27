@@ -152,6 +152,9 @@ loadInventory = () ->
     potential = await localforage.getItem "farmGameInventory"
     if potential
         inventory = potential
+        for own key, value of plants when key not of inventory
+            inventory[key] =
+                owned: 0
     else
         for plantKey in Object.keys(plants)
             inventory[plantKey] =

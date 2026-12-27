@@ -39,3 +39,23 @@ plants =
         sellPriceVariance: 50
         buyPrice: 65
         emoji: "🥔"
+    corn: 
+        name: "corn"
+        duration: "120"
+        shopChance: 0.5
+        shopMin: 3
+        shopMax: 11
+        sellPrice: 150
+        sellPriceVariance: 50
+        buyPrice: 120
+        emoji: "🌽"
+    wheat: 
+        name: "wheat"
+        duration: "160"
+        shopChance: 0.42
+        shopMin: 10
+        shopMax: 30
+        sellPrice: 70
+        sellPriceVariance: 100
+        buyPrice: 55
+        emoji: "🌾"
