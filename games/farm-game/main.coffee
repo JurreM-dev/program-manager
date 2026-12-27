@@ -67,6 +67,7 @@ secondUpdate = () ->
             plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
 
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
+    save()
     stockCountDown()
 
 refreshShop = ->
@@ -156,6 +157,27 @@ loadInventory = () ->
     refreshShop()
     renderShop()
 
+loadPlots = () -> 
+    potential = await localforage.getItem "farmGamePlotManagement"
+    if potential 
+        plotsCount = potential.amount
+    for plotIdx in [0..plotsCount]
+        plot = document.createElement "div"
+        plot.index = plotIdx
+        plot.classList.add "plot"
+        document.getElementById("placeArea").appendChild plot
+        plots.push(plot)
+    if potential
+        for plotData in potential.register
+            if not plotData
+                return
+            if plotData.timeLeft is 0
+                plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
+            else
+                plots[plotData.plotIdx].innerText = "🌱"
+            growingPlants.push plotData
+        plotManagement = potential.register
+
 stockCountDown = () -> 
     now = Date.now()
     interval = 180000
@@ -184,13 +206,7 @@ save = () ->
 
 setInterval secondUpdate, 1000
 
-for plotIdx in [0..plotsCount]
-    plot = document.createElement "div"
-    plot.index = plotIdx
-    plot.classList.add "plot"
-    document.getElementById("placeArea").appendChild plot
-    plots.push(plot)
-
 document.getElementById("placeArea").addEventListener "click", clickPlot
 loadInventory()
+loadPlots()
 secondUpdate()
