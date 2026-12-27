@@ -19,7 +19,7 @@ shop = {}
 
 page = document.body
 
-updateMoney = (amount) -> 
+updateMoney = (amount = 0) -> 
     money += amount
     document.getElementById("moneyCounter").innerText = "coins: #{money}"
 
@@ -55,6 +55,8 @@ clickPlot = (event) ->
         plot.innerText = ""
         updateMoney plot.cropWorth
         plot.cropWorth = 0
+        plotManagement[plot.index] = null
+        save()
         
 secondUpdate = () -> 
     removedIds = []
@@ -154,6 +156,10 @@ loadInventory = () ->
         for plantKey in Object.keys(plants)
             inventory[plantKey] =
                 owned: 0
+    maybeMoney = await localforage.getItem "farmGameMoney"
+    if maybeMoney
+        money = maybeMoney
+        updateMoney()
     refreshShop()
     renderShop()
 
@@ -203,6 +209,7 @@ save = () ->
         amount: plotsCount
         register: plotManagement
     localforage.setItem "farmGamePlotManagement", plotManagementObj
+    localforage.setItem "farmGameMoney", money
 
 setInterval secondUpdate, 1000
 
