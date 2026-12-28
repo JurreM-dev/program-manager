@@ -42,6 +42,11 @@ body {
 #statsBox p {
     margin: 4px;
 }
+#statsBox {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
 .shopItemBox {
     width: 90%;
     display: flex;

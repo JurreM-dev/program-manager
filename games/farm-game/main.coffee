@@ -22,6 +22,14 @@ updateMoney = (amount = 0) ->
     money += amount
     document.getElementById("moneyCounter").innerText = "coins: #{money}"
 
+updateEquippedDisplay = (equipped = null) ->
+    place = document.getElementById("equippedDisplay")
+    console.log equipped
+    if not equipped
+        place.innerText = ""
+        return
+    place.innerText = "currrent seed: #{plants[equipped].emoji}"
+
 clickPlot = (event) -> 
     plot = event.target.closest ".plot"
     if(!plot.status || plot.status == "empty")
@@ -139,12 +147,15 @@ renderShop = () ->
                 if(inventory[plant.name].owned <= 0)
                     return
                 currentSeed = plant.name
+                updateEquippedDisplay(currentSeed)
                 renderShop()
 
         box.appendChild buyBtn
         box.appendChild equipBtn
 
         shopElement.appendChild box
+    if not currentSeed
+        updateEquippedDisplay()
 
 loadInventory = () ->
     potential = await localforage.getItem "farmGameInventory"
@@ -175,11 +186,15 @@ loadPlots = () ->
 
 renderPlots = () ->
     now = Date.now()
+    placeArea = document.getElementById("placeArea")
+    placeArea.replaceChildren()
+    plots = []
+
     for plotIdx in [0..plotsCount - 1]
         plot = document.createElement "div"
         plot.index = plotIdx
         plot.classList.add "plot"
-        document.getElementById("placeArea").appendChild plot
+        placeArea.appendChild plot
         plots.push(plot)
 
     if plotManagement.length > plotsCount
@@ -195,8 +210,10 @@ renderPlots = () ->
             continue
         if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
             plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
+            plots[plotData.plotIdx].status = "grown"
         else
             plots[plotData.plotIdx].innerText = "🌱"
+            plots[plotData.plotIdx].status = "growing"
         growingPlants.push plotData
 
 stockCountDown = () -> 
