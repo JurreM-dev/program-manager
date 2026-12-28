@@ -37,7 +37,6 @@ clickPlot = (event) ->
 
         growPlant = 
             key: currentSeed
-            timeLeft: plants[currentSeed].duration
             planted: Date.now()
             plotIdx: plot.index
             id: id++
@@ -60,9 +59,9 @@ clickPlot = (event) ->
         
 secondUpdate = () -> 
     removedIds = []
+    now = Date.now()
     for growing in growingPlants
-        growing.timeLeft--
-        if growing.timeLeft <= 0
+        if growing.planted + plants[growing.key].duration * 1000 - now <= 0
             plots[growing.plotIdx].innerText = plants[growing.key].emoji
             removedIds.push growing.id
             plots[growing.plotIdx].status = "grown"
@@ -88,8 +87,6 @@ refreshShop = ->
       shop[plant.name].stock = plant.shopMin + Math.floor(stockRand * (plant.shopMax - plant.shopMin + 1))
     else
       shop[plant.name].stock = 0
-
-    notification "farm game shop refreshed!"
     
 renderShop = () -> 
     shopElement = document.getElementById("shop")
@@ -169,6 +166,7 @@ loadInventory = () ->
     renderShop()
 
 loadPlots = () -> 
+    now = Date.now()
     potential = await localforage.getItem "farmGamePlotManagement"
     if potential 
         plotsCount = potential.amount
@@ -182,7 +180,7 @@ loadPlots = () ->
         for plotData in potential.register
             if not plotData
                 continue
-            if plotData.timeLeft is 0
+            if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
                 plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
             else
                 plots[plotData.plotIdx].innerText = "🌱"
@@ -198,6 +196,7 @@ stockCountDown = () ->
         lastSeed = curSeed
         refreshShop()
         renderShop()
+        notification "farm game shop refreshed!"
     msLeft = interval - (now % interval)
     totalSLeft = Math.ceil msLeft / 1000
     minutesLeft = Math.floor totalSLeft / 60
