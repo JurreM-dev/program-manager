@@ -64,12 +64,19 @@ clickPlot = (event) ->
         plotManagement[plot.index] = null
         save()
         
+renderPlant = (plot, plant) ->
+    emoji = document.createElement "span"
+    emoji.innerText = plant.emoji
+    if plant.customization and plant.customization.type is "styleAttribute"
+        emoji.style.cssText = plant.customization.content
+    plot.replaceChildren emoji
+
 secondUpdate = () -> 
     removedIds = []
     now = Date.now()
     for growing in growingPlants
         if growing.planted + plants[growing.key].duration * 1000 - now <= 0
-            plots[growing.plotIdx].innerText = plants[growing.key].emoji
+            renderPlant plots[growing.plotIdx], plants[growing.key]
             removedIds.push growing.id
             plots[growing.plotIdx].status = "grown"
             plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
@@ -251,7 +258,7 @@ renderPlots = () ->
         if not plotData
             continue
         if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
-            plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
+            renderPlant plots[plotData.plotIdx], plants[plotData.key]
             plots[plotData.plotIdx].cropWorth = plants[plotData.key].sellPrice + Math.floor(Math.random() * plants[plotData.key].sellPriceVariance)
             plots[plotData.plotIdx].status = "grown"
         else

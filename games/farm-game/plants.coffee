@@ -87,3 +87,16 @@ plants =
         buyPrice: 80
         emoji: "🫐"
         customization: null
+    "blue strawberry":
+        name: "blue strawberry"
+        duration: 330
+        shopChance: 0.25
+        shopMin: 1
+        shopMax: 5
+        sellPrice: 10
+        sellPriceVariance: 2500
+        buyPrice: 1000
+        emoji: "🍓"
+        customization:
+            type: "styleAttribute"
+            content: "filter: hue-rotate(250deg);"
