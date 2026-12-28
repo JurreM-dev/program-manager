@@ -13,7 +13,6 @@ baseRestockTime = 180
 timer = document.getElementById "restockTimer"
 
 growingPlants = []
-id = 1
 
 shop = {}
 
@@ -39,7 +38,7 @@ clickPlot = (event) ->
             key: currentSeed
             planted: Date.now()
             plotIdx: plot.index
-            id: id++
+            id: Math.floor(Math.random() * 10000000000)
 
         plotManagement[plot.index] = growPlant
 
