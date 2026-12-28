@@ -59,3 +59,23 @@ plants =
         sellPriceVariance: 100
         buyPrice: 55
         emoji: "🌾"
+    apple:
+        name: "apple"
+        duration: 600
+        shopChance: 0.38
+        shopMin: 1
+        shopMax: 5
+        sellPrice: 350
+        sellPriceVariance: 200
+        buyPrice: 200
+        emoji: "🍎"
+    blueberries:
+        name: "blueberries"
+        duration: 210
+        shopChance: 0.6
+        shopMin: 4
+        shopMax: 20
+        sellPrice: 100
+        sellPriceVariance: 50
+        buyPrice: 80
+        emoji: "🫐"
