@@ -175,12 +175,16 @@ loadPlots = () ->
 
 renderPlots = () ->
     now = Date.now()
-    for plotIdx in [0..plotsCount]
+    for plotIdx in [0..plotsCount - 1]
         plot = document.createElement "div"
         plot.index = plotIdx
         plot.classList.add "plot"
         document.getElementById("placeArea").appendChild plot
         plots.push(plot)
+
+    if plotManagement.length > plotsCount
+        cutted = plotManagement.length - plotsCount
+        plotManagement.splice(-cutted)
 
     growingPlants = []
 

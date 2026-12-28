@@ -9,6 +9,7 @@ plants =
         sellPriceVariance: 8
         buyPrice: 10
         emoji: "🥕"
+        customization: null
     strawberry:
         name: "strawberry"
         duration: 30
@@ -19,6 +20,7 @@ plants =
         sellPriceVariance: 20
         buyPrice: 35
         emoji: "🍓"
+        customization: null
     tomato: 
         name: "tomato"
         duration: "45"
@@ -29,6 +31,7 @@ plants =
         sellPriceVariance: 40
         buyPrice: 40
         emoji: "🍅"
+        customization: null
     potato: 
         name: "potato"
         duration: "60"
@@ -39,6 +42,7 @@ plants =
         sellPriceVariance: 50
         buyPrice: 65
         emoji: "🥔"
+        customization: null
     corn: 
         name: "corn"
         duration: "120"
@@ -49,6 +53,7 @@ plants =
         sellPriceVariance: 50
         buyPrice: 120
         emoji: "🌽"
+        customization: null
     wheat: 
         name: "wheat"
         duration: "160"
@@ -59,6 +64,7 @@ plants =
         sellPriceVariance: 100
         buyPrice: 55
         emoji: "🌾"
+        customization: null
     apple:
         name: "apple"
         duration: 600
@@ -69,6 +75,7 @@ plants =
         sellPriceVariance: 200
         buyPrice: 200
         emoji: "🍎"
+        customization: null
     blueberries:
         name: "blueberries"
         duration: 210
@@ -79,3 +86,4 @@ plants =
         sellPriceVariance: 50
         buyPrice: 80
         emoji: "🫐"
+        customization: null
