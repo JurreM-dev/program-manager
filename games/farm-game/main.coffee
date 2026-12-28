@@ -155,6 +155,42 @@ renderShop = () ->
         box.appendChild equipBtn
 
         shopElement.appendChild box
+
+    upgradesHead = document.createElement "h2"
+    upgradesHead.innerText = "upgrades"
+    upgradesHead.classList.add "shopHead"
+    shopElement.appendChild upgradesHead
+
+    box = document.createElement "div"
+    box.classList.add "shopItemBox"
+        
+    title = document.createElement "h2"
+    title.innerText = "extra farm plot"
+    box.appendChild title
+
+    amount = document.createElement "p"
+    evaluatedAmount = Math.round(500 * (1.4 ** Math.max(0, plotsCount - 20)))
+    amount.innerText = "price: #{evaluatedAmount}"
+    box.appendChild amount
+
+    buyBtn = document.createElement "button"
+    buyBtn.innerText = "buy"
+    buyBtn.classList.add "buyBtn"
+
+    buyBtn.onclick = do (plant) ->
+        ->
+            if money < evaluatedAmount
+                return
+            updateMoney -evaluatedAmount
+            plotsCount++
+            save()
+            renderShop()
+            renderPlots()
+
+    box.appendChild buyBtn
+
+    shopElement.appendChild box
+    
     if not currentSeed
         updateEquippedDisplay()
 
@@ -179,10 +215,15 @@ loadInventory = () ->
 loadPlots = () -> 
     potential = await localforage.getItem "farmGamePlotManagement"
     if potential 
-        plotsCount = potential.amount
+        storedAmount = Number potential.amount
+        if Number.isInteger(storedAmount) and storedAmount > 0
+            plotsCount = Math.max(plotsCount, storedAmount)
         plotManagement = potential.register
+        while plotManagement.length < plotsCount
+            plotManagement.push null
 
     renderPlots()
+    renderShop()
     
 
 renderPlots = () ->
