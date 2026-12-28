@@ -211,7 +211,7 @@ renderPlots = () ->
             continue
         if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
             plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
-            plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
+            plots[plotData.plotIdx].cropWorth = plants[plotData.key].sellPrice + Math.floor(Math.random() * plants[plotData.key].sellPriceVariance)
             plots[plotData.plotIdx].status = "grown"
         else
             plots[plotData.plotIdx].innerText = "🌱"
