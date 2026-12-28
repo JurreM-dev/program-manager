@@ -58,7 +58,7 @@ In this project there have been used several languages, they are listed down her
 - C# (transpiled into javascript using Transpose)
 - LOLCODE (using a wasm-compiled version of lci)
 - python (using pyodide and pyScript)
-- coffeescript (compiled into javascript)
+- coffeescript (compiled into webAssembly)
 - Q# (wasm-compiled using npm's qsharp-lang)
 - shell (used to build above languages)
 
