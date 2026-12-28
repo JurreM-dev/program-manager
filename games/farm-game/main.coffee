@@ -75,7 +75,8 @@ secondUpdate = () ->
             plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
 
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
-    save()
+    if removedIds.length > 0
+        save()
     stockCountDown()
 
 refreshShop = ->
@@ -210,6 +211,7 @@ renderPlots = () ->
             continue
         if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
             plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
+            plots[growing.plotIdx].cropWorth = plants[growing.key].sellPrice + Math.floor(Math.random() * plants[growing.key].sellPriceVariance)
             plots[plotData.plotIdx].status = "grown"
         else
             plots[plotData.plotIdx].innerText = "🌱"
