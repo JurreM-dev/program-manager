@@ -166,26 +166,35 @@ loadInventory = () ->
     renderShop()
 
 loadPlots = () -> 
-    now = Date.now()
     potential = await localforage.getItem "farmGamePlotManagement"
     if potential 
         plotsCount = potential.amount
+        plotManagement = potential.register
+
+    renderPlots()
+    
+
+renderPlots = () ->
+    now = Date.now()
     for plotIdx in [0..plotsCount]
         plot = document.createElement "div"
         plot.index = plotIdx
         plot.classList.add "plot"
         document.getElementById("placeArea").appendChild plot
         plots.push(plot)
-    if potential
-        for plotData in potential.register
-            if not plotData
-                continue
-            if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
-                plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
-            else
-                plots[plotData.plotIdx].innerText = "🌱"
-            growingPlants.push plotData
-        plotManagement = potential.register
+
+    growingPlants = []
+
+    console.log plots
+
+    for plotData in plotManagement
+        if not plotData
+            continue
+        if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
+            plots[plotData.plotIdx].innerText = plants[plotData.key].emoji
+        else
+            plots[plotData.plotIdx].innerText = "🌱"
+        growingPlants.push plotData
 
 stockCountDown = () -> 
     now = Date.now()
