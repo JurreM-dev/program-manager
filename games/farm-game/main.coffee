@@ -118,9 +118,14 @@ renderShop = () ->
     for own key, plant of shop
         box = document.createElement "div"
         box.classList.add "shopItemBox"
-        
+
         title = document.createElement "h2"
-        title.innerText = plant.emoji + "  " + plant.name
+        emoji = document.createElement "span"
+        emoji.innerText = plant.emoji
+        if plant.customization and plant.customization.type is "styleAttribute"
+            emoji.style.cssText = plant.customization.content
+        title.appendChild emoji
+        title.appendChild document.createTextNode "     #{plant.name}"
         box.appendChild title
 
         amount = document.createElement "p"
