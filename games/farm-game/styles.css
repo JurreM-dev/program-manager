@@ -7,6 +7,9 @@ body {
     background-color: #f0f0f0;
     height: 100vh;
 }
+::selection {
+    background-color: #0df41d69;
+}
 .plot {
     width: 90px;
     height: 90px;
@@ -19,6 +22,7 @@ body {
     justify-content: center;
     cursor: pointer;
     border: 2px solid black;
+    user-select: none;
 }
 .plot:hover {
     font-size: 60px;
