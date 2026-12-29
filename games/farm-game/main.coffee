@@ -24,14 +24,20 @@ updateMoney = (amount = 0) ->
 
 updateEquippedDisplay = (equipped = null) ->
     place = document.getElementById("equippedDisplay")
-    console.log equipped
+    place.innerHTML = ""
     if not equipped
-        place.innerText = ""
         return
-    place.innerText = "currrent seed: #{plants[equipped].emoji}"
+    place.appendChild document.createTextNode "currrent seed: " 
+    emojiDisplayed = document.createElement "span"
+    plant = plants[equipped]
+    if plant.customization and plant.customization.type is "styleAttribute"
+        emojiDisplayed.style = plant.customization.content
+    emojiDisplayed.innerText = plant.emoji
+    place.appendChild emojiDisplayed
 
 clickPlot = (event) -> 
     plot = event.target.closest ".plot"
+    return if not plot
     if(!plot.status || plot.status == "empty")
         if not currentSeed
             return

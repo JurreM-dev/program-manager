@@ -89,8 +89,8 @@ plants =
         customization: null
     "blue strawberry":
         name: "blue strawberry"
-        duration: 330
-        shopChance: 0.25
+        duration: 30
+        shopChance: 1.25
         shopMin: 1
         shopMax: 5
         sellPrice: 10
