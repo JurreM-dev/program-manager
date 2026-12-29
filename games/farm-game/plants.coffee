@@ -100,3 +100,38 @@ plants =
         customization:
             type: "styleAttribute"
             content: "filter: hue-rotate(250deg);"
+    grape:
+        name: "grapes"
+        duration: 480
+        shopChance: 0.55
+        shopMin: 3
+        shopMax: 8
+        sellPrice: 300
+        sellPriceVariance: 200
+        buyPrice: 250
+        emoji: "🍇"
+        customization: null
+    watermelon:
+        name: "watermelon"
+        duration: 400
+        shopChance: 0.45
+        shopMin: 4
+        shopMax: 8
+        sellPrice: 500
+        sellPriceVariance: 350
+        buyPrice: 400
+        emoji: "🍉"
+        customization: null
+    "golden apple":
+        name: "golden apple"
+        duration: 1200
+        shopChance: 0.19
+        shopMin: 1
+        shopMax: 3
+        sellPrice: 1000
+        sellPriceVariance: 500
+        buyPrice: 650
+        emoji: "🍎"
+        customization:
+            type: "styleAttribute"
+            content: "filter: sepia(100%) saturate(300%) brightness(110%);"
