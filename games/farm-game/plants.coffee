@@ -10,6 +10,17 @@ plants =
         buyPrice: 10
         emoji: "🥕"
         customization: null
+    lettuce: 
+        name: "lettuce"
+        duration: 18
+        shopChance: 0.8
+        shopMin: 10
+        shopMax: 30
+        sellPrice: 30
+        sellPriceVariance: 5
+        buyPrice: 18
+        emoji: "🥬"
+        customization: null
     strawberry:
         name: "strawberry"
         duration: 30
@@ -23,7 +34,7 @@ plants =
         customization: null
     tomato: 
         name: "tomato"
-        duration: "45"
+        duration: 45
         shopChance: 0.8
         shopMin: 2
         shopMax: 12
@@ -34,7 +45,7 @@ plants =
         customization: null
     potato: 
         name: "potato"
-        duration: "60"
+        duration: 60
         shopChance: 0.7
         shopMin: 1
         shopMax: 5
@@ -45,7 +56,7 @@ plants =
         customization: null
     corn: 
         name: "corn"
-        duration: "120"
+        duration: 120
         shopChance: 0.5
         shopMin: 3
         shopMax: 11
@@ -56,7 +67,7 @@ plants =
         customization: null
     wheat: 
         name: "wheat"
-        duration: "160"
+        duration: 160
         shopChance: 0.42
         shopMin: 10
         shopMax: 30
