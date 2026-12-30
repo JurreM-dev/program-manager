@@ -335,6 +335,17 @@ renderAnimalPart = () ->
     counter.innerText = "owned animals: #{animalManagement.animals.length}/#{animalManagement.maxAnimals}"
     animalPage.appendChild counter
 
+    # rendering animals
+    for animal in animalManagement.animals 
+        box = document.createElement "div"
+        box.classList.add "shopItemBox"
+
+        animalName = document.createElement "h3"
+        animalName.innerText = animal.name
+        box.appendChild animalName
+
+        animalPage.appendChild box
+
     # making animal shop
     shopHead = document.createElement "h2"
     shopHead.innerText = "animal shop"

@@ -9,3 +9,4 @@ animals =
             sellPrice: 250
             sellPriceVariance: 350
             emoji: "🥚"
+            max: 12
