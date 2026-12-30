@@ -10,7 +10,6 @@ lastSeed = 0
 
 restockTime = 180
 baseRestockTime = 180
-timer = document.getElementById "restockTimer"
 
 growingPlants = []
 
@@ -135,6 +134,16 @@ renderShop = () ->
     for head in shopElement.querySelectorAll ".shopHead"
         head.remove()
 
+    mainHead = document.createElement "h1"
+    mainHead.innerText = "shop"
+    mainHead.classList.add "shopHead"
+    shopElement.appendChild mainHead
+
+    timeCounter = document.createElement "h3"
+    timeCounter.id = "restockTimer"
+    timeCounter.classList.add "shopHead"
+    shopElement.appendChild timeCounter
+
     cropsHead = document.createElement "h2"
     cropsHead.innerText = "crops"
     cropsHead.classList.add "shopHead"
@@ -219,6 +228,8 @@ renderShop = () ->
     if not currentSeed
         updateEquippedDisplay()
 
+    stockCountDown()
+
 handleShopClick = (event) ->
     button = event.target.closest ".shopBtn"
     return if not button
@@ -298,7 +309,8 @@ renderPlots = () ->
             plots[plotData.plotIdx].status = "growing"
         growingPlants.push plotData
 
-stockCountDown = () -> 
+stockCountDown = () ->
+    timer = document.getElementById "restockTimer"
     now = Date.now()
     interval = 180000
     curSeed = Math.floor now / interval
@@ -316,6 +328,7 @@ stockCountDown = () ->
     if secondsLeft < 10
         secondsLeft = "0#{secondsLeft}"
     
+    return if not timer
     timer.innerText = "restock in: #{minutesLeft}:#{secondsLeft}"
 
 save = () -> 
