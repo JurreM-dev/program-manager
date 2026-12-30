@@ -27,7 +27,7 @@ updateEquippedDisplay = (equipped = null) ->
     place.innerHTML = ""
     if not equipped
         return
-    place.appendChild document.createTextNode "currrent seed: " 
+    place.appendChild document.createTextNode "current seed: " 
     emojiDisplayed = document.createElement "span"
     plant = plants[equipped]
     if plant.customization and plant.customization.type is "styleAttribute"
@@ -69,7 +69,7 @@ clickPlot = (event) ->
         plot.cropWorth = 0
         plotManagement[plot.index] = null
         save()
-        
+
 renderPlant = (plot, plant) ->
     emoji = document.createElement "span"
     emoji.innerText = plant.emoji
@@ -116,7 +116,7 @@ refreshShop = ->
 
   for own key, plant of plants
     index++
-    shop[plant.name] = plant
+    shop[plant.name] = Object.assign {}, plant
     x = Math.sin(baseSeed + index) * 104729
     chance = x - Math.floor x
 
@@ -160,9 +160,8 @@ renderShop = () ->
         buyBtn.innerText = "buy"
         buyBtn.classList.add "buyBtn"
 
-        buyBtn.onclick = do (plant) ->
-            ->
-                buyPlant plant
+        buyBtn.shopBtnType = "buyCrop"
+        buyBtn.plant = plant
 
         equipBtn = document.createElement "button"
         equipBtn.innerText = "equip"
@@ -171,12 +170,14 @@ renderShop = () ->
         equipBtn.classList.add "buyBtn"
         equipBtn.classList.add "equipBtn"
 
-        equipBtn.onclick = do (plant, equipBtn) ->
-            ->
-                equipPlant plant
+        equipBtn.shopBtnType = "equipCrop"
+        equipBtn.plant = plant
 
         box.appendChild buyBtn
         box.appendChild equipBtn
+
+        buyBtn.classList.add "shopBtn"
+        equipBtn.classList.add "shopBtn"
 
         shopElement.appendChild box
 
@@ -217,6 +218,20 @@ renderShop = () ->
     
     if not currentSeed
         updateEquippedDisplay()
+
+handleShopClick = (event) ->
+    button = event.target.closest ".shopBtn"
+    return if not button
+    return if not button.shopBtnType
+
+    console.log "here3"
+
+    if button.shopBtnType is "buyCrop"
+        return if not button.plant
+        buyPlant button.plant
+    else if button.shopBtnType is "equipCrop"
+        return if not button.plant
+        equipPlant button.plant
 
 loadInventory = () ->
     potential = await localforage.getItem "farmGameInventory"
@@ -314,5 +329,7 @@ save = () ->
 setInterval secondUpdate, 1000
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
+document.getElementById("shop").addEventListener "click", handleShopClick
+
 loadInventory()
 loadPlots()
