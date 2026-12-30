@@ -19,6 +19,7 @@ shop = {}
 
 page = document.body
 
+# stats
 updateMoney = (amount = 0) -> 
     money += amount
     document.getElementById("moneyCounter").innerText = "coins: #{money}"
@@ -36,6 +37,8 @@ updateEquippedDisplay = (equipped = null) ->
     emojiDisplayed.innerText = plant.emoji
     place.appendChild emojiDisplayed
 
+
+# plots & farm
 clickPlot = (event) -> 
     plot = event.target.closest ".plot"
     return if not plot
@@ -78,6 +81,41 @@ renderPlant = (plot, plant) ->
         emoji.style.cssText = plant.customization.content
     plot.replaceChildren emoji
 
+renderPlots = () ->
+    now = Date.now()
+    placeArea = document.getElementById("placeArea")
+    placeArea.replaceChildren()
+    plots = []
+
+    for plotIdx in [0..plotsCount - 1]
+        plot = document.createElement "div"
+        plot.index = plotIdx
+        plot.classList.add "plot"
+        placeArea.appendChild plot
+        plots.push(plot)
+
+    if plotManagement.length > plotsCount
+        cutted = plotManagement.length - plotsCount
+        plotManagement.splice(-cutted)
+
+    growingPlants = []
+
+    console.log plots
+
+    for plotData in plotManagement
+        if not plotData
+            continue
+        if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
+            renderPlant plots[plotData.plotIdx], plants[plotData.key]
+            plots[plotData.plotIdx].cropWorth = plants[plotData.key].sellPrice + Math.floor(Math.random() * plants[plotData.key].sellPriceVariance)
+            plots[plotData.plotIdx].status = "grown"
+        else
+            plots[plotData.plotIdx].innerText = "🌱"
+            plots[plotData.plotIdx].status = "growing"
+        growingPlants.push plotData
+
+
+# second updates
 secondUpdate = () -> 
     removedIds = []
     now = Date.now()
@@ -93,6 +131,31 @@ secondUpdate = () ->
         save()
     stockCountDown()
 
+stockCountDown = () ->
+    timer = document.getElementById "restockTimer"
+    now = Date.now()
+    interval = 180000
+    curSeed = Math.floor now / interval
+
+    if curSeed isnt lastSeed
+        lastSeed = curSeed
+        refreshShop()
+        renderShop() if currentSidePage is "shop"
+        notification "farm game shop refreshed!"
+    msLeft = interval - (now % interval)
+    totalSLeft = Math.ceil msLeft / 1000
+    minutesLeft = Math.floor totalSLeft / 60
+    secondsLeft = totalSLeft % 60
+
+    if secondsLeft < 10
+        secondsLeft = "0#{secondsLeft}"
+    
+    return if not timer
+    timer.innerText = "restock in: #{minutesLeft}:#{secondsLeft}"
+
+
+
+# buying and equipping plants
 buyPlant = (plant) -> 
     if money < plant.buyPrice
         return
@@ -111,7 +174,18 @@ equipPlant = (plant) ->
     updateEquippedDisplay(currentSeed)
     renderShop() if currentSidePage is "shop"
 
-refreshShop = ->
+clearSidePage = () -> 
+    sidePage = document.getElementById("sidePage")
+    for box in sidePage.querySelectorAll ".shopItemBox"
+        box.remove()
+
+    for head in sidePage.querySelectorAll ".shopHead"
+        head.remove()
+
+    sidePage
+
+# rendering shop
+refreshShop = () ->
   baseSeed = Math.floor Date.now() / 180000
   index = 0
 
@@ -129,12 +203,7 @@ refreshShop = ->
       shop[plant.name].stock = 0
     
 renderShop = () -> 
-    shopElement = document.getElementById("shop")
-    for box in shopElement.querySelectorAll ".shopItemBox"
-        box.remove()
-
-    for head in shopElement.querySelectorAll ".shopHead"
-        head.remove()
+    shopElement = clearSidePage()
 
     mainHead = document.createElement "h1"
     mainHead.innerText = "shop"
@@ -243,6 +312,14 @@ handleShopClick = (event) ->
         return if not button.plant
         equipPlant button.plant
 
+
+
+# animals
+renderAnimalPart = () -> 
+    clearSidePage()
+
+
+# inventory and save handeling
 loadInventory = () ->
     potential = await localforage.getItem "farmGameInventory"
     if potential
@@ -274,62 +351,6 @@ loadPlots = () ->
     renderPlots()
     renderShop() if currentSidePage is "shop"
     
-
-renderPlots = () ->
-    now = Date.now()
-    placeArea = document.getElementById("placeArea")
-    placeArea.replaceChildren()
-    plots = []
-
-    for plotIdx in [0..plotsCount - 1]
-        plot = document.createElement "div"
-        plot.index = plotIdx
-        plot.classList.add "plot"
-        placeArea.appendChild plot
-        plots.push(plot)
-
-    if plotManagement.length > plotsCount
-        cutted = plotManagement.length - plotsCount
-        plotManagement.splice(-cutted)
-
-    growingPlants = []
-
-    console.log plots
-
-    for plotData in plotManagement
-        if not plotData
-            continue
-        if plotData.planted + plants[plotData.key].duration * 1000 - now <= 0
-            renderPlant plots[plotData.plotIdx], plants[plotData.key]
-            plots[plotData.plotIdx].cropWorth = plants[plotData.key].sellPrice + Math.floor(Math.random() * plants[plotData.key].sellPriceVariance)
-            plots[plotData.plotIdx].status = "grown"
-        else
-            plots[plotData.plotIdx].innerText = "🌱"
-            plots[plotData.plotIdx].status = "growing"
-        growingPlants.push plotData
-
-stockCountDown = () ->
-    timer = document.getElementById "restockTimer"
-    now = Date.now()
-    interval = 180000
-    curSeed = Math.floor now / interval
-
-    if curSeed isnt lastSeed
-        lastSeed = curSeed
-        refreshShop()
-        renderShop() if currentSidePage is "shop"
-        notification "farm game shop refreshed!"
-    msLeft = interval - (now % interval)
-    totalSLeft = Math.ceil msLeft / 1000
-    minutesLeft = Math.floor totalSLeft / 60
-    secondsLeft = totalSLeft % 60
-
-    if secondsLeft < 10
-        secondsLeft = "0#{secondsLeft}"
-    
-    return if not timer
-    timer.innerText = "restock in: #{minutesLeft}:#{secondsLeft}"
-
 save = () -> 
     localforage.setItem "farmGameInventory", inventory
     plotManagementObj = 
@@ -341,7 +362,7 @@ save = () ->
 setInterval secondUpdate, 1000
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
-document.getElementById("shop").addEventListener "click", handleShopClick
+document.getElementById("sidePage").addEventListener "click", handleShopClick
 
 loadInventory()
 loadPlots()
