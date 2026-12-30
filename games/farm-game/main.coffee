@@ -19,6 +19,10 @@ shop = {}
 
 page = document.body
 
+animalManagement = 
+    maxAnimals: 2
+    animals: []
+
 # stats
 updateMoney = (amount = 0) -> 
     money += amount
@@ -316,7 +320,17 @@ handleShopClick = (event) ->
 
 # animals
 renderAnimalPart = () -> 
-    clearSidePage()
+    animalPage = clearSidePage()
+
+    mainTitle = document.createElement "h1"
+    mainTitle.classList.add "shopHead"
+    mainTitle.innerText = "animals"
+    animalPage.appendChild mainTitle
+
+    counter = document.createElement "h3"
+    counter.classList.add "shopHead"
+    counter.innerText = "owned animals: #{animalManagement.animals.length}/#{animalManagement.maxAnimals}"
+    animalPage.appendChild counter
 
 
 # inventory and save handeling
