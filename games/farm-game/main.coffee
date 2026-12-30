@@ -92,6 +92,24 @@ secondUpdate = () ->
         save()
     stockCountDown()
 
+buyPlant = (plant) -> 
+    if money < plant.buyPrice
+        return
+    if plant.stock <= 0
+        return
+    updateMoney -plant.buyPrice
+    inventory[plant.name].owned++
+    shop[plant.name].stock--
+    save()
+    renderShop()
+
+equipPlant = (plant) ->
+    if(inventory[plant.name].owned <= 0)
+        return
+    currentSeed = plant.name
+    updateEquippedDisplay(currentSeed)
+    renderShop()
+
 refreshShop = ->
   baseSeed = Math.floor Date.now() / 180000
   index = 0
@@ -144,15 +162,7 @@ renderShop = () ->
 
         buyBtn.onclick = do (plant) ->
             ->
-                if money < plant.buyPrice
-                    return
-                if plant.stock <= 0
-                    return
-                updateMoney -plant.buyPrice
-                inventory[plant.name].owned++
-                shop[plant.name].stock--
-                save()
-                renderShop()
+                buyPlant plant
 
         equipBtn = document.createElement "button"
         equipBtn.innerText = "equip"
@@ -163,11 +173,7 @@ renderShop = () ->
 
         equipBtn.onclick = do (plant, equipBtn) ->
             ->
-                if(inventory[plant.name].owned <= 0)
-                    return
-                currentSeed = plant.name
-                updateEquippedDisplay(currentSeed)
-                renderShop()
+                equipPlant plant
 
         box.appendChild buyBtn
         box.appendChild equipBtn

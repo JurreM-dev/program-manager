@@ -111,7 +111,7 @@ plants =
         customization:
             type: "styleAttribute"
             content: "filter: hue-rotate(250deg);"
-    grape:
+    grapes:
         name: "grapes"
         duration: 480
         shopChance: 0.55
