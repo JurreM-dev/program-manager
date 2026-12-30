@@ -368,7 +368,20 @@ buyAnimal = (animalName) ->
     return if animalManagement.animals.length >= animalManagement.maxAnimals
     animal = animals[animalName]
     return if not animal
-    console.log animal
+    return if money < animal.price
+
+    updateMoney(-animal.price)
+
+    animalOwned =
+        lastOut: Date.now()
+        output: animal.output
+        name: animal.name
+        emoji: animal.emoji
+        id: Math.floor(Math.random() * 10000000)
+
+    animalManagement.animals.push animalOwned
+
+    renderAnimalPart() if currentSidePage is "animals"
 
 # inventory and save handeling
 loadInventory = () ->
