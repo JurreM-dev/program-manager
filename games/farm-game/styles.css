@@ -36,6 +36,7 @@ body {
     flex-direction: column;
     align-items: center;
     overflow-y: scroll;
+    position: relative;
 }
 .farmDisplay {
     display: flex;
@@ -74,4 +75,27 @@ body {
 }
 .buyBtn:hover {
     font-size: 20px;
+}
+#switchBtnBar {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    left: 10px;
+    top: 10px;
+    border: 2px solid black;
+    border-radius: 5px;
+    padding: 10px;
+}
+#switchBtnBar button {
+    background-color: #097a10e4;
+    border-radius: 20px;
+    border: none;
+    font-size: 16px;
+}
+#switchBtnBar button:hover {
+    font-size: 25px;
+    box-shadow: 0 0 5px 5px white;
 }
