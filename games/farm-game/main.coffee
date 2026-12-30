@@ -6,6 +6,8 @@ plotsCount = 20
 plotManagement = new Array(plotsCount).fill null    
 plots = []
 
+currentSidePage = "shop"
+
 lastSeed = 0
 
 restockTime = 180
@@ -59,7 +61,7 @@ clickPlot = (event) ->
         if inventory[currentSeed].owned <= 0
             currentSeed = null
         growingPlants.push growPlant
-        renderShop()
+        renderShop() if currentSidePage is "shop"
         save()
     else if(plot.status == "grown")
         plot.status = "empty"
@@ -100,14 +102,14 @@ buyPlant = (plant) ->
     inventory[plant.name].owned++
     shop[plant.name].stock--
     save()
-    renderShop()
+    renderShop() if currentSidePage is "shop"
 
 equipPlant = (plant) ->
     if(inventory[plant.name].owned <= 0)
         return
     currentSeed = plant.name
     updateEquippedDisplay(currentSeed)
-    renderShop()
+    renderShop() if currentSidePage is "shop"
 
 refreshShop = ->
   baseSeed = Math.floor Date.now() / 180000
@@ -234,9 +236,6 @@ handleShopClick = (event) ->
     button = event.target.closest ".shopBtn"
     return if not button
     return if not button.shopBtnType
-
-    console.log "here3"
-
     if button.shopBtnType is "buyCrop"
         return if not button.plant
         buyPlant button.plant
@@ -260,7 +259,7 @@ loadInventory = () ->
         money = maybeMoney
         updateMoney()
     refreshShop()
-    renderShop()
+    renderShop() if currentSidePage is "shop"
 
 loadPlots = () -> 
     potential = await localforage.getItem "farmGamePlotManagement"
@@ -273,7 +272,7 @@ loadPlots = () ->
             plotManagement.push null
 
     renderPlots()
-    renderShop()
+    renderShop() if currentSidePage is "shop"
     
 
 renderPlots = () ->
@@ -318,7 +317,7 @@ stockCountDown = () ->
     if curSeed isnt lastSeed
         lastSeed = curSeed
         refreshShop()
-        renderShop()
+        renderShop() if currentSidePage is "shop"
         notification "farm game shop refreshed!"
     msLeft = interval - (now % interval)
     totalSLeft = Math.ceil msLeft / 1000
