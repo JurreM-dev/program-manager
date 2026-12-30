@@ -186,6 +186,9 @@ clearSidePage = () ->
     for head in sidePage.querySelectorAll ".shopHead"
         head.remove()
 
+    for item in sidePage.querySelectorAll ".sidePageChild"
+        item.remove()
+
     sidePage
 
 # rendering shop
@@ -332,6 +335,40 @@ renderAnimalPart = () ->
     counter.innerText = "owned animals: #{animalManagement.animals.length}/#{animalManagement.maxAnimals}"
     animalPage.appendChild counter
 
+    # making animal shop
+    shopHead = document.createElement "h2"
+    shopHead.innerText = "animal shop"
+    shopHead.classList.add "shopHead"
+    animalPage.appendChild shopHead
+
+    list = document.createElement "select"
+    list.classList.add "sidePageChild"
+
+    for own key, animal of animals
+        option = document.createElement "option"
+        option.innerText = "#{animal.emoji} --- #{animal.name}"
+        list.appendChild option
+
+    animalPage.appendChild list
+
+    buyBtn = document.createElement "button"
+    buyBtn.innerText = "buy"
+    buyBtn.classList.add "sidePageChild"
+
+    buyBtn.onclick = do (list) ->
+        ->
+            valueParts = list.value.split "-"
+            animalName = valueParts.pop().trim()
+            buyAnimal animalName
+            
+    
+    animalPage.appendChild buyBtn
+
+buyAnimal = (animalName) -> 
+    return if animalManagement.animals.length >= animalManagement.maxAnimals
+    animal = animals[animalName]
+    return if not animal
+    console.log animal
 
 # inventory and save handeling
 loadInventory = () ->
