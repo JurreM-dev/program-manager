@@ -399,7 +399,7 @@ renderAnimalPart = () ->
 
     for own key, animal of animals
         option = document.createElement "option"
-        option.innerText = "#{animal.emoji} --- #{animal.name}"
+        option.innerText = "#{animal.price} coins: #{animal.emoji} --- #{animal.name}"
         list.appendChild option
 
     animalPage.appendChild list
