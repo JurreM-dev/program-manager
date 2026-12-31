@@ -22,6 +22,7 @@ page = document.body
 animalManagement = 
     maxAnimals: 2
     animals: []
+animalOutBoxes = []
 
 # stats
 updateMoney = (amount = 0) -> 
@@ -323,6 +324,7 @@ handleShopClick = (event) ->
 
 # animals
 renderAnimalPart = () -> 
+    animalOutBoxes = []
     animalPage = clearSidePage()
 
     mainTitle = document.createElement "h1"
@@ -336,6 +338,7 @@ renderAnimalPart = () ->
     animalPage.appendChild counter
 
     # rendering animals
+    i = 0
     for animal in animalManagement.animals 
         box = document.createElement "div"
         box.classList.add "shopItemBox"
@@ -346,10 +349,16 @@ renderAnimalPart = () ->
 
         outBox = document.createElement "div"
         outBox.classList.add "animalOutBox"
+        outBox.index = i
         box.appendChild outBox
         box.classList.add "animalBox"
 
         animalPage.appendChild box
+
+        animal.index = i
+        animalOutBoxes.push outBox
+
+        i++ 
 
     # making animal shop
     shopHead = document.createElement "h2"
