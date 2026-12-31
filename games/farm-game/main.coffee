@@ -311,16 +311,33 @@ renderShop = () ->
 
     stockCountDown()
 
-handleShopClick = (event) ->
-    button = event.target.closest ".shopBtn"
-    return if not button
-    return if not button.shopBtnType
-    if button.shopBtnType is "buyCrop"
-        return if not button.plant
-        buyPlant button.plant
-    else if button.shopBtnType is "equipCrop"
-        return if not button.plant
-        equipPlant button.plant
+handleSidePageClick = (event) ->
+    if currentSidePage is "shop"
+        button = event.target.closest ".shopBtn"
+        return if not button
+        return if not button.shopBtnType
+        if button.shopBtnType is "buyCrop"
+            return if not button.plant
+            buyPlant button.plant
+        else if button.shopBtnType is "equipCrop"
+            return if not button.plant
+            equipPlant button.plant
+    else if currentSidePage is "animals"
+        clicked = event.target.closest ".animalsClickable"
+        return if not clicked
+        return if not clicked.clickType
+        if clicked.clickType is "outBox"
+            return if clicked.index is undefined or clicked.index is null
+
+            animal = animalManagement.animals[clicked.index]
+            console.log animal.currentOutItems
+            return if animal.currentOutItems <= 0
+
+            animal.currentOutItems--
+            updateMoney animal.output.sellPrice + Math.ceil(Math.random() * animal.output.sellPriceVariance)
+            save()
+            renderAnimalPart()
+
 
 
 
@@ -351,6 +368,8 @@ renderAnimalPart = () ->
 
         outBox = document.createElement "div"
         outBox.classList.add "animalOutBox"
+        outBox.classList.add "animalsClickable"
+        outBox.clickType = "outBox"
         outBox.index = i
 
         if animal.currentOutItems > 0
@@ -471,7 +490,7 @@ save = () ->
 setInterval secondUpdate, 1000
 
 document.getElementById("placeArea").addEventListener "click", clickPlot
-document.getElementById("sidePage").addEventListener "click", handleShopClick
+document.getElementById("sidePage").addEventListener "click", handleSidePageClick
 
 loadInventory()
 loadPlots()

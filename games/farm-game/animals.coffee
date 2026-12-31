@@ -4,7 +4,7 @@ animals =
         price: 10000
         emoji: "🐔"
         output: 
-            time: 3
+            time: 300
             name: "egg"
             sellPrice: 250
             sellPriceVariance: 350
