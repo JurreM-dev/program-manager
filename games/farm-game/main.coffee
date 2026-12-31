@@ -339,8 +339,6 @@ handleSidePageClick = (event) ->
             renderAnimalPart()
 
 
-
-
 # animals
 renderAnimalPart = () -> 
     animalOutBoxes = []
@@ -434,18 +432,28 @@ buyAnimal = (animalName) ->
 
     animalManagement.animals.push animalOwned
 
+    save()
     renderAnimalPart() if currentSidePage is "animals"
 
 secondAnimalUpdate = () ->
     changeCount = 0
-    for animal in animalManagement.animals
+
+    updateAnimalOut = (animal) ->
         if animal.output.time * 1000 <= Date.now() - animal.lastOut 
+            if animal.currentOutItems >= animal.output.max
+                animal.lastOut = Date.now()
+                return
             animal.currentOutItems += 1
-            animal.lastOut = Date.now()
+            animal.lastOut += animal.output.time * 1000
             changeCount++
+            updateAnimalOut(animal)
+
+    for animal in animalManagement.animals
+        updateAnimalOut(animal)
 
     if changeCount > 0 
         renderAnimalPart()
+
 
 # inventory and save handeling
 loadInventory = () ->
@@ -478,19 +486,31 @@ loadPlots = () ->
 
     renderPlots()
     renderShop() if currentSidePage is "shop"
-    
+
+loadAnimals = () ->
+    potential = await localforage.getItem "farmGameAnimalManagement"
+    if potential
+        animalManagement = potential
+        secondAnimalUpdate()
+
 save = () -> 
     localforage.setItem "farmGameInventory", inventory
     plotManagementObj = 
         amount: plotsCount
         register: plotManagement
     localforage.setItem "farmGamePlotManagement", plotManagementObj
+    localforage.setItem "farmGameAnimalManagement", animalManagement
     localforage.setItem "farmGameMoney", money
 
-setInterval secondUpdate, 1000
 
-document.getElementById("placeArea").addEventListener "click", clickPlot
-document.getElementById("sidePage").addEventListener "click", handleSidePageClick
+# starting
+initialize = () -> 
+    await loadInventory()
+    await loadPlots()
+    await loadAnimals()
+    setInterval secondUpdate, 1000
 
-loadInventory()
-loadPlots()
+    document.getElementById("placeArea").addEventListener "click", clickPlot
+    document.getElementById("sidePage").addEventListener "click", handleSidePageClick
+
+initialize()
