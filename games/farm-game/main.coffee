@@ -213,6 +213,7 @@ refreshShop = () ->
       shop[plant.name].stock = 0
     
 renderShop = () -> 
+    scrolled = document.getElementById("sidePage").scrollTop
     shopElement = clearSidePage()
 
     mainHead = document.createElement "h1"
@@ -305,6 +306,8 @@ renderShop = () ->
     box.appendChild buyBtn
 
     shopElement.appendChild box
+
+    shopElement.scrollTop = scrolled
     
     if not currentSeed
         updateEquippedDisplay()
