@@ -99,3 +99,19 @@ body {
     font-size: 25px;
     box-shadow: 0 0 5px 5px white;
 }
+.animalOutBox {
+    background-color: #652205;
+    border: 2px solid black;
+    border-radius: 25px;
+    height: 90%;
+    aspect-ratio: 1 / 1;
+}
+.animalBox {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+    flex-direction: row;
+    padding-left: 10px;
+    padding-right: 10px;
+}

@@ -341,8 +341,13 @@ renderAnimalPart = () ->
         box.classList.add "shopItemBox"
 
         animalName = document.createElement "h3"
-        animalName.innerText = animal.name
+        animalName.innerText = "#{animal.emoji}    #{animal.name}"
         box.appendChild animalName
+
+        outBox = document.createElement "div"
+        outBox.classList.add "animalOutBox"
+        box.appendChild outBox
+        box.classList.add "animalBox"
 
         animalPage.appendChild box
 
@@ -386,6 +391,7 @@ buyAnimal = (animalName) ->
     animalOwned =
         lastOut: Date.now()
         output: animal.output
+        currentOutItems: 0
         name: animal.name
         emoji: animal.emoji
         id: Math.floor(Math.random() * 10000000)
