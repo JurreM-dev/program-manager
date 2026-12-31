@@ -134,6 +134,8 @@ secondUpdate = () ->
     growingPlants = growingPlants.filter (growing) -> not removedIds.includes growing.id
     if removedIds.length > 0
         save()
+
+    secondAnimalUpdate()
     stockCountDown()
 
 stockCountDown = () ->
@@ -350,6 +352,12 @@ renderAnimalPart = () ->
         outBox = document.createElement "div"
         outBox.classList.add "animalOutBox"
         outBox.index = i
+
+        if animal.currentOutItems > 0
+            span = document.createElement "span"
+            span.innerText = animal.output.emoji
+            outBox.appendChild span
+
         box.appendChild outBox
         box.classList.add "animalBox"
 
@@ -408,6 +416,17 @@ buyAnimal = (animalName) ->
     animalManagement.animals.push animalOwned
 
     renderAnimalPart() if currentSidePage is "animals"
+
+secondAnimalUpdate = () ->
+    changeCount = 0
+    for animal in animalManagement.animals
+        if animal.output.time * 1000 <= Date.now() - animal.lastOut 
+            animal.currentOutItems += 1
+            animal.lastOut = Date.now()
+            changeCount++
+
+    if changeCount > 0 
+        renderAnimalPart()
 
 # inventory and save handeling
 loadInventory = () ->
