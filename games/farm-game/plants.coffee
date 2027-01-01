@@ -110,6 +110,7 @@ plants =
         emoji: "🍓"
         customization:
             type: "styleAttribute"
+            showInShop: true
             content: "filter: hue-rotate(250deg);"
     grapes:
         name: "grapes"
@@ -145,4 +146,41 @@ plants =
         emoji: "🍎"
         customization:
             type: "styleAttribute"
+            showInShop: true
             content: "filter: sepia(100%) saturate(300%) brightness(110%);"
+    pepper: 
+        name: "pepper"
+        duration: 780
+        shopChance: 0.15
+        shopMin: 2
+        shopMax: 5
+        sellPrice: 200
+        sellPriceVariance: 5000
+        buyPrice: 2000
+        emoji: "🌶"
+        customization: null
+    pineapple:
+        name: "pineapple"
+        duration: 660
+        shopChance: 0.21
+        shopMin: 1
+        shopMax: 7
+        sellPrice: 850
+        sellPriceVariance: 600
+        buyPrice: 700
+        emoji: "🍍"
+        customization: null
+    "giant potato":
+        name: "giant potato"
+        duration: 800
+        shopChance: 0.05
+        shopMin: 1
+        shopMax: 1
+        sellPrice: 1000
+        sellPriceVariance: 1000
+        buyPrice: 900
+        emoji: "🥔"
+        customization:
+            type: "styleAttribute"
+            showInShop: false
+            content: "font-size: 300px;"
