@@ -184,3 +184,17 @@ plants =
             type: "styleAttribute"
             showInShop: false
             content: "font-size: 300px;"
+    "orange strawberry":
+        name: "orange strawberry"
+        duration: 1200
+        shopChance: 0.09
+        shopMin: 2
+        shopMax: 6
+        sellPrice: 3200
+        sellPriceVariance: 1000
+        buyPrice: 1100
+        emoji: "🍓"
+        customization:
+            type: "styleAttribute"
+            showInShop: true
+            content: "filter: hue-rotate(50deg) saturate(160%) brightness(130%);"
