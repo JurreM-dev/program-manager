@@ -21,3 +21,14 @@ animals =
             sellPriceVariance: 2500
             emoji: "🥛"
             max: 12
+    sheep: 
+        name: "sheep"
+        price: 200000
+        emoji: "🐑"
+        output:
+            time: 7200
+            name: "wool"
+            sellPrice: 5000
+            sellPriceVariance: 5000
+            emoji: "🧶"
+            max: 18
