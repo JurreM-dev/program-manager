@@ -154,6 +154,7 @@ secondUpdate = () ->
 
     secondAnimalUpdate()
     stockCountDown()
+    refreshWeather()
 
 stockCountDown = () ->
     timer = document.getElementById "restockTimer"
@@ -503,7 +504,16 @@ refreshWeather = () ->
     else if chance < 0.6
         currentWeather = "snowy"
 
-    
+    updateWeatherDisplay()
+
+updateWeatherDisplay = () ->
+    place = document.getElementById("weatherDisplay")
+    if currentWeather is "rain"
+        place.innerText = "🌧"
+    else if currentWeather is "thunderstorm"
+        place.innerText = "🌩"
+    else if currentWeather is "snowy"
+        place.innerText = "🌨"
 
 # inventory and save handeling
 loadInventory = () ->
