@@ -37,7 +37,7 @@ updateEquippedDisplay = (equipped = null) ->
     place.appendChild document.createTextNode "current seed: " 
     emojiDisplayed = document.createElement "span"
     plant = plants[equipped]
-    if plant.customization and plant.customization.type is "styleAttribute"
+    if plant.customization and plant.customization.type is "styleAttribute" and plant.customization.showInShop
         emojiDisplayed.style = plant.customization.content
     emojiDisplayed.innerText = plant.emoji
     place.appendChild emojiDisplayed
@@ -237,7 +237,7 @@ renderShop = () ->
         title = document.createElement "h2"
         emoji = document.createElement "span"
         emoji.innerText = plant.emoji
-        if plant.customization and plant.customization.type is "styleAttribute"
+        if plant.customization and plant.customization.type is "styleAttribute" and plant.customization.showInShop
             emoji.style.cssText = plant.customization.content
         title.appendChild emoji
         title.appendChild document.createTextNode "     #{plant.name}"

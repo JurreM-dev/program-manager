@@ -176,8 +176,8 @@ plants =
         shopChance: 0.05
         shopMin: 1
         shopMax: 1
-        sellPrice: 1000
-        sellPriceVariance: 1000
+        sellPrice: 2000
+        sellPriceVariance: 2000
         buyPrice: 900
         emoji: "🥔"
         customization:
