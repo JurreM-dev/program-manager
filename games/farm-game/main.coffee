@@ -340,6 +340,12 @@ handleSidePageClick = (event) ->
             updateMoney animal.output.sellPrice + Math.ceil(Math.random() * animal.output.sellPriceVariance)
             save()
             renderAnimalPart()
+        else if clicked.clickType is "delBtn"
+            return if clicked.animalIdx is undefined or clicked.animalIdx is null
+
+            animalManagement.animals.splice clicked.animalIdx, 1
+            save()
+            renderAnimalPart()
 
 
 # animals
@@ -366,6 +372,14 @@ renderAnimalPart = () ->
         animalName = document.createElement "h3"
         animalName.innerText = "#{animal.emoji}    #{animal.name}"
         box.appendChild animalName
+
+        delBtn = document.createElement "button"
+        delBtn.classList.add "animalDelBtn"
+        delBtn.animalIdx = i
+        delBtn.classList.add "animalsClickable"
+        delBtn.innerText = "🗑"
+        delBtn.clickType = "delBtn"
+        box.appendChild delBtn
 
         outBox = document.createElement "div"
         outBox.classList.add "animalOutBox"
