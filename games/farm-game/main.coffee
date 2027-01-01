@@ -1,28 +1,45 @@
+# ========================================
+# variables
+# ========================================
+
+# DOM & navigation
+currentSidePage = "shop"
+page = document.body
+
+# stats & player data
 currentSeed = null
 money = 10
 inventory = {}
 
+# plot management
 plotsCount = 20
 plotManagement = new Array(plotsCount).fill null    
 plots = []
+growingPlants = []
 
-currentSidePage = "shop"
-
+# randomizer seeds
 lastSeed = 0
+lastWeatherSeed = 0
 
+# weather
+currentWeather = null
+
+# restocking
 restockTime = 180
 baseRestockTime = 180
 
-growingPlants = []
-
+# shop
 shop = {}
 
-page = document.body
-
+# animals
 animalManagement = 
     maxAnimals: 2
     animals: []
 animalOutBoxes = []
+
+# ========================================
+# functionality
+# ========================================
 
 # stats
 updateMoney = (amount = 0) -> 
@@ -471,6 +488,22 @@ secondAnimalUpdate = () ->
     if changeCount > 0 and currentSidePage is "animals"
         renderAnimalPart()
 
+# weather
+refreshWeather = () ->
+    baseSeed = Math.floor Date.now() / 600000
+    return if baseSeed is lastWeatherSeed
+
+    x = Math.sin(baseSeed) * 2147483647
+    chance = x - Math.floor x
+
+    if chance < 0.2
+        currentWeather = "rain"
+    else if chance < 0.4
+        currentWeather = "thunderstorm"
+    else if chance < 0.6
+        currentWeather = "snowy"
+
+    
 
 # inventory and save handeling
 loadInventory = () ->
