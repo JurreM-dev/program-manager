@@ -454,7 +454,7 @@ secondAnimalUpdate = () ->
     for animal in animalManagement.animals
         updateAnimalOut(animal)
 
-    if changeCount > 0 
+    if changeCount > 0 and currentSidePage is "animals"
         renderAnimalPart()
 
 
