@@ -44,10 +44,10 @@ animalOutBoxes = []
 # stats
 updateMoney = (amount = 0) -> 
     money += amount
-    document.getElementById("moneyCounter").innerText = "coins: #{money}"
+    $("moneyCounter").innerText = "coins: #{money}"
 
 updateEquippedDisplay = (equipped = null) ->
-    place = document.getElementById("equippedDisplay")
+    place = $("equippedDisplay")
     place.innerHTML = ""
     if not equipped
         return
@@ -105,7 +105,7 @@ renderPlant = (plot, plant) ->
 
 renderPlots = () ->
     now = Date.now()
-    placeArea = document.getElementById("placeArea")
+    placeArea = $("placeArea")
     placeArea.replaceChildren()
     plots = []
 
@@ -157,7 +157,7 @@ secondUpdate = () ->
     refreshWeather()
 
 stockCountDown = () ->
-    timer = document.getElementById "restockTimer"
+    timer = $ "restockTimer"
     now = Date.now()
     interval = 180000
     curSeed = Math.floor now / interval
@@ -200,7 +200,7 @@ equipPlant = (plant) ->
     renderShop() if currentSidePage is "shop"
 
 clearSidePage = () -> 
-    sidePage = document.getElementById("sidePage")
+    sidePage = $("sidePage")
     for box in sidePage.querySelectorAll ".shopItemBox"
         box.remove()
 
@@ -231,7 +231,7 @@ refreshShop = () ->
       shop[plant.name].stock = 0
     
 renderShop = () -> 
-    scrolled = document.getElementById("sidePage").scrollTop
+    scrolled = $("sidePage").scrollTop
     shopElement = clearSidePage()
 
     mainHead = document.createElement "h1"
@@ -507,7 +507,7 @@ refreshWeather = () ->
     updateWeatherDisplay()
 
 updateWeatherDisplay = () ->
-    place = document.getElementById("weatherDisplay")
+    place = $("weatherDisplay")
     if currentWeather is "rain"
         place.innerText = "🌧"
     else if currentWeather is "thunderstorm"
@@ -570,7 +570,7 @@ initialize = () ->
     await loadAnimals()
     setInterval secondUpdate, 1000
 
-    document.getElementById("placeArea").addEventListener "click", clickPlot
-    document.getElementById("sidePage").addEventListener "click", handleSidePageClick
+    $("placeArea").addEventListener "click", clickPlot
+    $("sidePage").addEventListener "click", handleSidePageClick
 
 initialize()
