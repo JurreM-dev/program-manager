@@ -126,6 +126,7 @@ plants =
         sellPriceVariance: 200
         buyPrice: 250
         emoji: "🍇"
+        variants: ["thunder grapes"]
         customization: null
     watermelon:
         name: "watermelon"
@@ -205,3 +206,20 @@ plants =
             type: "styleAttribute"
             showInShop: true
             content: "filter: hue-rotate(50deg) saturate(160%) brightness(130%);"
+    "thunder grapes":
+        name: "thunder grapes"
+        duration: 900
+        shopChance: 0.9
+        shopWeatherExclusive: "thunderstorm"
+        shopExclusiveCardColor: "yellow"
+        shopMin: 1
+        shopMax: 15
+        sellPrice: 1500
+        sellPriceVariance: 1000
+        buyPrice: 950
+        emoji: "🍇"
+        variants: ["grapes"]
+        customization: 
+            type: "styleAttribute"
+            showInShop: true
+            content: "filter: hue-rotate(120deg) invert(100%) saturate(100%) brightness(150%); text-shadow: 0 0 10px red;"
