@@ -267,10 +267,13 @@ renderShop = () ->
     shopElement.appendChild cropsHead
     for own key, plant of shop
         if plant.shopWeatherExclusive
-             continue if plant.shopWeatherExclusive isnt currentWeather
+            continue if plant.shopWeatherExclusive isnt currentWeather
 
         box = document.createElement "div"
         box.classList.add "shopItemBox"
+
+        if plant.shopExclusiveCardColor
+            box.style.backgroundColor = plant.shopExclusiveCardColor
 
         title = document.createElement "h2"
         emoji = document.createElement "span"
@@ -542,6 +545,8 @@ updateWeatherDisplay = () ->
     else
         place.innerText = ""
         place.title = "weather: clear"
+
+    renderShop() if currentSidePage is "shop"
 
 # inventory and save handeling
 loadInventory = () ->
