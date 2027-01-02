@@ -266,6 +266,9 @@ renderShop = () ->
     cropsHead.classList.add "shopHead"
     shopElement.appendChild cropsHead
     for own key, plant of shop
+        if plant.shopWeatherExclusive
+             continue if plant.shopWeatherExclusive isnt currentWeather
+
         box = document.createElement "div"
         box.classList.add "shopItemBox"
 
