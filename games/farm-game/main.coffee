@@ -142,6 +142,13 @@ secondUpdate = () ->
     removedIds = []
     now = Date.now()
     for growing in growingPlants
+        
+        # rain updates
+        growing.planted -= 150 if currentWeather is "rain"
+        
+        # snowy updates
+        growing.planted += 150 if currentWeather is "snowy"
+
         if growing.planted + plants[growing.key].duration * 1000 - now <= 0
             renderPlant plots[growing.plotIdx], plants[growing.key]
             removedIds.push growing.id
@@ -503,6 +510,8 @@ refreshWeather = () ->
         currentWeather = "thunderstorm"
     else if chance < 0.6
         currentWeather = "snowy"
+    else 
+        currentWeather = null
 
     updateWeatherDisplay()
 
@@ -510,10 +519,16 @@ updateWeatherDisplay = () ->
     place = $("weatherDisplay")
     if currentWeather is "rain"
         place.innerText = "🌧"
+        place.title = "weather: rainy, crops grow 15% faster"
     else if currentWeather is "thunderstorm"
         place.innerText = "🌩"
+        place.title = "weather: thunderstorm"
     else if currentWeather is "snowy"
         place.innerText = "🌨"
+        place.title = "weather: snowy, crops grow 15% slower"
+    else
+        place.innerText = ""
+        place.title = "weather: clear"
 
 # inventory and save handeling
 loadInventory = () ->

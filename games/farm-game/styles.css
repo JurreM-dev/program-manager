@@ -142,4 +142,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 80px;
+    user-select: none;
+    cursor: pointer;
+    text-shadow: 0 0 10px black;
 }
