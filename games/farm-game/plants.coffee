@@ -31,6 +31,7 @@ plants =
         sellPriceVariance: 20
         buyPrice: 35
         emoji: "🍓"
+        variants: ["orange strawberry", "blue strawberry"]
         customization: null
     tomato: 
         name: "tomato"
@@ -53,6 +54,7 @@ plants =
         sellPriceVariance: 50
         buyPrice: 65
         emoji: "🥔"
+        variants: ["giant potato"]
         customization: null
     corn: 
         name: "corn"
@@ -86,6 +88,7 @@ plants =
         sellPriceVariance: 200
         buyPrice: 200
         emoji: "🍎"
+        variants: ["golden apple"]
         customization: null
     blueberries:
         name: "blueberries"
@@ -108,6 +111,7 @@ plants =
         sellPriceVariance: 2500
         buyPrice: 1000
         emoji: "🍓"
+        variants: ["strawberry", "orange strawberry"]
         customization:
             type: "styleAttribute"
             showInShop: true
@@ -144,6 +148,7 @@ plants =
         sellPriceVariance: 500
         buyPrice: 650
         emoji: "🍎"
+        variants: ["apple"]
         customization:
             type: "styleAttribute"
             showInShop: true
@@ -180,6 +185,7 @@ plants =
         sellPriceVariance: 2000
         buyPrice: 900
         emoji: "🥔"
+        variants: ["potato"]
         customization:
             type: "styleAttribute"
             showInShop: false
@@ -194,6 +200,7 @@ plants =
         sellPriceVariance: 1000
         buyPrice: 1100
         emoji: "🍓"
+        variants: ["strawberry", "blue strawberry"]
         customization:
             type: "styleAttribute"
             showInShop: true

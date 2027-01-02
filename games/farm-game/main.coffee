@@ -20,6 +20,7 @@ growingPlants = []
 # randomizer seeds
 lastSeed = 0
 lastWeatherSeed = 0
+mutationChancePerSecond = 5 / (20 * 20 * 60)
 
 # weather
 currentWeather = null
@@ -148,6 +149,15 @@ secondUpdate = () ->
         
         # snowy updates
         growing.planted += 150 if currentWeather is "snowy"
+
+        # thunderstorm updates
+        changeOdds = Math.random()
+        if changeOdds < mutationChancePerSecond and currentWeather is "thunderstorm"
+            if plants[growing.key].variants and plants[growing.key].variants.length > 0
+                variations = plants[growing.key].variants
+                randomIdx = Math.floor(Math.random() * variations.length)
+                variant = variations[randomIdx]
+                growing.key = variant
 
         if growing.planted + plants[growing.key].duration * 1000 - now <= 0
             renderPlant plots[growing.plotIdx], plants[growing.key]
@@ -522,7 +532,7 @@ updateWeatherDisplay = () ->
         place.title = "weather: rainy, crops grow 15% faster"
     else if currentWeather is "thunderstorm"
         place.innerText = "🌩"
-        place.title = "weather: thunderstorm"
+        place.title = "weather: thunderstorm, some crops have a small chance of mutating into their variants"
     else if currentWeather is "snowy"
         place.innerText = "🌨"
         place.title = "weather: snowy, crops grow 15% slower"
